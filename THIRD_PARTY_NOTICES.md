@@ -46,6 +46,11 @@ administrator on their own Jellyfin server.
 - **Usage:** Automated unit and browser regression tests only. Never compiled into or distributed inside Velvetfin plugin binaries.
 - **License:** GPL-2.0-or-later (Jellyfin contributors).
 
+### Documentation Screenshots (`docs/screenshots/`)
+- **Blender Studio Open Movies:** Stills and posters from *Tears of Steel*, *Sintel*, *Big Buck Bunny*, *Cosmos Laundromat*, *Caminandes*, *Sprite Fright*, and *Charge* (`https://studio.blender.org/films/`), copyright Blender Foundation, licensed under **CC BY 3.0** / **CC BY 4.0**.
+- **Classic Cinema Posters & Portraits:** Posters and publicity portraits from *Charade* (1963), *Metropolis* (1927), *Night of the Living Dead* (1968), *His Girl Friday* (1940), *Carnival of Souls* (1962), *The Phantom of the Opera* (1925), *The Cabinet of Dr. Caligari* (1920), *The 39 Steps* (1935), *The General* (1926), *The Stranger* (1946), *The Kid* (1921), and *Plan 9 from Outer Space* (1957), sourced from Wikimedia Commons as **Public Domain**.
+- **Usage:** Repository documentation screenshots only. Not bundled in the Velvetfin plugin binary or release archive.
+
 ## Privacy & Network Guarantee
 
 Velvetfin contains **no analytics, no telemetry, and no external network

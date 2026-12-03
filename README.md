@@ -25,7 +25,7 @@ Administrators set the starting experience for everyone in **Dashboard → Plugi
 
 </details>
 
-The screenshots use a fictional library in Jellyfin.
+The screenshots use a fictional library featuring open-licensed artwork from [Blender Studio Open Movies](https://studio.blender.org/films/) (CC BY 3.0 / CC BY 4.0, Blender Foundation) and Public Domain classic cinema posters. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
@@ -67,7 +67,7 @@ The screenshots use a fictional library in Jellyfin.
 
 ## Installing
 
-### 1. Plugin repository (once `v1.0.0.0` is published)
+### 1. Plugin repository (recommended)
 
 Add `https://raw.githubusercontent.com/WizardBal/Velvetfin/main/manifest.json` under **Dashboard → Plugins → Repositories**, install **Velvetfin** from the catalog, and restart Jellyfin.
 

@@ -27,7 +27,7 @@ class Screenshots(unittest.TestCase):
     def program(self):
         screenshots.save(self.directory/'journeys/program-receipt.json',{'records':[{'name':'chromium/desktop/1/J-01','status':'pass','observations':{'journey':'J-01','steps':[{'name':'complete','screenshot':{'path':str(self.image),'sha256':sha256(self.image)}}]}}]})
     def prepare(self):return screenshots.prepare(self.archive)
-    def approve(self,folder,review):screenshots.approve(folder,review,sha256(folder/'review.json'),'Matt',self.archive)
+    def approve(self,folder,review):screenshots.approve(folder,review,sha256(folder/'review.json'),'Reviewer',self.archive)
     def test_normal_execution_cannot_approve_a_new_image(self):
         # proves: VF-0400
         folder,review=self.prepare();self.assertFalse(review['entries'][0]['passed']);self.assertFalse(self.baseline.exists())
@@ -41,7 +41,7 @@ class Screenshots(unittest.TestCase):
         _,again=self.prepare();self.assertEqual(again['entries'][0]['status'],'unchanged');self.assertTrue(again['entries'][0]['passed'])
     def test_wrong_digest_or_missing_person_cannot_approve(self):
         folder,review=self.prepare()
-        with self.assertRaisesRegex(ValueError,'digest'):screenshots.approve(folder,review,'0'*64,'Matt',self.archive)
+        with self.assertRaisesRegex(ValueError,'digest'):screenshots.approve(folder,review,'0'*64,'Reviewer',self.archive)
         with self.assertRaisesRegex(ValueError,'Name'):screenshots.approve(folder,review,sha256(folder/'review.json'),' ',self.archive)
         self.assertFalse(self.baseline.exists())
     def test_changed_reviewed_image_cannot_be_approved(self):
