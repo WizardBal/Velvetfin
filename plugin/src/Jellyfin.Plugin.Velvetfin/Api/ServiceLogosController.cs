@@ -162,7 +162,7 @@ public sealed class ServiceLogosController : ControllerBase
         }
 
         var encoded = body.ValueKind == JsonValueKind.Object && body.TryGetProperty("data", out var dataProp) && dataProp.ValueKind == JsonValueKind.String
-            ? dataProp.GetString()?.Trim()
+            ? dataProp.GetString()!.Trim()
             : null;
         if (string.IsNullOrEmpty(encoded))
         {
@@ -306,7 +306,7 @@ public sealed class ServiceLogosController : ControllerBase
             return (null, this.NotFound());
         }
 
-        var dataPath = plugin.Paths?.DataPath;
+        var dataPath = plugin.Paths.DataPath;
         if (string.IsNullOrEmpty(dataPath))
         {
             return (null, this.StatusCode(StatusCodes.Status503ServiceUnavailable));

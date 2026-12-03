@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]  # repository root
 VERSION = ET.parse(ROOT / "plugin/src/Jellyfin.Plugin.Velvetfin/Jellyfin.Plugin.Velvetfin.csproj").findtext(".//Version")
 INCLUDE = [
     ".gitattributes", ".editorconfig", ".prettierrc.json", "package.json", "package-lock.json", "eslint.config.js", "stylelint.config.js", "tsconfig.json", "LICENSE", "THIRD_PARTY_NOTICES.md", "plugin/LICENSE", "README.md", "docs/versioning.md", "docs/clients.md", "docs/test-bootstrap.md", "tools/bootstrap.ps1", "tools/bootstrap.sh", "plugin/NuGet.config", "plugin/src", "plugin/harness",
-    "CONTRIBUTING.md", "SECURITY.md", "Velvetfin.slnx", "docs/architecture.md", "plugin/bindtest", "plugin/tests", "plugin/tools", "plugin/package/install-velvetfin.sh", "plugin/package/logo.png",
+    "CONTRIBUTING.md", "SECURITY.md", "Velvetfin.slnx", "docs/architecture.md", "plugin/bindtest", "plugin/tests", "plugin/tools", "plugin/package/README.md", "plugin/package/install-velvetfin.sh", "plugin/package/logo.png",
     *SOURCE_ARCHIVE_REPOSITORY_FILES,
     "tools/rig", "tools/quality-fixtures", "tools/controls", "tools/perf", "tools/mutation",
     "tools/build_dev.py", "tools/build_cfg_dev.py", "tools/package.py", "tools/source_zip.py",

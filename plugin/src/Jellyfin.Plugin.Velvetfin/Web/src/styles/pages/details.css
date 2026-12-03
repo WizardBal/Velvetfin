@@ -25,12 +25,10 @@
 }
 
 :where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPageWrapperContainer {
-    background: transparent;
     padding-block-end: 4rem;
 }
 
 :where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPageWrapperContainer {
-    background: linear-gradient(180deg, transparent 0, rgb(var(--mq-bg-rgb) / 86%) 4.5rem, rgb(var(--mq-bg-rgb)) 9rem);
     padding-block-end: 3rem;
 }
 
@@ -93,8 +91,9 @@
     min-inline-size: 0;
 }
 
-:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailRibbon, .infoWrapper) {
+:where(html.mq-look-on) [id="itemDetailPage"].mq-detail-layout.mq-detail-known :is(.detailRibbon, .infoWrapper) {
     display: contents;
+    padding: 0;
 }
 
 :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-eyebrow {
@@ -752,7 +751,7 @@
 
 /* Let the artwork show through each surface in the active layout. */
 :where(html).mq-look-on [id="itemDetailPage"].mq-detail-layout,
-:where(html).mq-look-on :where([id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailPagePrimaryContainer, .detailPageSecondaryContainer),
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailPageWrapperContainer, .detailPagePrimaryContainer, .detailPageSecondaryContainer),
 :where(html.mq-look-on [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-episodes,
 :where(html.mq-look-on [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-inline {
     background: transparent;

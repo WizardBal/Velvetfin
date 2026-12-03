@@ -226,8 +226,8 @@
     display: flex;
     flex-direction: column;
     font-size: clamp(0.82rem, 0.78vw, 1rem);
-    gap: 0.6rem;
-    padding: 0.95rem 1.05rem 1.1rem;
+    gap: 0.45rem;
+    padding: 0.72rem 0.95rem 0.85rem;
 }
 
 .mqh-pop-actions {

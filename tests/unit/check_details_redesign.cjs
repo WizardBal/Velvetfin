@@ -808,7 +808,7 @@ test('A-06 shipped CSS enforces 1080p services panel, mobile grids, RTL mirrorin
     assert(home.includes('--mqh-chevron-scale:-1') && home.includes('.mqh-more-icon'), 'home.css mirrors chevron icons in RTL');
     assert(home.includes('.mqh-row-more,.mqh-row-linksvg{transform:scaleX(var(--mqh-element-mirror,1))}'), 'home.css keeps row-more/chevron mirror transform under reduced motion');
 
-    assert(browse.includes(':root:where(:not(.layout-tv)).mqh-grid:not(.mqh-grid--poster){grid-template-columns:repeat(2,minmax(0,1fr))}'), 'browse.css keeps mobile Continue Watching at 2 columns');
+    assert(browse.includes(':root:where(:not(.layout-tv)).mqh-grid:not(.mqh-grid--poster){grid-template-columns:repeat(auto-fill,minmax(min(var(--mqh-cell,250px),100%),1fr))}'), 'browse.css keeps mobile wide tiles readable');
     assert(browse.includes(':where(:root:not(.layout-tv))[data-mq-size-browse=x-large].mqh-root:not(.mqh-library-root).mqh-grid--poster'), 'browse.css scopes browse x-large mobile rule away from library');
     assert(browse.includes('.mqh-filter-input') && browse.includes('.mqh-filter-option') && browse.includes('.mqh-filter-letter'), 'browse.css includes coarse-pointer touch targets');
 

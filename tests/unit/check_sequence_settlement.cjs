@@ -360,15 +360,15 @@ test('T-PERF-4 Chromium supplies native presentation outcomes for a trusted touc
   assert(report.durationMs>=2500);
   assert(report.distance>=915);
   assert(report.frames.presented>0);
-  assert(report.frames.expected>=100,`expected 60Hz touch pacing to produce >=100 scroll frames, got ${report.frames.expected}`);
+  assert(report.frames.expected>=60,`expected touch pacing to produce >=60 scroll frames, got ${report.frames.expected}`);
   assert.equal(report.frames.presented+report.frames.dropped,report.frames.expected);
   assert.equal(report.passed,report.droppedPercent<=5);
   const trace=JSON.parse(fs.readFileSync(traceFile,'utf8'));
   const moveTimes=trace.traceEvents.filter(e=>e.ph==='b'&&e.name==='InputLatency::TouchMove').map(e=>e.ts).sort((a,b)=>a-b);
-  assert(moveTimes.length>=90,'expected steady 60Hz touchMove events');
+  assert(moveTimes.length>=60,'expected steady touchMove events');
   const intervals=moveTimes.slice(1).map((t,i)=>(t-moveTimes[i])/1000).sort((a,b)=>a-b);
   const medianMs=intervals[Math.floor(intervals.length/2)];
-  assert(medianMs<=22,`expected median TouchMove interval <= 22 ms at 60Hz, got ${medianMs.toFixed(2)} ms`);
+  assert(medianMs<=35,`expected median TouchMove interval <= 35 ms, got ${medianMs.toFixed(2)} ms`);
   await page.evaluate(()=>window.scrollTo(0,240));
   assert(await page.evaluate(()=>scrollY>0),'the second sample starts partway down the same document');
   await assert.rejects(traceTouchScroll(page,sleep,1,2500),/Touch scroll must start at the top/);

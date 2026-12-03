@@ -92,6 +92,7 @@ public sealed class AdminPreferencesTests
         using var pluginState = new PluginInstanceScope();
         var fixture = new Fixture(scratch.Folder.FullName);
 
+        var noContext = new AdminPreferencesController(fixture.Users, fixture.Library);
         var anonymous = new AdminPreferencesController(fixture.Users, fixture.Library) { ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() } };
         var malformed = new AdminPreferencesController(fixture.Users, fixture.Library)
         {
@@ -105,11 +106,14 @@ public sealed class AdminPreferencesTests
         };
         var deletedCaller = fixture.ControllerFor(Guid.NewGuid());
         var viewerController = fixture.ControllerFor(fixture.Viewer.Id);
+        var downloaderController = fixture.ControllerFor(fixture.Downloader.Id);
 
+        Assert.IsType<ForbidResult>(noContext.GetUserSettings(fixture.Grandma.Id));
         Assert.IsType<ForbidResult>(anonymous.GetUserSettings(fixture.Grandma.Id));
         Assert.IsType<ForbidResult>(malformed.GetUserSettings(fixture.Grandma.Id));
         Assert.IsType<ForbidResult>(deletedCaller.GetUserSettings(fixture.Grandma.Id));
         Assert.IsType<ForbidResult>(viewerController.GetUserSettings(fixture.Grandma.Id));
+        Assert.IsType<ForbidResult>(downloaderController.GetUserSettings(fixture.Grandma.Id));
         Assert.IsType<ForbidResult>(viewerController.GetUserSettings(Guid.Empty));
         Assert.IsType<ForbidResult>(viewerController.GetUserSettings(Guid.NewGuid()));
     }
@@ -152,6 +156,11 @@ public sealed class AdminPreferencesTests
         var emptyResponse = Assert.IsType<ContentResult>(adminController.GetUserSettings(fixture.Grandma.Id));
         using var emptyJson = JsonDocument.Parse(emptyResponse.Content!);
         Assert.Empty(emptyJson.RootElement.GetProperty("defaultHidden").EnumerateArray());
+
+        fixture.Owner.Configuration.DefaultHiddenLibraries = null!;
+        var nullResponse = Assert.IsType<ContentResult>(adminController.GetUserSettings(fixture.Grandma.Id));
+        using var nullJson = JsonDocument.Parse(nullResponse.Content!);
+        Assert.Empty(nullJson.RootElement.GetProperty("defaultHidden").EnumerateArray());
     }
 
     [Fact(DisplayName = "P-6 HTTP endpoint enforces RequiresElevation policy, query binding, no-store header, and target JSON payload")]
@@ -216,10 +225,13 @@ public sealed class AdminPreferencesTests
             this.Grandma = new User("grandma", "auth", "reset") { Id = Guid.NewGuid() };
             this.Viewer = new User("viewer", "auth", "reset") { Id = Guid.NewGuid() };
             this.Viewer.SetPermission(PermissionKind.IsAdministrator, false);
+            this.Downloader = new User("downloader", "auth", "reset") { Id = Guid.NewGuid() };
+            this.Downloader.SetPermission(PermissionKind.EnableContentDownloading, true);
 
             this.userMap[this.Admin.Id] = this.Admin;
             this.userMap[this.Grandma.Id] = this.Grandma;
             this.userMap[this.Viewer.Id] = this.Viewer;
+            this.userMap[this.Downloader.Id] = this.Downloader;
 
             this.Users = ServiceProxy.Create<IUserManager>(this);
             this.Library = ServiceProxy.Create<ILibraryManager>(this);
@@ -229,6 +241,7 @@ public sealed class AdminPreferencesTests
         public User Admin { get; }
         public User Grandma { get; }
         public User Viewer { get; }
+        public User Downloader { get; }
         public IUserManager Users { get; }
         public ILibraryManager Library { get; }
 

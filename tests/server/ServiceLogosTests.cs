@@ -311,6 +311,7 @@ public sealed class ServiceLogosTests
         // Restore a valid Plugin path for permission and input checks.
         _ = new Plugin(new FakePaths(scratch.Folder.FullName, scratch.Folder.FullName), new FakeXml());
 
+        var noContext = new ServiceLogosController(fixture.Users);
         var anonymous = fixture.ControllerFor(null);
         var malformed = new ServiceLogosController(fixture.Users)
         {
@@ -324,7 +325,8 @@ public sealed class ServiceLogosTests
         };
         var deletedUser = fixture.ControllerFor(Guid.NewGuid());
         var viewer = fixture.ControllerFor(fixture.Viewer.Id);
-        foreach (var blocked in new[] { anonymous, malformed, deletedUser, viewer })
+        var downloader = fixture.ControllerFor(fixture.Downloader.Id);
+        foreach (var blocked in new[] { noContext, anonymous, malformed, deletedUser, viewer, downloader })
         {
             Assert.IsType<ForbidResult>(blocked.PutLogo("netflix", JsonBody("{\"data\":\"\"}")));
             Assert.IsType<ForbidResult>(blocked.DeleteLogo("netflix"));
@@ -337,9 +339,10 @@ public sealed class ServiceLogosTests
 
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("../bad", JsonBody("{\"data\":\"AA==\"}")));
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody("[]")));
+        Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody("{}")));
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody("{\"data\":123}")));
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody("{\"data\":\"\"}")));
-        var tooBigBase64 = new string('A', ((ServiceLogoStore.MaxLogoBytes * 4) / 3) + 32);
+        var tooBigBase64 = new string('A', 740_000);
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody($"{{\"data\":\"{tooBigBase64}\"}}")));
         Assert.IsType<BadRequestObjectResult>(admin.PutLogo("netflix", JsonBody("{\"data\":\"!invalid!\"}")));
         var unsupported = Convert.ToBase64String(Encoding.UTF8.GetBytes("plain-text"));
@@ -456,6 +459,109 @@ public sealed class ServiceLogosTests
         Assert.Equal(HttpStatusCode.NotFound, afterDelete.StatusCode);
     }
 
+    [Fact(DisplayName = "P-7 store edge cases and controller I/O failures cover cache eviction, WebP variants, SVG edges, and 503 paths")]
+    public void StoreEdgeCasesAndControllerIoErrorsAreHandledCleanly()
+    {
+        using var scratch = new ServerTestDirectory("service-logo-edges");
+        using var pluginState = new PluginInstanceScope();
+        var fixture = new Fixture(scratch.Folder.FullName);
+
+        // 1) Controller 503 I/O paths on List(), GetLogo(), and DeleteLogo() (Windows exclusive lock; Unix chmod 000).
+        using (var ioScratch = new ServerTestDirectory("service-logo-io503"))
+        {
+            var ioFolder = ioScratch.Folder.FullName;
+            var lockedPath = Path.Combine(ioFolder, "locked.png");
+            File.WriteAllBytes(lockedPath, SamplePng);
+            using var overrideScope = new FolderOverrideScope(ioFolder);
+            var ioController = fixture.ControllerFor(fixture.Admin.Id);
+            if (OperatingSystem.IsWindows())
+            {
+                using var exclusive = new FileStream(lockedPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+                Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.List()).StatusCode);
+                Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.GetLogo("locked")).StatusCode);
+                Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.DeleteLogo("locked")).StatusCode);
+            }
+            else
+            {
+                try
+                {
+                    File.SetUnixFileMode(lockedPath, UnixFileMode.None);
+                    File.SetUnixFileMode(ioFolder, UnixFileMode.None);
+                    Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.List()).StatusCode);
+                    Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.GetLogo("locked")).StatusCode);
+                    Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<StatusCodeResult>(ioController.DeleteLogo("locked")).StatusCode);
+                }
+                finally
+                {
+                    File.SetUnixFileMode(ioFolder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                    File.SetUnixFileMode(lockedPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                }
+            }
+
+            // Direct controller DeleteLogo success path.
+            Assert.IsType<ContentResult>(ioController.DeleteLogo("locked"));
+        }
+
+        // 2) Cache eviction when reading more than MaxCachedEntries (100) distinct logo paths.
+        using (var cacheScratch = new ServerTestDirectory("service-logo-cache-evict"))
+        {
+            foreach (var sub in new[] { "a", "b", "c" })
+            {
+                var subFolder = Path.Combine(cacheScratch.Folder.FullName, sub);
+                for (var i = 0; i < 40; i++)
+                {
+                    Assert.NotNull(ServiceLogoStore.Save(subFolder, $"k-{i}", SamplePng, out _));
+                    Assert.True(ServiceLogoStore.TryRead(subFolder, $"k-{i}", out _, out _, out _));
+                }
+            }
+        }
+
+        // 3) WebP VP8L and VP8X signatures.
+        using (var webpScratch = new ServerTestDirectory("service-logo-webp-variants"))
+        {
+            var wf = webpScratch.Folder.FullName;
+            var vp8l = "RIFF\x10\x00\x00\x00WEBPVP8L\x00\x00\x00\x00"u8.ToArray();
+            var vp8x = "RIFF\x10\x00\x00\x00WEBPVP8X\x00\x00\x00\x00"u8.ToArray();
+            Assert.NotNull(ServiceLogoStore.Save(wf, "w-vp8l", vp8l, out _));
+            Assert.NotNull(ServiceLogoStore.Save(wf, "w-vp8x", vp8x, out _));
+            Assert.True(ServiceLogoStore.TryRead(wf, "w-vp8l", out _, out var ctL, out _));
+            Assert.True(ServiceLogoStore.TryRead(wf, "w-vp8x", out _, out var ctX, out _));
+            Assert.Equal("image/webp", ctL);
+            Assert.Equal("image/webp", ctX);
+        }
+
+        // 4) SVG metadata namespace declarations, cumulative <use> expansion cap, xlink/bare/non-fragment <use>, and CSS url () spacing.
+        using (var svgScratch = new ServerTestDirectory("service-logo-svg-edges"))
+        {
+            var sf = svgScratch.Folder.FullName;
+            var metaNsSvg = Encoding.UTF8.GetBytes(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\">" +
+                "<metadata><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description/></rdf:RDF></metadata>" +
+                "<rect width=\"10\" height=\"10\"/></svg>");
+            Assert.NotNull(ServiceLogoStore.Save(sf, "meta-ns", metaNsSvg, out _));
+
+            var manyUses = string.Concat(Enumerable.Repeat("<use href=\"#u0\"/>", 150));
+            var cumulativeUseBomb = Encoding.UTF8.GetBytes(
+                $"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><defs><g id=\"u0\"><rect width=\"1\" height=\"1\"/></g><g id=\"u1\">{manyUses}</g></defs><use href=\"#u1\"/><use href=\"#u1\"/></svg>");
+            Assert.Null(ServiceLogoStore.Save(sf, "use-total", cumulativeUseBomb, out _));
+
+            var xlinkAndBareUse = Encoding.UTF8.GetBytes(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 10 10\">" +
+                "<defs><rect id=\"u0\" width=\"5\" height=\"5\"/></defs><use xlink:href=\"#u0\"/><use/></svg>");
+            Assert.NotNull(ServiceLogoStore.Save(sf, "use-xlink", xlinkAndBareUse, out _));
+
+            var nonFragmentUse = Encoding.UTF8.GetBytes(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><use href=\"other.svg\"/></svg>");
+            Assert.Null(ServiceLogoStore.Save(sf, "use-rel", nonFragmentUse, out _));
+
+            var spacedCssUrl = Encoding.UTF8.GetBytes(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\">" +
+                "<defs><linearGradient id=\"g\"><stop offset=\"0\"/></linearGradient></defs>" +
+                "<style>.a { fill: url (#g); }</style><rect class=\"a\" width=\"10\" height=\"10\"/></svg>");
+            Assert.NotNull(ServiceLogoStore.Save(sf, "css-url-space", spacedCssUrl, out _));
+        }
+    }
+
     private static JsonElement JsonBody(string json)
     {
         using var doc = JsonDocument.Parse(json);
@@ -511,14 +617,18 @@ public sealed class ServiceLogosTests
             this.Admin.SetPermission(PermissionKind.IsAdministrator, true);
             this.Viewer = new User("viewer", "auth", "reset") { Id = Guid.NewGuid() };
             this.Viewer.SetPermission(PermissionKind.IsAdministrator, false);
+            this.Downloader = new User("downloader", "auth", "reset") { Id = Guid.NewGuid() };
+            this.Downloader.SetPermission(PermissionKind.EnableContentDownloading, true);
             this.userMap[this.Admin.Id] = this.Admin;
             this.userMap[this.Viewer.Id] = this.Viewer;
+            this.userMap[this.Downloader.Id] = this.Downloader;
             this.Users = ServiceProxy.Create<IUserManager>(this);
         }
 
         public Plugin Owner { get; }
         public User Admin { get; }
         public User Viewer { get; }
+        public User Downloader { get; }
         public IUserManager Users { get; }
 
         public ServiceLogosController ControllerFor(Guid? actorId) =>

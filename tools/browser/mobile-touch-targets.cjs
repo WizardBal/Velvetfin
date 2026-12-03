@@ -160,7 +160,7 @@ async function fixture(browser,{width,height,rtl}){
          return {
           tileShare:tile[inline]/card.getBoundingClientRect()[inline],
           artwork:art.map(node=>{const style=getComputedStyle(node);return [parseFloat(style[inline])/frame[inline],parseFloat(style[start])/frame[block]];}),
-          titleGap:(parseFloat(title[end])-1.35*parseFloat(title.fontSize))/tile[block],
+          titleGap:(parseFloat(title[end])-1.45*parseFloat(title.fontSize))/tile[block],
           countGap:parseFloat(getComputedStyle(count)[end])/tile[block],
           pointerGap:styles[end],pointerSize:[styles.width,styles.height]
          };
@@ -180,9 +180,9 @@ async function fixture(browser,{width,height,rtl}){
         assert(Math.abs(geometry.tileShare-1)<.01,'Services tile fills the inline space');
         assert.equal(geometry.artwork.length,3,'tile renders three collage posters');
         for(const [index,[size,start]] of geometry.artwork.entries()){
-         assert(Math.abs(size-.31)<.01&&Math.abs(start-[.13,.09,.16][index])<.01,'poster size and position follow the writing mode');
+         assert(Math.abs(size-.27)<.01&&Math.abs(start-[.11,.08,.15][index])<.01,'poster size and position follow the writing mode');
         }
-        assert(Math.abs(geometry.titleGap-.1)<.01&&Math.abs(geometry.countGap-.1)<.01,'name and count stay near the block end');
+        assert(Math.abs(geometry.titleGap-.11)<.01&&Math.abs(geometry.countGap-.11)<.01,'name and count stay near the block end');
         assert.deepEqual(geometry.pointerSize,['14px','14px']);
        }
        assert.equal(placement.vertical.pointerGap,placement.horizontal.pointerGap,'pointer remains the same distance beyond the tile');
