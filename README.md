@@ -4,7 +4,7 @@ Velvetfin gives Jellyfin's web client a modern, cinematic home screen, library b
 
 Administrators set the starting experience for everyone in **Dashboard → Plugins → Velvetfin**, and each person can tailor their own home with the **Customize** button.
 
-> **Version:** `1.0.0.0` · **License:** [GPL-3.0-only](LICENSE) · **Network:** 100% offline (connects only to your Jellyfin server)
+> **Version:** `1.0.0.1` · **License:** [GPL-3.0-only](LICENSE) · **Network:** 100% offline (connects only to your Jellyfin server)
 
 ## Screenshots
 
@@ -73,20 +73,20 @@ Add `https://raw.githubusercontent.com/WizardBal/Velvetfin/main/manifest.json` u
 
 ### 2. Manual install (any Jellyfin)
 
-1. Download `Velvetfin-1.0.0.0.zip` from the [Velvetfin releases page](https://github.com/WizardBal/Velvetfin/releases).
+1. Download `Velvetfin-1.0.0.1.zip` from the [Velvetfin releases page](https://github.com/WizardBal/Velvetfin/releases).
 2. Find Jellyfin's `plugins` directory:
    - Docker: `/config/plugins`
    - Debian or Ubuntu packages: `/var/lib/jellyfin/plugins`
    - Windows: `%ProgramData%\Jellyfin\Server\plugins`
-3. Create a `Velvetfin_1.0.0.0` folder under `plugins` and extract all files from the ZIP directly into it so `Jellyfin.Plugin.Velvetfin.dll`, `meta.json`, and `logo.png` sit directly inside `plugins/Velvetfin_1.0.0.0/`.
+3. Create a `Velvetfin_1.0.0.1` folder under `plugins` and extract all files from the ZIP directly into it so `Jellyfin.Plugin.Velvetfin.dll`, `meta.json`, and `logo.png` sit directly inside `plugins/Velvetfin_1.0.0.1/`.
 4. Restart Jellyfin and confirm that **Velvetfin** shows as **Active** under **Dashboard → Plugins**.
 
 ### 3. TrueNAS SCALE app helper
 
-Copy `Velvetfin-1.0.0.0.zip` and `install-velvetfin.sh` into a share, then run:
+Copy `Velvetfin-1.0.0.1.zip` and `install-velvetfin.sh` into a share, then run:
 
 ```bash
-sudo bash /mnt/<pool>/<share>/install-velvetfin.sh /mnt/<pool>/<share>/Velvetfin-1.0.0.0.zip
+sudo bash /mnt/<pool>/<share>/install-velvetfin.sh /mnt/<pool>/<share>/Velvetfin-1.0.0.1.zip
 ```
 
 The script locates the running Jellyfin container (or accepts `VELVETFIN_CONTAINER=<name>`), refuses downgrades, stages files outside the plugins folder, and restarts the container.

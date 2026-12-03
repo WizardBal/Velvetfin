@@ -4,9 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Jellyfin.Plugin.Velvetfin</RootNamespace>
     <AssemblyName>Jellyfin.Plugin.Velvetfin</AssemblyName>
-    <Version>1.0.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.0.1</Version>
+    <AssemblyVersion>1.0.0.1</AssemblyVersion>
+    <FileVersion>1.0.0.1</FileVersion>
     <Authors>WizardBal</Authors>
     <Copyright>Copyright (C) 2026 Velvetfin contributors</Copyright>
     <Description>A cinematic home screen and personal theme for Jellyfin's web client.</Description>

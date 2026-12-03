@@ -108,6 +108,7 @@ html:not(.mq-look-on)[data-theme="dark"] .MuiAvatar-root {
     --mqh-dot-origin: right center;
     --mqh-switch-offset: -18px;
     --mqh-shade-direction: 270deg;
+    --mqh-svc-glow-pos: 85% 18%;
     --mqh-svc-shade-direction: 270deg;
     --mqh-art-logo-position: right bottom;
     --mqh-chevron-scale: -1;
@@ -121,6 +122,7 @@ html:not(.mq-look-on)[data-theme="dark"] .MuiAvatar-root {
     --mqh-dot-origin: left center;
     --mqh-switch-offset: 18px;
     --mqh-shade-direction: 90deg;
+    --mqh-svc-glow-pos: 15% 18%;
     --mqh-svc-shade-direction: 90deg;
     --mqh-art-logo-position: left bottom;
     --mqh-chevron-scale: 1;
@@ -826,11 +828,9 @@ html.mqh-home .backgroundContainer {
 .mqh-svc-tile {
     all: unset;
     aspect-ratio: 16 / 10;
-    background:
-        radial-gradient(120% 90% at 0% 0%, rgb(var(--svc-rgb) / 20%), transparent 60%),
-        linear-gradient(160deg, rgb(var(--mq-raised-rgb)), rgb(var(--mq-bg-rgb)) 140%);
+    background: linear-gradient(160deg, rgb(var(--mq-raised-rgb)), rgb(var(--mq-bg-rgb)) 140%);
     border-radius: var(--mqh-r);
-    box-shadow: 0 8px 22px rgb(0 0 0 / 32%), inset 0 0 0 1px rgb(255 255 255 / 6%);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 32%), inset 0 0 0 1px rgb(var(--svc-rgb) / 22%);
     cursor: pointer;
     display: block;
     inline-size: 100%;
@@ -841,7 +841,9 @@ html.mqh-home .backgroundContainer {
 }
 
 .mqh-svc-tile::after {
-    background: linear-gradient(var(--mqh-svc-shade-direction, 90deg), rgb(var(--mq-bg-rgb) / 92%) 0%, rgb(var(--mq-bg-rgb) / 72%) 42%, rgb(var(--mq-bg-rgb) / 18%) 64%, transparent 80%);
+    background:
+        radial-gradient(115% 95% at var(--mqh-svc-glow-pos, 15% 18%), rgb(var(--svc-rgb) / 24%), transparent 70%),
+        linear-gradient(var(--mqh-svc-shade-direction, 90deg), rgb(var(--mq-bg-rgb) / 90%) 0%, rgb(var(--mq-bg-rgb) / 68%) 42%, rgb(var(--mq-bg-rgb) / 16%) 64%, transparent 80%);
     content: "";
     inset: 0;
     pointer-events: none;

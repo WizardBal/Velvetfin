@@ -2,6 +2,12 @@
 
 What changed in each public release, newest first.
 
+## What's new in 1.0.0.1
+
+- **Streaming Services tiles:** Restored signature per-service ambient color glow and subtle tinted glass borders on Streaming Services tiles (previously masked by the tile readability scrim), with full RTL glow mirroring.
+- **Responsive layout & Details polish:** Kept phone landscape See-all tiles wide, refined narrow-viewport hover preview padding so late metadata expands cleanly, and aligned enhanced Details ribbon padding and transparent artwork surfaces across desktop and mobile.
+- **Packaging & reliability:** Included `plugin/package/README.md` in reproducible source archives and expanded server-side controller and logo store test coverage.
+
 ## What's new in 1.0.0.0
 
 First public release of Velvetfin — a cinematic home screen, library browser, and personal theme plugin for Jellyfin's web client (`12.0.x` through `12.4.x`).
