@@ -1,0 +1,75 @@
+name: Publish qualified release
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: velvetfin-public-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'WizardBal/Velvetfin' && github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    environment: public-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify and publish the prepared release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_APPROVAL_CONFIGURED: ${{ vars.VELVETFIN_PUBLIC_RELEASE_ENABLED }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_APPROVAL_CONFIGURED" == true ]]
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+(\.[0-9]+){3}$ ]]
+          version="${tag#v}"
+          read -ra lineage <<< "$(git rev-list --parents -n 1 HEAD)"
+          [[ "${#lineage[@]}" == 2 ]]
+          target="${lineage[0]}"
+          parent="${lineage[1]}"
+          [[ "$target" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
+          [[ "$(git diff --name-only --no-renames "$parent" "$target")" == $'SHA256SUMS\nmanifest.json' ]]
+          verify_target() {
+            [[ "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" == "$target" ]]
+            base="$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)"
+            [[ "$base" == "$parent" || "$base" == "$target" ]]
+          }
+          verify_target
+
+          mkdir -p .test-results
+          work="$(mktemp -d .test-results/release-XXXXXX)"
+          trap 'rm -rf -- "$work"' EXIT
+          asset_query='{tagName, isDraft, assets: ([.assets[] | {id, name, digest, size, state}] | sort_by(.name))}'
+          release_view=(release view "$tag" --json tagName,isDraft,assets --jq "$asset_query")
+          gh "${release_view[@]}" > "$work/release.json"
+          mkdir deliver
+          gh release download "$tag" --dir deliver --pattern "Velvetfin-$version.zip" \
+            --pattern "Velvetfin-source-$version.zip" --pattern install-velvetfin.sh --pattern SHA256SUMS
+          previous=()
+          if git cat-file -e "$parent:manifest.json"; then
+            git show "$parent:manifest.json" > "$work/previous-catalog.json"
+            previous=("$work/previous-catalog.json")
+          fi
+          state="$(python3 tools/flat_package.py "$tag" "$work/release.json" "${previous[@]}")"
+          [[ "$(gh "${release_view[@]}")" == "$(cat "$work/release.json")" ]]
+          verify_target
+          if [[ "$state" == draft ]]; then
+            gh release edit "$tag" --draft=false --verify-tag
+          else
+            [[ "$state" == published ]]
+          fi
+          if [[ "$base" != "$target" ]]; then
+            gh api --method PATCH "repos/$GH_REPO/git/refs/heads/main" \
+              -f sha="$target" -F force=false --silent
+          fi

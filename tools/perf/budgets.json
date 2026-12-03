@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "source": "release-review Part B.7",
+  "scopeDecision": "2026-10-29: user delegated the choice; charge Velvetfin and unproven network work, with unchanged numerical limits and separate complete-page measurements.",
+  "measurementScopes": { "requests": "Velvetfin-attributed plus unproven-owner requests", "nonImageBytes": "Velvetfin-attributed plus unproven-owner transferred non-image bytes", "duplicateRequests": "whole current document", "firstHeroMs": "absolute current-document hero visibility", "firstRowMs": "absolute current-document first-row visibility", "layoutShift": "whole current document", "longTasks": "whole current document until complete native-exclusive task proof exists", "maxLongTaskMs": "whole current document; strictly below 200 ms at 4x and 6x" },
+  "small-lan": { "firstHeroMs": 1500, "firstRowMs": 1000, "requests": 40, "duplicateRequests": 0, "nonImageBytes": 300000, "longTasks": 2, "layoutShift": 0.05 },
+  "large-lan": { "firstHeroMs": 2500, "firstRowMs": 2000, "requests": 45, "duplicateRequests": 0, "nonImageBytes": 1500000, "longTasks": 4, "layoutShift": 0.05 },
+  "large-slow-nas": { "firstHeroMs": 8000, "firstRowMs": 7000, "requests": 45, "duplicateRequests": 0, "nonImageBytes": 1500000, "longTasks": 4, "layoutShift": 0.1 },
+  "interaction": { "previewP95Ms": 120, "clickP95Ms": 150 },
+  "shippedGzipBytes": { "velvetfin.js": 91000, "boot.js": 5099, "home.css": 13800, "theme.css": 9235 },
+  "leaks": {
+    "heapGrowthBytes": 5000000, "domGrowth": 0, "listenerGrowth": 0, "timerGrowth": 0, "observerGrowth": 0,
+    "accountSwitchDriver": {
+      "hashes": ["c024ebcf89d72626d388bde16a978067b3194497045425f06dccb7eb9e646a76", "22aeeb81a99bc9f5a9412d51f1900f71ace8b45d85a4508c389db533693e593d"],
+      "pointerEvents": ["mousemove", "pointerdown", "pointerup", "touchstart", "touchend", "touchcancel", "mousedown", "mouseup", "click", "auxclick", "dblclick", "contextmenu"]
+    },
+    "nativeDetachedRoots": [
+      ["jQuerySupport", "l", "DIV", 1, 50985, "/web/node_modules.jquery.bundle.js", "af171954fd539e35a4c2c78d642b8c125388c4116bf1f2bf8aa3bcf13620fc74"],
+      ["jQuerySupport", "c", "DIV", 1, 50985, "/web/node_modules.jquery.bundle.js", "af171954fd539e35a4c2c78d642b8c125388c4116bf1f2bf8aa3bcf13620fc74"],
+      ["jQuery", "Gt", "A", 1, 1211, "/web/node_modules.jquery.bundle.js", "af171954fd539e35a4c2c78d642b8c125388c4116bf1f2bf8aa3bcf13620fc74"],
+      ["DashboardAnchor", "o", "A", 1, 466823, "/web/main.jellyfin.bundle.js", "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e", [
+        ["p", 1, 328445, "/web/main.jellyfin.bundle.js", "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e"],
+        ["o", 1, 314196, "/web/main.jellyfin.bundle.js", "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e"]
+      ]]
+    ],
+    "nativeSearchSelection": {
+      "source": ["gr", 1, 114360, "/web/node_modules.react-dom.bundle.js", "d40ac0dd2fca0fa59eba45b1205c416950173bcd493af3ae237be2c7961da78c"],
+      "attributes": ["id", "class", "type", "data-keyboard", "placeholder", "autocomplete", "value"]
+    },
+    "nativeListeners": {
+      "home-details-back": [
+        ["document", "animationend", 1, 12364, "/web/main.jellyfin.bundle.js?26148176bec435074cdd", "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e", 190],
+        ["detached", "touchcancel", 0, 6865, "/web/35308.0b1567d9abe0bdae4331.chunk.js", "63604d28cc8b7e4654edb28bcbde4e6aba107548bb77d737f244e8cadb89dea7", 1]
+      ],
+      "mixed-navigation": [
+        ["document", "animationend", 1, 12364, "/web/main.jellyfin.bundle.js?26148176bec435074cdd", "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e", 9]
+      ]
+    }
+  },
+  "server": { "indexAddedMs": 5, "parallelClients": 50, "settingsUsers": 50, "cancelMs": 2000 }
+}

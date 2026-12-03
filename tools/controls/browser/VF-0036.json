@@ -1,0 +1,13 @@
+{
+  "id": "3.3",
+  "behaviours": [
+    "VF-0036"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "uildRow});const{UserStat",
+  "after": "uildRow});const titleRecordWithoutCaching=Services.titleRecord.bind(Services);Services.titleRecord=function(item){remember(item);return titleRecordWithoutCaching(item)};const{UserStat",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0036",
+  "failure_pattern": "VF-0036"
+}

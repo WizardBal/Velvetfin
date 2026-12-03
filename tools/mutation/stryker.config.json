@@ -1,0 +1,29 @@
+{
+  "testRunner": "command",
+  "commandRunner": { "command": "node tools/mutation/test_js.cjs" },
+  "coverageAnalysis": "off",
+  "mutate": [
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/details.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/repairs.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/browse.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/services.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/sidebar.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/boot.js",
+    "plugin/src/Jellyfin.Plugin.Velvetfin/Configuration/configPage.html"
+  ],
+  "ignorePatterns": [".test-results", "deliver", "**/bin", "**/obj", "**/node_modules", "**/__pycache__"],
+  "reporters": ["clear-text", "progress", "json", "html"],
+  "jsonReporter": { "fileName": ".test-results/mutation/js-mutation.json" },
+  "htmlReporter": { "fileName": ".test-results/mutation/js-mutation.html" },
+  "tempDirName": ".test-results/mutation/sandboxes",
+  "thresholds": { "high": 90, "low": 80, "break": 80 },
+  "dryRunTimeoutMinutes": 15,
+  "timeoutMS": 30000,
+  "timeoutFactor": 2,
+  "concurrency": 4,
+  "cleanTempDir": false,
+  "symlinkNodeModules": false
+}

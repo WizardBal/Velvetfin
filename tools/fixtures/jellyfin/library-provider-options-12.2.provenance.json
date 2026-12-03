@@ -1,0 +1,12 @@
+{
+  "kind": "Actual native read-only API descriptor data; not source code or a passing release receipt",
+  "runtime": "12.2",
+  "endpoint": "/Libraries/AvailableOptions?isNewLibrary=true, with each retained ByContentType query",
+  "sourceRun": "run-180",
+  "sha256": "06478bb89fb381a9c28054949cfcb45f59a2beea66949432dbc9e3aaeea18353",
+  "nativeDllSha256": {
+    "Jellyfin.Api.dll": "65ea5001d510d2ab6a2d250a462476cf38ee2b505b7538156d26f664945a5654",
+    "MediaBrowser.Model.dll": "d90920c66275b3f3c6e64a0a5cbb72dc752c472ddb78ea3ee579a6d15ac9f1f8",
+    "MediaBrowser.Providers.dll": "09c915b8db25685ede2da94c89c022ab8bbee32d230152c6a535b0103a062a99"
+  }
+}

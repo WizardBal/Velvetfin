@@ -1,0 +1,13 @@
+{
+  "behaviours": [
+    "VF-0467"
+  ],
+  "after": "return e!==t",
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/boot.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_boot_home_readiness.cjs",
+  "failure_pattern": "VF-0467 pending native identity retains the validated mask until matching adoption or deadline",
+  "id": "B7.early-home-pending-identity",
+  "test_pattern": "^VF-0467 pending native identity retains the validated mask until matching adoption or deadline",
+  "before": "return e!==null&&e!==void 0&&e!==\"\"&&e!==t"
+}

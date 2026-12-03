@@ -1,0 +1,13 @@
+{
+  "id": "2.9",
+  "behaviours": [
+    "VF-0029"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "localStorage.removeItem(key",
+  "after": "localStorage.clear(",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0029",
+  "failure_pattern": "VF-0029"
+}

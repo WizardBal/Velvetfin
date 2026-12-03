@@ -1,0 +1,243 @@
+/* The restrained look for the admin pages: palette, typography, cards and form controls. Tables and forms keep stock's layout.
+   The gate enables this sheet only while html.mq-admin is set, so no other page pays for it. It sits before stock's page chunks,
+   and stock's theme can land before or after theme-core, so every rule here wins on weight. */
+html.mq-admin,
+html.mq-admin[data-theme] {
+    /* Labels and help text read at stock's strength. */
+    --jf-palette-text-secondary: rgb(var(--mq-text-rgb) / 70%);
+
+    /* The plugin configuration keeps disabled rows readable on the admin look. */
+    --mq-admin-row-off-opacity: 0.75;
+
+    /* Error actions use the semantic danger palette. */
+    --mq-danger-rgb: 247 99 87;
+    --jf-palette-error-main: rgb(var(--mq-danger-rgb));
+    --jf-palette-error-mainChannel: var(--mq-danger-rgb);
+    --jf-palette-error-contrastText: rgb(var(--mq-bg-rgb));
+    --jf-palette-error-contrastTextChannel: var(--mq-bg-rgb);
+
+    /* Information uses a neutral fill that reads with white icons or dark text. */
+    --mq-info-rgb: 136 137 145;
+    --jf-palette-info-main: rgb(var(--mq-info-rgb));
+    --jf-palette-info-mainChannel: var(--mq-info-rgb);
+    --jf-palette-info-light: rgb(var(--mq-info-rgb));
+    --jf-palette-info-lightChannel: var(--mq-info-rgb);
+    --jf-palette-info-dark: rgb(var(--mq-info-rgb));
+    --jf-palette-info-darkChannel: var(--mq-info-rgb);
+    --jf-palette-Alert-infoColor: rgb(var(--mq-text-rgb));
+    --jf-palette-Alert-infoFilledBg: rgb(var(--mq-raised-rgb));
+    --jf-palette-Alert-infoIconColor: rgb(var(--mq-dim-rgb));
+    --jf-palette-Alert-infoStandardBg: rgb(var(--mq-raised-rgb));
+    --jf-palette-LinearProgress-infoBg: rgb(var(--mq-text-rgb) / 20%);
+    --jf-palette-LinearProgress-secondaryBg: rgb(var(--mq-text-rgb) / 20%);
+    --jf-palette-Slider-infoTrack: rgb(var(--mq-text-rgb) / 20%);
+    --jf-palette-Slider-secondaryTrack: rgb(var(--mq-accent-rgb));
+    --jf-palette-Switch-infoDisabledColor: rgb(var(--mq-text-rgb) / 20%);
+    --jf-palette-Switch-primaryDisabledColor: rgb(var(--mq-text-rgb) / 20%);
+    --jf-palette-Switch-secondaryDisabledColor: rgb(var(--mq-text-rgb) / 20%);
+
+    /* The plugin configuration page uses this for its sliders. */
+    --mq-accent: rgb(var(--mq-accent-rgb));
+}
+
+/* A card's name and the line under it read alike, as in stock. theme-core dims a plain card line, which put the name below its own
+   second line. A first line and the name on a tile keep the full text colour. */
+html.mq-admin :is(.cardText:not(.cardText-first, .cardDefaultText), .cardText-secondary) {
+    color: var(--jf-palette-text-secondary);
+}
+
+/* Keyboard focus. Fields have stock's own line, in the lifted accent. */
+html.mq-admin :is(a, button, [role="button"], [role="tab"], [role="menuitem"], [role="option"]):focus-visible {
+    outline-offset: 2px;
+}
+
+/* A drawer link, a tab, a card and a filter chip fill a box that clips what passes its edge, and the buttons in the top bar touch the
+   top of the screen, so their ring is drawn just inside them. A dark line inside the ring keeps it clear of a selected or accent fill.
+   A card's ring follows the paper's top corners. */
+:where(html).mq-admin :is(.MuiListItemButton-root, .MuiTab-root, .MuiCardActionArea-root, .MuiChip-root, .MuiAppBar-root .MuiIconButton-root, .mqx-hbtn):focus-visible {
+    box-shadow: inset 0 0 0 4px rgb(var(--mq-bg-rgb));
+    outline-offset: -2px;
+}
+
+html.mq-admin .MuiCardActionArea-root:focus-visible {
+    border-start-end-radius: inherit;
+    border-start-start-radius: inherit;
+}
+
+/* MUI writes stock's font onto these parts itself. Table body cells keep their
+   native font so the look does not truncate more data inside native column widths. */
+html.mq-admin .MuiTableCell-root:where(:not(.MuiTableCell-body)),
+html.mq-admin :is(.MuiListSubheader-root, .MuiTable-root, .MuiAlert-root, .MuiAlert-message, .MuiBadge-badge,
+    .MuiAvatar-root, .MuiAutocomplete-paper, .MuiSnackbarContent-root, .MuiSlider-valueLabel, .MuiSlider-markLabel, .MuiPaginationItem-root,
+    .MuiPickersInputBase-root, .MuiPickersInputBase-sectionsContainer, .MuiPickersInputBase-section, .MuiPickersInputBase-sectionContent,
+    .MuiPickersOutlinedInput-notchedOutline, .MuiPickersCalendarHeader-labelContainer, .MuiPickersFadeTransitionGroup-root, .MuiDayCalendar-weekNumber,
+    .MuiPickersMonth-monthButton, .MuiPickersYear-yearButton, .MuiClockNumber-root) {
+    font-family: var(--mq-font);
+}
+
+/* A table cell keeps stock's ring inside its edge, but the table writes stock's blue into it when the page is built. */
+html.mq-admin .MuiTableCell-root:focus-visible {
+    outline-color: var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+}
+
+@media (forced-colors: active) {
+    html.mq-admin :is(a, button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], .MuiTableCell-root):focus-visible {
+        --mq-focus-color: Highlight;
+    }
+}
+
+/* Text links read as text. A plugin's own page writes plain links, which the browser would paint blue. */
+html.mq-admin .button-link,
+html.mq-admin :where(.page, .dialog) a:not([class]) {
+    color: rgb(var(--mq-text-rgb));
+}
+
+html.mq-admin .button-link:hover,
+html.mq-admin :where(.page, .dialog) a:not([class]):hover {
+    color: rgb(var(--mq-accent-text-rgb));
+}
+
+/* A secondary action, such as Cancel or Scan All Libraries, is neutral, like the look's own Customize button. A dangerous action is
+   outlined in the error colour, which at a red accent is the accent's colour too, so this keeps the two apart on every accent. */
+html.mq-admin :is(.MuiButton-outlinedPrimary, .MuiButton-textPrimary) {
+    --jf-palette-primary-main: rgb(var(--mq-text-rgb));
+    --jf-palette-primary-mainChannel: var(--mq-text-rgb);
+}
+
+/* Accent as a thin line takes the lifted accent, solid. Filled controls keep the accent itself. */
+html.mq-admin :is(.MuiOutlinedInput-root, .MuiInput-root) {
+    --jf-palette-primary-main: rgb(var(--mq-accent-text-rgb));
+}
+
+html.mq-admin .MuiTabs-indicator {
+    background-color: rgb(var(--mq-accent-text-rgb));
+}
+
+/* theme-core has these too, but stock's theme can land after it. */
+html.mq-admin :is(.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused, .button-flat:hover, .emby-tab-button:hover) {
+    color: rgb(var(--mq-accent-text-rgb));
+}
+
+html.mq-admin :is(.emby-input, .emby-textarea):focus {
+    border-color: rgb(var(--mq-accent-text-rgb));
+}
+
+/* Stock's error red is too dark to read on these surfaces, and this one reads at 4.5:1 on all of them, while a white glyph on it, as on
+   an error in the Alerts list, still reads at 3:1. Dangerous actions are outlined, so they differ from a primary action by shape as
+   well as colour, on every accent. */
+html.mq-admin :is(.MuiButton-containedError, .button-delete):not(.Mui-disabled, :disabled) {
+    background: none;
+    box-shadow: inset 0 0 0 1px rgb(var(--mq-danger-rgb));
+    color: rgb(var(--mq-danger-rgb));
+}
+
+html.mq-admin .MuiButton-outlinedError:not(.Mui-disabled) {
+    border-color: rgb(var(--mq-danger-rgb));
+}
+
+:where(html).mq-admin :is(.MuiButton-containedError, .MuiButton-outlinedError, .button-delete):not(.Mui-disabled, :disabled):hover {
+    background: rgb(var(--mq-danger-rgb) / 14%);
+}
+
+html.mq-admin .defaultCardBackground {
+    background-color: rgb(var(--mq-raised-rgb));
+}
+
+/* An avatar's glyph sits on the accent, on the information grey or on the error colour. Stock writes it white, which a light accent
+   or that grey is too pale for, so it takes the colour that reads on the accent, and the grey and the error colour read with both. */
+html.mq-admin .MuiAvatar-root,
+html.mq-admin .MuiAvatar-root > .MuiSvgIcon-root {
+    color: rgb(var(--mq-on-accent-rgb));
+}
+
+/* Plain boxes and sliders, as on a plugin's own page. */
+html.mq-admin :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+    accent-color: rgb(var(--mq-accent-rgb));
+}
+
+/* A dialog keeps its glass, whichever way round the sheets landed, until it fills the screen. Then it is a page: square and solid. */
+html.mq-admin .dialog {
+    background-color: rgb(var(--mq-raised-rgb) / 88%);
+}
+
+html.mq-admin .dialog.dialog-fullscreen {
+    backdrop-filter: none;
+    background-color: rgb(var(--mq-raised-rgb));
+    border-radius: 0;
+}
+
+/* The build preserves this inclusive native breakpoint on older WebViews. */
+@media (width <= 80em), (height <= 45em) {
+    html.mq-admin .dialog:is(.dialog-fixedSize, .dialog-fullscreen-lowres) {
+        backdrop-filter: none;
+        background-color: rgb(var(--mq-raised-rgb));
+        border-color: transparent;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+html.mq-admin .MuiDialog-paperFullScreen {
+    --mq-mui-paper-fill: rgb(var(--mq-raised-rgb));
+    --mq-mui-paper-radius: 0;
+    --mq-mui-paper-shadow: none;
+
+    backdrop-filter: none;
+    border-color: transparent;
+}
+
+/* Headings match the section titles, at stock's sizes. A list's rows stay as stock draws them, even where stock writes them as
+   headings, such as the names in Scheduled Tasks and Logs. */
+html.mq-admin :where(.MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3, h1, h2, h3):where(:not(.MuiListItemText-root *, .listItemBodyText)) {
+    color: rgb(var(--mq-text-rgb));
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+html.mq-admin .MuiButton-textInherit {
+    color: rgb(var(--mq-text-rgb));
+}
+
+/* Cards and fields take the look's corners, and a filter that is not selected stays neutral. */
+html.mq-admin .MuiPaper-rounded {
+    border-radius: var(--mq-radius);
+}
+
+html.mq-admin :is(.emby-input, .emby-textarea, .emby-select-withcolor) {
+    border-radius: calc(var(--mq-radius) * 0.6);
+}
+
+/* The look's font is wider than stock's, so a row of tabs that just fitted a phone can run past the edge. It scrolls instead of
+   hiding the last tab. It changes nothing while the tabs fit. */
+html.mq-admin .MuiTabs-fixed {
+    /* velvetfin-allow-important: MUI fixes both axes to hidden inline. Keep the block-axis clipping while tabs scroll. */
+    overflow: auto hidden !important;
+}
+
+html.mq-admin .MuiChip-colorDefault.MuiChip-filled {
+    background-color: rgb(var(--mq-text-rgb) / 12%);
+}
+
+:where(html).mq-admin .MuiChip-colorDefault.MuiChip-clickable:hover {
+    background-color: rgb(var(--mq-text-rgb) / 20%);
+}
+
+/* Metadata's native tree hard-codes blue with !important. Keep its geometry and
+   use a neutral selected surface with the readable accent for the title. */
+html.mq-admin .jstree-default .jstree-wholerow-hovered,
+html.mq-admin .jstree-default .jstree-wholerow-clicked {
+    --mq-tree-background: rgb(var(--mq-text-rgb) / 12%);
+
+    /* velvetfin-allow-important: Native hover and selection set blue tree backgrounds with !important. */
+    background: var(--mq-tree-background) !important;
+}
+
+html.mq-admin .jstree-default .jstree-wholerow-clicked {
+    --mq-tree-background: rgb(var(--mq-raised-rgb));
+}
+
+html.mq-admin .jstree-default .jstree-clicked,
+html.mq-admin .button-accent-flat {
+    /* velvetfin-allow-important: Native hovered tree titles and metadata Save set white and blue ink with !important. */
+    color: rgb(var(--mq-accent-text-rgb)) !important;
+}

@@ -1,0 +1,30 @@
+<!doctype html><html class="layout-desktop"><meta charset="utf-8"><title>Velvetfin Feeds customization regression</title>
+<script>
+const q=new URLSearchParams(location.search);document.documentElement.className='layout-'+(q.get('layout')||'desktop');document.documentElement.dir=q.get('dir')||'ltr';
+for(const key of ['home','feeds','libraries','look'])localStorage.removeItem('velvetfin:section:'+key);
+</script>
+<link id="velvetfin-theme" rel="stylesheet" href="theme-core.css"><link rel="stylesheet" href="home.css"><link id="velvetfin-customize" rel="stylesheet" href="customize.css">
+<style>
+:root{--mq-bg-rgb:11 12 15;--mq-raised-rgb:27 28 34;--mq-text-rgb:245 245 247;--mq-dim-rgb:152 153 162;--mq-radius:14px}
+body{margin:0;background:#0b0c0f;color:#eee;font:16px system-ui}button{font:inherit}
+.skinHeader,.MuiAppBar-root{display:flex;position:fixed;inset-inline:0;top:0;align-items:center;min-height:56px;z-index:1000;background:#191c22;color:#eee}
+.headerTop,.headerRight,.MuiToolbar-root{display:flex;align-items:center}.headerRight{margin-inline-start:auto}
+.MuiToolbar-root{width:100%;min-width:0;padding:0 12px;box-sizing:border-box;gap:4px}
+.MuiToolbar-root>.MuiBox-root:first-of-type{display:flex;flex-grow:1;justify-content:flex-end;align-items:center}
+.MuiToolbar-root>.MuiBox-root:last-child{flex-grow:0}.MuiIconButton-root{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:0;padding:8px;background:none;color:inherit;text-decoration:none;border-radius:50%}
+.MuiSvgIcon-root{width:24px;height:24px;fill:currentColor}.MuiAvatar-root{width:32px;height:32px;border-radius:50%;background:#67718c;overflow:hidden}.MuiTouchRipple-root,.MuiBadge-badge{display:none}
+.hide,[hidden]{display:none!important}main{padding:2rem;color:#aaa}#testResult{font-size:.8rem}
+</style>
+<script id="velvetfin-config" type="application/json">{"theme":true,"home":true}</script>
+<div id="legacy-header">__LEGACY_HEADER__</div>
+<main><h1>Your home, your feeds</h1><p>Choose which feeds appear on your home screen.</p><p id="testResult">Running…</p></main>
+<script>
+// Each scenario starts with fresh fixture section state; production migration/persistence is tested separately.
+for(const prefix of ['marquee','velvetfin'])for(const key of ['home','feeds','look','libraries'])localStorage.removeItem(prefix+':section:'+key);
+const savedPreferences=new Map();
+const nativeModernHeader=__MODERN_HEADER_JSON__;
+window.ApiClient={serverId:()=> 'server',getCurrentUserId:()=> 'viewer',getUrl:(path,params)=>{const url=new URL(path,location.href);for(const [key,value]of Object.entries(params||{}))url.searchParams.set(key,value);return url.href;},
+getJSON:async url=>{const path=new URL(url,location.href).pathname;if(path.includes('DisplayPreferences'))return {CustomPrefs:savedPreferences.get('viewer')||{}};if(path.includes('Velvetfin/Settings'))return {defaultHidden:[]};if(path.includes('UserViews'))return {Items:[{Id:'movies',Name:'Movies',CollectionType:'movies'},{Id:'shows',Name:'TV Shows',CollectionType:'tvshows'}]};return {Items:[]};},
+ajax:async options=>{savedPreferences.set('viewer',JSON.parse(options.data).CustomPrefs);return {};}};
+</script>
+<script src="customize.js"></script><script src="velvetfin.js"></script><script src="customize-setup.js"></script></html>

@@ -1,0 +1,13 @@
+{
+  "id": "4.12",
+  "behaviours": [
+    "VF-0053"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(PLAYBACK_ROUTE.test(location.hash))return;const",
+  "after": "const",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0053",
+  "failure_pattern": "VF-0053"
+}

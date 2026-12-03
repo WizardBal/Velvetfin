@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Velvetfin browser regressions</title>
+<style>body{font:16px system-ui;background:#0b0c0f;color:#eee;padding:1rem}button{font:inherit;padding:.6rem 1rem}li{padding:.3rem}.pass{color:#86e2aa}.fail{color:#ff8f8f}iframe{border:0;height:1000px;position:absolute;left:0;top:500px}#frames{overflow:hidden;position:relative;height:0}</style>
+<h1>Velvetfin browser regression matrix</h1><p>Production Velvetfin JavaScript and styles with native Jellyfin season rendering, list HTML and CSS.</p>
+<button id="run">Run regression matrix</button><strong id="status"></strong><ol id="results"></ol><div id="frames"></div>
+<script>
+const scenarios=[
+ {page:'home-startup',width:1440,startupBaseline:true},
+ {page:'home-startup',width:1440},{page:'home-startup',width:375,layout:'mobile'},
+ {page:'home-startup',width:1440,signInDelay:1100},{page:'home-startup',width:1440,preferenceDelay:700,holdInitialPreferences:1},
+ {page:'home-startup',width:1440,preferenceDelay:700,storedActor:1},
+ {width:3840,count:10,baseline:true},
+ {width:3840,count:10},{width:1440,count:10},{width:768,count:10},{width:375,count:10,layout:'mobile'},
+ {width:1440,count:0},{width:1440,count:1},{width:1440,count:100},{width:1440,count:10,delay:600},
+ {width:1440,count:10,theme:'off'},{width:1440,count:10,layout:'tv'},{width:375,count:1,layout:'mobile'},
+ {width:1440,count:10,dir:'rtl'},
+ {width:1440,count:100,scrolledModal:1,modalBaseline:true},{width:1440,count:100,scrolledModal:1},{width:375,count:100,layout:'mobile',scrolledModal:1},
+ {page:'episode',width:3840,count:11},{page:'episode',width:1440,count:11},{page:'episode',width:768,count:11},
+ {page:'episode',width:375,count:11,layout:'mobile'},{page:'episode',width:1440,count:0},{page:'episode',width:1440,count:1},
+ {page:'episode',width:1440,count:100},{page:'episode',width:1440,count:11,delay:600},{page:'episode',width:1440,count:11,orphan:1},
+ {page:'episode',width:1440,count:11,dir:'rtl'},{page:'episode',width:1440,count:11,theme:'off'},{page:'episode',width:1440,count:11,layout:'tv'},
+ {page:'image',width:1440},
+ {page:'episode',width:1440,count:11,scrollerDelay:1},
+ {page:'episode',width:1440,count:11,scrollerDelay:1,scrollerGuardOff:1,scrollerBaseline:true},
+ {page:'episode',width:1440,count:11,longTracks:1,subtitles:'off'},
+ {page:'episode',width:375,count:11,layout:'mobile',longTracks:1,subtitles:'off'},
+ {page:'episode',width:1440,mediaType:'Movie',longTracks:1},
+ {page:'episode',width:375,mediaType:'Movie',layout:'mobile',subtitles:'off'},
+ {page:'customize',width:1440,headerBaseline:true},
+ {page:'customize',width:1440},{page:'customize',width:768},{page:'customize',width:1440,noActionBox:1},
+ {page:'customize',width:375,layout:'mobile'},{page:'customize',width:320,layout:'mobile'},
+ {page:'customize',width:375,layout:'mobile',dir:'rtl'}
+];
+document.getElementById('run').onclick=async function(){
+ this.disabled=true;document.getElementById('results').textContent='';let failures=0,checks=0;
+ window.velvetfinMatrixOutcomes=[];
+ for(const scenario of scenarios){
+   document.getElementById('status').textContent=' Running '+JSON.stringify(scenario);
+   const frame=document.createElement('iframe');frame.width=scenario.width;
+   // These scenarios assert visible geometry and animation-frame work. Firefox
+   // throttles offscreen frames once the growing results list pushes them below
+   // the viewport; a clipped parking area is not a visible Jellyfin page.
+   frame.style.cssText='position:fixed;top:0;left:0;z-index:10';
+   const result=new Promise(resolve=>{
+     const receive=event=>{if(event.source!==frame.contentWindow||event.origin!==location.origin||event.data.type!=='velvetfin-season-test')return;clearTimeout(timeout);window.removeEventListener('message',receive);resolve(event.data);};
+     const timeout=setTimeout(()=>{window.removeEventListener('message',receive);resolve({ok:false,message:'Scenario timeout'});},scenario.page==='home-startup'?45000:15000);
+     window.addEventListener('message',receive);
+   });
+   frame.src=(scenario.startupBaseline?'home-startup-baseline.html?':scenario.baseline?'season-baseline.html?':scenario.headerBaseline?'customize-baseline.html?':(scenario.page||'season')+'.html?')+new URLSearchParams(scenario);document.getElementById('frames').append(frame);
+   const outcome=await result;
+   if(scenario.startupBaseline){outcome.ok=!outcome.ok&&/Home survives the first account-monitor tick/.test(outcome.message);outcome.message=outcome.ok?'1.2.0.18 startup sequence reproduces the disappearing home':outcome.message;}
+   if(scenario.baseline){outcome.ok=!outcome.ok&&/wide 16:9 image/.test(outcome.message);outcome.message=outcome.ok?'Previous release reproduces the vertical-slice regression':outcome.message;}
+   if(scenario.scrollerBaseline){outcome.ok=!outcome.ok&&/scroll button pair/.test(outcome.message);outcome.message=outcome.ok?'Missing lifecycle guard reproduces duplicate native scroll controls':outcome.message;}
+   if(scenario.modalBaseline){outcome.ok=!outcome.ok&&/Scrolled details modal overlay covers/.test(outcome.message);outcome.message=outcome.ok?'Page containment reproduces the former offscreen modal':outcome.message;}
+   if(scenario.headerBaseline){outcome.ok=!outcome.ok&&/active React header after hidden legacy handoff/.test(outcome.message);outcome.message=outcome.ok?'Previous placement strands Customize in the hidden native header':outcome.message;}
+   // Keep the actual assertion outcomes. A summary string is insufficient to
+   // establish that a particular behavior assertion executed and passed.
+   window.velvetfinMatrixOutcomes.push({scenario,outcome});
+   const row=document.createElement('li');row.className=outcome.ok?'pass':'fail';
+   checks+=(outcome.report?.results||[]).length;failures+=!outcome.ok;
+   row.textContent=(outcome.ok?'PASS ':'FAIL ')+JSON.stringify(scenario)+(outcome.message?' — '+outcome.message:'');document.getElementById('results').append(row);frame.remove();
+ }
+ document.getElementById('status').textContent=(failures?'FAIL':'PASS')+': '+scenarios.length+' scenarios, '+checks+' checks, '+failures+' failures';this.disabled=false;
+};
+</script>

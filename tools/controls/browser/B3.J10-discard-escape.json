@@ -1,0 +1,13 @@
+{
+  "id": "B3.J10-discard-escape",
+  "behaviours": [
+    "VF-0305"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "if (event.key === \"Escape\") {\n        event.stopPropagation();\n        close();\n      }\n      if (event.key === \"Tab\") focusNextControl(panel, event);",
+  "after": "if (event.key === \"Escape\") {\n        event.stopPropagation();\n        controls.done.click();\n      }\n      if (event.key === \"Tab\") focusNextControl(panel, event);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_customize_dismiss.cjs",
+  "test_pattern": "^J10 Escape discards",
+  "failure_pattern": "^J10 Escape discards"
+}

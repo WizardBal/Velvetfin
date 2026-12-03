@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.zip binary
+*.dll binary
+*.br binary
+tools/fixtures/jellyfin/library-provider-options-12.2.provenance.json -text

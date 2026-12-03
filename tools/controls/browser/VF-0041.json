@@ -1,0 +1,13 @@
+{
+  "id": "3.8",
+  "behaviours": [
+    "VF-0041"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "before": "    if (shown && !item._mqFull && !item.Overview) enrichMountedHomePreview(owner, shown, item, actor);",
+  "after": "    if (shown && !item.Overview) enrichMountedHomePreview(owner, shown, item, actor);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0041",
+  "failure_pattern": "VF-0041"
+}

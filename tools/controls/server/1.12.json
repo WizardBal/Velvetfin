@@ -1,0 +1,11 @@
+{
+  "id": "1.12",
+  "behaviours": [
+    "VF-0020"
+  ],
+  "file": "plugin/package/install-velvetfin.sh",
+  "before": "STAGING_ROOT=$(mktemp -d \"$CONFIG/.velvetfin-staging.XXXXXXXX\")",
+  "after": "STAGING_ROOT=$(mktemp -d \"$CONFIG/plugins/.velvetfin-staging.XXXXXXXX\")",
+  "suite": "installer",
+  "failure_pattern": "test_install_has_one_versioned_folder"
+}

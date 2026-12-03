@@ -1,0 +1,207 @@
+{
+  "scope": "Reduced actual failed run250 native model regression; not complete capture or qualification evidence",
+  "sourceSha256": "7fd9a7b6ce54efad1893afd1aae6cb35830d905a1b5ed9772ced33fe7250cb02",
+  "query": {
+    "schema": "native-resource-buffer-observation/v1",
+    "targetId": "C99AA43BD54AB1754295A285E09D7CE2",
+    "method": "performance.getEntriesByType(\"resource\").map(entry=>entry.toJSON())",
+    "frame": {
+      "targetId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "method": "Page.getFrameTree",
+      "params": {},
+      "startedAt": 1793318692351,
+      "response": {
+        "frameTree": {
+          "frame": {
+            "id": "C99AA43BD54AB1754295A285E09D7CE2",
+            "loaderId": "C773BB86A51B1E4D71505D9E256DC381",
+            "url": "http://127.0.0.1:8197/web/",
+            "urlFragment": "#/home",
+            "domainAndRegistry": "",
+            "securityOrigin": "http://127.0.0.1:8197",
+            "securityOriginDetails": {
+              "isLocalhost": true
+            },
+            "mimeType": "text/html",
+            "adFrameStatus": {
+              "adFrameType": "none"
+            },
+            "secureContextType": "SecureLocalhost",
+            "crossOriginIsolatedContextType": "NotIsolated",
+            "gatedAPIFeatures": []
+          }
+        }
+      },
+      "completedAt": 1793318692352
+    },
+    "frameAfter": {
+      "targetId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "method": "Page.getFrameTree",
+      "params": {},
+      "startedAt": 1793318692383,
+      "response": {
+        "frameTree": {
+          "frame": {
+            "id": "C99AA43BD54AB1754295A285E09D7CE2",
+            "loaderId": "C773BB86A51B1E4D71505D9E256DC381",
+            "url": "http://127.0.0.1:8197/web/",
+            "urlFragment": "#/home",
+            "domainAndRegistry": "",
+            "securityOrigin": "http://127.0.0.1:8197",
+            "securityOriginDetails": {
+              "isLocalhost": true
+            },
+            "mimeType": "text/html",
+            "adFrameStatus": {
+              "adFrameType": "none"
+            },
+            "secureContextType": "SecureLocalhost",
+            "crossOriginIsolatedContextType": "NotIsolated",
+            "gatedAPIFeatures": []
+          }
+        }
+      },
+      "completedAt": 1793318692384
+    },
+    "wallBefore": 1793318692352,
+    "wallAfter": 1793318692383,
+    "nodeBeforeEpochMs": 1793318692352.552,
+    "nodeAfterEpochMs": 1793318692383.577,
+    "startedAt": 1793318692352,
+    "completedAt": 1793318692384,
+    "response": {
+      "documentURL": "http://127.0.0.1:8197/web/#/home",
+      "timeOrigin": 1793318662059.3,
+      "sampleTime": 30294.200000047684,
+      "resources": [
+        {
+          "name": "http://127.0.0.1:8197/web/blurhash.worker.bundle.js",
+          "entryType": "resource",
+          "startTime": 291.60000014305115,
+          "duration": -6.800000190734863,
+          "navigationId": 9074,
+          "initiatorType": "other",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/javascript",
+          "contentEncoding": "br",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 291.60000014305115,
+          "domainLookupStart": 291.60000014305115,
+          "domainLookupEnd": 291.60000014305115,
+          "connectStart": 291.60000014305115,
+          "secureConnectionStart": 0,
+          "connectEnd": 291.60000014305115,
+          "requestStart": 291.60000014305115,
+          "responseStart": 291.60000014305115,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 0,
+          "responseEnd": 284.7999999523163,
+          "transferSize": 32770,
+          "encodedBodySize": 32470,
+          "decodedBodySize": 73376,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "targetId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "requestId": "C773BB86A51B1E4D71505D9E256DC381",
+      "hop": 0,
+      "loaderId": "C773BB86A51B1E4D71505D9E256DC381",
+      "frameId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "documentURL": "http://127.0.0.1:8197/web/",
+      "method": "GET",
+      "url": "http://127.0.0.1:8197/web/",
+      "type": "document",
+      "timestamp": 1227518.596883,
+      "wallTime": 1793318662.059491,
+      "at": 1793318662059.491,
+      "requestObservedAt": 1793318662058,
+      "endObservedAt": 1793318662079,
+      "requestSequence": 1,
+      "endSequence": 38,
+      "initiator": {
+        "type": "other"
+      },
+      "initiatorStack": "",
+      "armed": false,
+      "redirect": false,
+      "responseTimestamp": 1227518.606356,
+      "responseHeaderBytes": 282,
+      "status": 200,
+      "contentType": "text/html",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "chunks": [
+        {
+          "timestamp": 1227518.608399,
+          "dataLength": 6921,
+          "encodedDataLength": 0
+        }
+      ],
+      "endTimestamp": 1227518.60597,
+      "finishedTimestamp": 1227518.60597,
+      "finishedBytes": 2077,
+      "terminal": "finished",
+      "responseHeaders": {
+        "cache-control": "no-cache",
+        "content-encoding": "br",
+        "content-length": "1795",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Fri, 30 Oct 2026 00:04:21 GMT",
+        "etag": "\"mq-81786d8250ea-8df2e450b6bb848-br\"",
+        "server": "Kestrel",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff"
+      },
+      "protocol": "http/1.1"
+    },
+    {
+      "targetId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "requestId": "CBE3E3653F478C30E9E8F7F7FFA7ABB6",
+      "hop": 0,
+      "loaderId": "",
+      "frameId": "C99AA43BD54AB1754295A285E09D7CE2",
+      "documentURL": "http://127.0.0.1:8197/web/blurhash.worker.bundle.js",
+      "method": "GET",
+      "url": "http://127.0.0.1:8197/web/blurhash.worker.bundle.js",
+      "type": "script",
+      "timestamp": 1227518.878519,
+      "wallTime": 1793318662.34114,
+      "at": 1793318662341.1401,
+      "requestObservedAt": 1793318662340,
+      "endObservedAt": null,
+      "requestSequence": 188,
+      "endSequence": null,
+      "initiator": {
+        "type": "other",
+        "url": "http://127.0.0.1:8197/web/#/home"
+      },
+      "initiatorStack": "",
+      "armed": false,
+      "redirect": false,
+      "responseTimestamp": null,
+      "responseHeaderBytes": 0,
+      "status": null,
+      "contentType": null,
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "chunks": [],
+      "endTimestamp": null,
+      "finishedTimestamp": null,
+      "finishedBytes": 0,
+      "terminal": null
+    }
+  ]
+}

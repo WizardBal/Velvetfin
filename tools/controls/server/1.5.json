@@ -1,0 +1,11 @@
+{
+  "id": "1.5",
+  "behaviours": [
+    "VF-0013"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/LogoDecision.cs",
+  "before": "same.Any(IsForeign) && same.Any(r => !IsForeign(r))",
+  "after": "same.Any(IsForeign) && same.Count < 0",
+  "suite": "server",
+  "failure_pattern": "VF-0013"
+}

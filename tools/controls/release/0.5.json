@@ -1,0 +1,11 @@
+{
+  "id": "0.5",
+  "behaviours": [
+    "VF-0005"
+  ],
+  "file": "tools/check_hygiene.py",
+  "before": "if any(value != expected for value in values):",
+  "after": "if False and any(value != expected for value in values):",
+  "suite": "hygiene",
+  "failure_pattern": "test_guid_copies_must_match_and_installer_must_be_lf"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "B5.logo-state",
+  "behaviours": [
+    "VF-0401"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/LogoState.cs",
+  "before": "if (readFailed)",
+  "after": "if (readFailed && cachedRecords is null)",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.StoredLogoStateTests.TruncatedJsonRejectsAnOverwrite",
+  "failure_pattern": "VF-0401"
+}

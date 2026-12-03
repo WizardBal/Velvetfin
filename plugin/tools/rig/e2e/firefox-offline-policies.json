@@ -1,0 +1,8 @@
+{
+  "policies": {
+    "DisableAppUpdate": true,
+    "AppUpdateURL": "http://127.0.0.1:9",
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true
+  }
+}

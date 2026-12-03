@@ -1,0 +1,12 @@
+{
+  "id": "1.11",
+  "behaviours": [
+    "VF-0019"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/HostSettings.cs",
+  "before": "Resolved = true,",
+  "after": "Resolved = false,",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.WebStartupTests.InjectsVelvetfinIntoTheNativeWebIndex",
+  "failure_pattern": "^/web/ injected$"
+}

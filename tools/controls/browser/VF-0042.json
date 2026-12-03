@@ -1,0 +1,13 @@
+{
+  "id": "4.1",
+  "behaviours": [
+    "VF-0042"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": ";owner.intersection.observe(owner.node)",
+  "after": "",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0042",
+  "failure_pattern": "VF-0042"
+}

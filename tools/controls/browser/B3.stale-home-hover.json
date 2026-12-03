@@ -1,0 +1,13 @@
+{
+  "id": "B3.stale-home-hover",
+  "behaviours": [
+    "VF-0475"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_hover_menu.cjs",
+  "test_pattern": "^VF-0475 canceled retained",
+  "failure_pattern": "VF-0475 canceled retained Home lookup cannot publish through its old hover",
+  "before": "this.touchPending = false;\n        cancelPendingPreviewLookup(this);",
+  "after": "this.touchPending = false;"
+}

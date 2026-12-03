@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Pinned release mutation tooling, never shipped in the plugin",
+  "devDependencies": { "@stryker-mutator/core": "10.1.1" }
+}

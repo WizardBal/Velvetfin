@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/VelvetfinMiddleware.cs",
+  "sourceSha256": "0738d66deaf6536dd35ce328590e0a8fdf6096acc0f4985e426f7f0290dd5b79",
+  "reviewed_by": "Velvetfin source review, 2026-11-16",
+  "baseline_report": ".test-results/mutation/dotnet/reports/mutation-report.json",
+  "campaignReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436",
+  "equivalents": [
+    {
+      "reviewedReportId": "1138",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 138,
+          "column": 42
+        },
+        "end": {
+          "line": 138,
+          "column": 54
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "With a null request path, both strings miss the owned web prefixes and index paths. Both forward to Jellyfin before checking configuration or serving a response.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1190",
+      "mutatorName": "Bitwise mutation",
+      "location": {
+        "start": {
+          "line": 198,
+          "column": 48
+        },
+        "end": {
+          "line": 198,
+          "column": 118
+        }
+      },
+      "replacement": "StringSplitOptions.RemoveEmptyEntries & StringSplitOptions.TrimEntries",
+      "original": "StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries",
+      "reason": "The following semicolon split already trims every part. Empty comma entries stay unrecognized encodings when retained and cannot change the quality or priority of an accepted encoding.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1221",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 237,
+          "column": 54
+        },
+        "end": {
+          "line": 237,
+          "column": 63
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"\\\\u003c\"",
+      "reason": "The shipped configuration serializer uses the default JSON encoder, which escapes every less-than character before this replacement. Both replacement values leave its output identical.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1404",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 448,
+          "column": 109
+        },
+        "end": {
+          "line": 448,
+          "column": 121
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"text/plain\"",
+      "reason": "The two text-only CSS resources are read only for Raw. Neither resource cache key serves an HTTP payload directly, so their unused content type has no effect.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1405",
+      "mutatorName": "Boolean mutation",
+      "location": {
+        "start": {
+          "line": 448,
+          "column": 123
+        },
+        "end": {
+          "line": 448,
+          "column": 128
+        }
+      },
+      "replacement": "true",
+      "original": "false",
+      "reason": "The two text-only CSS resources are read only for Raw. Neither resource cache key serves an HTTP payload directly, so their unused compression flag has no effect.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1414",
+      "mutatorName": "Boolean mutation",
+      "location": {
+        "start": {
+          "line": 483,
+          "column": 81
+        },
+        "end": {
+          "line": 483,
+          "column": 85
+        }
+      },
+      "replacement": "false",
+      "original": "true",
+      "reason": "The Brotli stream is disposed before reading the MemoryStream through ToArray, which returns its bytes with or without the stream still open. This stream has no later consumer.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1415",
+      "mutatorName": "Boolean mutation",
+      "location": {
+        "start": {
+          "line": 484,
+          "column": 79
+        },
+        "end": {
+          "line": 484,
+          "column": 83
+        }
+      },
+      "replacement": "false",
+      "original": "true",
+      "reason": "The gzip stream is disposed before reading the MemoryStream through ToArray, which returns its bytes with or without the stream still open. This stream has no later consumer.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "1.8",
+  "behaviours": [
+    "VF-0016"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/VelvetfinMiddleware.cs",
+  "before": "network.IsKnownProxy(context.Connection.RemoteIpAddress)",
+  "after": "context.Connection.RemoteIpAddress is not null",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.NetworkProxyTests.HttpsRejectsUntrustedHttps",
+  "failure_pattern": "VF-0016"
+}

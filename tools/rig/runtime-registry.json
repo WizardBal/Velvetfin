@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "layouts": ["desktop", "mobile", "tv", "desktop-legacy", "mobile-legacy"],
+  "servers": [
+    { "minor": "12.0", "channel": "stable", "required": true, "runtime": ".test-results/rig-runtime-12.0/jellyfin" },
+    { "minor": "12.1", "channel": "stable", "required": true, "runtime": ".test-results/rig-runtime-12.1/jellyfin" },
+    { "minor": "12.2", "channel": "stable", "required": true, "runtime": ".test-results/rig-runtime-12.2" },
+    { "minor": "12.3", "channel": "stable", "required": true, "runtime": ".test-results/rig-runtime-12.3/jellyfin" }
+  ],
+  "nativeLogoutProof": {
+    "12.0": {
+      "sdk": "555acd871b333d519697fa0f1968d3e76dcd8bc242d935529a4520ded1a9c77d",
+      "main": "91916989dadb9b35f366baf0099468f9b57cb1a60b4c273ddb99a4fb08be7c1a",
+      "delegationFunction": "k",
+      "delegationColumns": [224368, 230088]
+    },
+    "12.1": {
+      "sdk": "3099b14b90b3940b4917108b630adbe250fc29b4f2d19d6737f46487aaf941fe",
+      "main": "6919eac53ce886399cb103281ff3a19d3c0e4adfb738807bd32b79e986fbc5a2",
+      "delegationColumns": [224896, 230337]
+    },
+    "12.3": {
+      "sdk": "730aeeec668fa8bae7adbc5442168a19751cae421076ecadec229606344c63e3",
+      "main": "c6aaff58958c58804ff6cf715187da22dd7448faf797c84f250d7f96331a78ea",
+      "delegationColumns": [225059, 230500]
+    }
+  },
+  "seededTimerSources": [
+    { "file": "node_modules.@tanstack.query-core.bundle.js", "line": 1, "column": 98447, "delayMs": 86400000, "callers": [[1, 98350], [1, 99294], [1, 90521]], "sha256": "efd6fb458620923fc1dc34b5407761697a07a4895b48d907b37b8e072bc716c0" },
+    { "file": "65126.a9d00b7e98ab700bf1ef.chunk.js", "line": 0, "column": 34206, "delayMs": 10000, "sha256": "4866be4a1f14920cced2b0343ba056101c0529243acbd0f28673ca7aa8302b3c" },
+    { "file": "65126.1932a6d52e2f813f2205.chunk.js", "line": 0, "column": 34206, "delayMs": 10000, "sha256": "60abc3759584f92b0db16e71a9c6df62ba44a7278d063c75d92896470793d0d2" },
+    { "file": "main.jellyfin.bundle.js", "line": 1, "column": 241674, "delayMs": 6000, "sha256": "91916989dadb9b35f366baf0099468f9b57cb1a60b4c273ddb99a4fb08be7c1a" },
+    { "file": "main.jellyfin.bundle.js", "line": 1, "column": 241929, "delayMs": 6000, "sha256": "6919eac53ce886399cb103281ff3a19d3c0e4adfb738807bd32b79e986fbc5a2" },
+    { "file": "main.jellyfin.bundle.js", "line": 1, "column": 241985, "delayMs": 6000, "sha256": "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e" },
+    { "file": "main.jellyfin.bundle.js", "line": 1, "column": 242092, "delayMs": 6000, "sha256": "c6aaff58958c58804ff6cf715187da22dd7448faf797c84f250d7f96331a78ea" }
+  ],
+  "seededReconnectSource": { "file": "node_modules.@jellyfin.sdk.bundle.js", "line": 1, "column": 673507, "delayMs": 1000, "sha256": "3099b14b90b3940b4917108b630adbe250fc29b4f2d19d6737f46487aaf941fe" },
+  "seededArtworkSource": { "file": "12011.59d68def33f006b4d5b5.chunk.js", "line": 0, "column": 2822, "type": "animationend", "sha256": "8efec14fea57e1b992221e1118eceb9c62c6ed46da629213fe771ad0e4077065" },
+  "seededImageObserverSource": { "file": "12011.59d68def33f006b4d5b5.chunk.js", "line": 0, "column": 5900, "sha256": "8efec14fea57e1b992221e1118eceb9c62c6ed46da629213fe771ad0e4077065" },
+  "seededLoginListenerSources": [
+    { "file": "node_modules.react-dom.bundle.js", "sha256": "d40ac0dd2fca0fa59eba45b1205c416950173bcd493af3ae237be2c7961da78c", "callsites": [
+      { "scope": "document", "line": 1, "column": 22703, "increase": 71 },
+      { "scope": "document", "line": 1, "column": 22819, "increase": 28 },
+      { "scope": "document", "line": 1, "column": 22935, "increase": 31 },
+      { "scope": "document", "line": 1, "column": 43540, "increase": 1 }
+    ] },
+    { "file": "node_modules.sortablejs.da8670ce4017345f437e.chunk.js", "sha256": "f49548e9ed5ddd236426bc9c8d12170d3eb2e857f0073f2a68eadbd6ce1cf3fb", "callsites": [
+      { "scope": "document", "line": 0, "column": 11287, "type": "click", "increase": 1 },
+      { "scope": "document", "line": 0, "column": 31606, "type": "touchmove", "increase": 1 }
+    ] },
+    { "file": "main.jellyfin.bundle.js", "sha256": "5ddd1a9db7171efe85d499687015c9c9b3fe9cda5822b9e1ea83b3907a22477e", "callsites": [
+      { "scope": "window", "line": 1, "column": 329755, "type": "resize", "increase": 1 },
+      { "scope": "window", "line": 1, "column": 329755, "type": "orientationchange", "increase": 1 },
+      { "scope": "detached", "line": 1, "column": 195153, "type": "click", "increase": 7 }
+    ] },
+    { "file": "35308.0b1567d9abe0bdae4331.chunk.js", "sha256": "63604d28cc8b7e4654edb28bcbde4e6aba107548bb77d737f244e8cadb89dea7", "callsites": [
+      { "scope": "document", "line": 0, "column": 476, "type": "viewbeforehide", "increase": 1 },
+      { "scope": "detached", "line": 0, "column": 6865, "type": "touchcancel", "increase": 11, "alternateIncrease": 12 }
+    ] },
+    { "file": "hometab.0ec3d9a22cad691c217e.chunk.js", "sha256": "d4103e6d500c7e69b4952c4b3e819184ec0b7917c6b5680169c7d6e62509a986", "callsites": [
+      { "scope": "detached", "line": 0, "column": 4174, "type": "settingschange", "increase": 1 }
+    ] },
+    { "file": "49275.fcf2b77489e84c80e220.chunk.js", "sha256": "22bf181e54c75e9c2d4650161718b035d1e048f06153d84d0ec3f7e95afab65a", "callsites": [
+      { "scope": "detached", "line": 0, "column": 1479, "type": "click", "increase": 22 }
+    ] },
+    { "file": "47472.73de9f0f9c4dd7c901a4.chunk.js", "sha256": "8b5278a00843e5962d93ba5b39588673e5e0c4e0849c39357f971d6e5a8f5fa4", "callsites": [
+      { "scope": "detached", "line": 0, "column": 2094, "type": "beforetabchange", "increase": 1 },
+      { "scope": "detached", "line": 0, "column": 3604, "type": "focusout", "increase": 1 }
+    ] },
+    { "file": "home.6f5c86d430f38b204798.chunk.js", "sha256": "9bd8dff2ef00db7677e1001380f8047ee8d29453031d875d670ced45226bdb23", "callsites": [
+      { "scope": "detached", "line": 0, "column": 3342, "type": "tabchange", "increase": 1 }
+    ] }
+  ],
+  "seededNotificationSource": { "file": "44184.df7109074c49b4219abf.chunk.js", "line": 0, "column": 442, "types": ["click", "keydown"], "sha256": "dc25cc6397dddd120a84ddcd4294cb67d0c04b2046284f5bd6cbfcb9af4e999a" },
+  "note": "Every listed stable Jellyfin 12.x minor is required. A nightly lane is optional and must be reported separately. Runtime archives and their download hashes are retained in private test output."
+}

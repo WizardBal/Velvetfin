@@ -1,0 +1,13 @@
+{
+  "id": "B2.hulu-near-miss",
+  "behaviours": [
+    "VF-0382"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "u\",test:/^hulu$/i},{key:",
+  "after": "u\",test:/^hulu\\b/i},{key:",
+  "suite": "unit",
+  "test_file": "tests/unit/check_service_boundaries.cjs",
+  "test_pattern": "^VF-0382",
+  "failure_pattern": "VF-0382"
+}

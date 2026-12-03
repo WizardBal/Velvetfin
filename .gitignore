@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+plugin/src/Jellyfin.Plugin.Velvetfin/Web/generated/
+plugin/src/Jellyfin.Plugin.Velvetfin/Web/staging/generated/
+plugin/src/Jellyfin.Plugin.Velvetfin/Web/staging/modules-generated/
+
+# Test and tool output
+.test-results/
+.artifacts/
+__pycache__/
+*.pyc
+
+# Downloaded dependencies (restore with npm ci / dotnet restore)
+node_modules/
+
+# Built releases live in deliver/ and on GitHub releases, not in git
+deliver/
+
+# Locally installed .NET tools (restore with dotnet tool restore)
+tools/mutation/dotnet-tools/.store/
+tools/mutation/dotnet-tools/*.exe
+tools/test-deps/dotnet/.store/
+
+# Packaging stage (rebuilt by tools/package.py)
+plugin/package/stage/
+tools/test-deps/dotnet/*.exe
+tools/test-deps/dotnet/coverlet
+
+# Local-only material that never belongs in the repository
+private/
+*.local.md

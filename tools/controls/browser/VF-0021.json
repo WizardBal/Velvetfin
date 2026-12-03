@@ -1,0 +1,13 @@
+{
+  "id": "2.1",
+  "behaviours": [
+    "VF-0021"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "placeholder.classList.add(\"mqh-load-error\");",
+  "after": "placeholder.remove();",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0021",
+  "failure_pattern": "VF-0021"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "B2.preview-dispatch-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "before": "    if (!actor.uid || !actor.client || owner.root && owner.root._mqActor && !deps.sessionLifetime.isActive(owner.root._mqActor)) return;\n",
+  "after": "",
+  "suite": "unit",
+  "test_file": "tests/unit/check_panel_actor.cjs",
+  "test_pattern": "^VF-0024 stale home hover",
+  "failure_pattern": "VF-0024 stale home hover"
+}

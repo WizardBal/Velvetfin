@@ -1,0 +1,14 @@
+{
+  "id": "B2.hero-nextup-consumer-owner",
+  "behaviours": [
+    "VF-0220",
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "e||signal.aborted||!deps.data.sessionLifetime.isActive(actor))r",
+  "after": "e||signal.aborted)r",
+  "suite": "unit",
+  "test_file": "tests/unit/check_nextup_consumer_actor.cjs",
+  "test_pattern": "^VF-0024 Featured NextUp consumer owns its promise boundary after user$",
+  "failure_pattern": "VF-0024 Featured NextUp consumer owns its promise boundary after user"
+}

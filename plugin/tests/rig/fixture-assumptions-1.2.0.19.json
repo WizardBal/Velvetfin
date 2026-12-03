@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "sourceFixtures": [
+    "tools/fixtures/jellyfin/header-modern.html",
+    "tools/fixtures/jellyfin/header-legacy.html",
+    "tools/fixtures/jellyfin/details.html",
+    "tools/fixtures/jellyfin/details-controller.js"
+  ],
+  "assumptions": {
+    "homeLinkHref": "#/home",
+    "detailLogoBackgroundBeforeFirstPaint": true,
+    "detailLogoSelector": ".detailLogo"
+  },
+  "knownDriftRequiredForM2": [
+    "homeLinkHref",
+    "detailLogoBackgroundBeforeFirstPaint"
+  ]
+}

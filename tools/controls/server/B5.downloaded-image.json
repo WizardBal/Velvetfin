@@ -1,0 +1,9 @@
+{
+  "id": "B5.downloaded-image",
+  "behaviours": ["VF-0411"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/EnglishLogosTask.cs",
+  "before": "            var dimensions = _imageProcessor.GetImageDimensions(decodedPath);\n            if (dimensions.Width <= 0 || dimensions.Height <= 0)\n            {\n                throw new InvalidDataException(\"The downloaded logo is not a readable image\");\n            }",
+  "after": "            _ = decodedPath;",
+  "suite": "server",
+  "failure_pattern": "VF-0411"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "B2.persisted-pref-cache-version",
+  "behaviours": [
+    "VF-0022",
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "record.version!==1||record.serverId",
+  "after": "record.serverId",
+  "suite": "unit",
+  "test_file": "tests/unit/check_persisted_server_cache.cjs",
+  "test_pattern": "^VF-0022 malformed scoped future version",
+  "failure_pattern": "VF-0022 malformed scoped future version"
+}

@@ -1,0 +1,7 @@
+[
+  { "accent": "#e50914", "background": "graphite", "focusRgb": "230 14 25", "accentTextRgb": "238 99 106" },
+  { "accent": "#e50914", "background": "oled", "focusRgb": "229 9 20", "accentTextRgb": "237 85 93" },
+  { "accent": "#0a84ff", "background": "graphite", "focusRgb": "10 132 255", "accentTextRgb": "37 146 255" },
+  { "accent": "#d6d8de", "background": "oled", "focusRgb": "214 216 222", "accentTextRgb": "214 216 222" },
+  { "accent": "#010203", "background": "midnight", "focusRgb": "116 116 117", "accentTextRgb": "145 146 146" }
+]

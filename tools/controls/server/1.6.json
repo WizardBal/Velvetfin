@@ -1,0 +1,11 @@
+{
+  "id": "1.6",
+  "behaviours": [
+    "VF-0014"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/EnglishLogosTask.cs",
+  "before": "File.Delete(backupPath);",
+  "after": "_ = backupPath;",
+  "suite": "server",
+  "failure_pattern": "VF-0014"
+}

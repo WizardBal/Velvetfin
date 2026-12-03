@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/LogoState.cs",
+  "sourceSha256": "c8233a1aa686bc1fafad96d22a5e2932e8309dea35b95d8664347028affafc40",
+  "reviewed_by": "Sol and Root, 2026-10-31",
+  "baseline_report": ".test-results/mutation/dotnet/reports/mutation-report.json",
+  "campaignReportSha256": "5d85630e1af4140e5dbf7b166f50297248c48fd224aa722a23da64a2845be013",
+  "equivalents": [
+    {
+      "reviewedReportId": "644",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 134,
+          "column": 17
+        },
+        "end": {
+          "line": 134,
+          "column": 32
+        }
+      },
+      "replacement": "path.Length >= 0",
+      "original": "path.Length > 0",
+      "reason": "For an empty path, File.Exists returns false, so removing the length guard does not delete a file.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "5d85630e1af4140e5dbf7b166f50297248c48fd224aa722a23da64a2845be013"
+    }
+  ]
+}

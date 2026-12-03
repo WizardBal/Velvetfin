@@ -1,0 +1,1380 @@
+/* F-05: JS-owned Details layout. */
+
+/* Details page layout rules for Jellyfin 12+. Only applies when Look is enabled
+   on itemDetailPage for a recognized Details DOM structure. Uses
+   where(html.mq-look-on ...) so specificity stays flat against native skins. */
+:where(html).mq-look-on [id="itemDetailPage"].mq-detail-layout {
+    --mq-detail-page-ready: 1;
+
+    isolation: isolate;
+}
+
+/* mq-detail-known identifies pages where item metadata confirmed a video or audio type. */
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known {
+    --mq-detail-native-overlay-content: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .itemBackdrop {
+    /* velvetfin-allow-important: Clear Jellyfin's inline backdrop background-image in the enhanced Details layout without fighting native page classes. */
+    background: none !important;
+}
+
+:where(html).mq-look-on.layout-desktop :where(#itemDetailPage).mq-detail-layout.mq-detail-known {
+    --mq-detail-height: clamp(28rem, calc(var(--mq-hero-height) * 0.94), 48rem);
+    --mq-detail-overlap: clamp(20rem, 44vh, 33rem);
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPageWrapperContainer {
+    background: transparent;
+    padding-block-end: 4rem;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPageWrapperContainer {
+    background: linear-gradient(180deg, transparent 0, rgb(var(--mq-bg-rgb) / 86%) 4.5rem, rgb(var(--mq-bg-rgb)) 9rem);
+    padding-block-end: 3rem;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known.mq-detail-hero .itemBackdrop {
+    block-size: var(--mq-detail-height);
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known.mq-detail-hero .detailPageWrapperContainer {
+    margin-block-start: calc(-1 * min(var(--mq-detail-overlap), calc(var(--mq-detail-height) - 7rem)));
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPagePrimaryContainer {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 3.25rem);
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0 var(--mq-side);
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPagePrimaryContainer {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 5%;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .detailPagePrimaryContainer {
+    padding-block-start: calc(var(--mq-top, 56px) + 1.75rem);
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .detailPagePrimaryContainer {
+    padding-block-start: calc(var(--mq-top, 56px) + 1rem);
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .itemBackdrop {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout.mq-detail-known.mq-detail-hero) .infoWrapper > .detailImageContainer,
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-layout.mq-detail-known.mq-detail-hero) .detailPagePrimaryContainer > .detailImageContainer {
+    display: none;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-layout.mq-detail-known:not(.mq-detail-hero)) .infoWrapper > .detailImageContainer {
+    flex: 0 0 auto;
+    max-inline-size: 10rem;
+    order: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .mq-detail-intro {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.7rem;
+    grid-column: 1;
+    grid-row: 1;
+    max-inline-size: 62rem;
+    min-inline-size: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailRibbon, .infoWrapper) {
+    display: contents;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-eyebrow {
+    color: rgb(var(--mq-dim-rgb, 186 190 202) / 92%);
+    flex: 1 0 100%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin: 0;
+    order: 0;
+    text-transform: uppercase;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailLogo {
+    background-position: var(--mq-logo-position, left bottom);
+    block-size: clamp(4.8rem, 9vw, 9.5rem);
+    flex: 1 0 100%;
+    inline-size: min(100%, 34rem);
+    margin-block: 0.15rem 0.55rem;
+    order: 1;
+    position: static;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .infoWrapper > :has(.itemName) {
+    flex: 1 0 100%;
+    min-inline-size: 0;
+    order: 1;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :where(.mq-detail-intro:has(.detailLogo:not(.hide))) :where(h1).itemName.parentNameLast {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout.mq-detail-known:not(.mq-detail-episode)) .infoWrapper > :has(.itemName) > h1.itemName {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    margin: 0 0 0.35rem;
+}
+
+/* Episodes keep the show's artwork and native season links, with the episode name
+   as the primary heading rather than a small caption beneath the series title. */
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-episode .itemName.subtitle {
+    font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 0.35rem 0 0.5rem;
+    overflow-wrap: anywhere;
+    padding-inline: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-episode :is(.parentName, .itemName.parentNameLast) {
+    font-size: 1rem;
+    line-height: 1.45;
+    opacity: 0.82;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .itemMiscInfo {
+    align-items: center;
+    color: rgb(var(--mq-text-rgb) / 88%);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-block: 0.1rem;
+    margin-inline: 0;
+    order: 2;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-specs {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.52rem;
+    margin: 0;
+    order: 3;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-spec {
+    --mq-spec-bg: rgb(14 16 22 / 76%);
+    --mq-spec-border: rgb(226 232 242 / 58%);
+    --mq-spec-ink: rgb(246 248 252);
+    --mq-spec-sub-bg: linear-gradient(180deg, rgb(238 242 248 / 96%), rgb(198 206 218 / 92%));
+    --mq-spec-sub-ink: rgb(14 16 22);
+
+    align-items: stretch;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    background: var(--mq-spec-bg);
+    border: 1.5px solid var(--mq-spec-border);
+    border-radius: 0.36rem;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(255 255 255 / 14%);
+    color: var(--mq-spec-ink);
+    display: inline-flex;
+    font-size: clamp(0.86rem, 0.9vw, 0.98rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    min-block-size: clamp(27px, 2vw, 31px);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-spec[data-spec-tier="premium"] {
+    --mq-spec-bg: rgb(20 17 11 / 80%);
+    --mq-spec-border: rgb(238 198 112 / 72%);
+    --mq-spec-ink: rgb(252 232 184);
+    --mq-spec-sub-bg: linear-gradient(180deg, rgb(246 212 132 / 96%), rgb(208 164 74 / 94%));
+    --mq-spec-sub-ink: rgb(20 15 6);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-spec .mq-spec-main {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.32em;
+    padding-block: 0.24em;
+    padding-inline: 0.56em;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-spec .mq-spec-sub {
+    align-items: center;
+    background: var(--mq-spec-sub-bg);
+    color: var(--mq-spec-sub-ink);
+    display: inline-flex;
+    font-size: 0.82em;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding-block: 0.24em;
+    padding-inline: 0.48em;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-spec .mq-spec-ico {
+    block-size: 1.08em;
+    flex: none;
+    inline-size: 1.08em;
+    transform: scaleX(var(--mqh-chevron-scale, 1));
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-break {
+    block-size: 0;
+    flex: 1 0 100%;
+    order: 4;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .mainDetailButtons {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block: 0.4rem 0.2rem;
+    margin-inline: 0;
+    order: 5;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-trailer-slot,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collections {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block: 0.4rem 0.2rem;
+    margin-inline: 0;
+    order: 5;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout .mq-detail-intro:has(.mq-detail-trailer-slot:not([hidden]))) .mainDetailButtons .detailButton:has(.theaters) {
+    display: none;
+}
+
+:where(html.mq-look-on #itemDetailPage.mq-detail-layout .mq-detail-intro) > .trackSelections:not(.hide):has(.mq-track-control:not(:disabled)) {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: flex-start;
+    margin-block: 0.6rem 0.25rem;
+    margin-inline: 0;
+    max-inline-size: 100%;
+    order: 6;
+}
+
+:where(html.mq-look-on #itemDetailPage.mq-detail-layout) .mq-detail-episodes [class~="cardBox"],
+:where(html.mq-look-on #itemDetailPage.mq-detail-layout) .mq-detail-inline [class~="cardBox"],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body [class~="cardBox"],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout .mq-detail-next .cardBox),
+:where(html.mq-look-on #itemDetailPage).mq-detail-layout [class~="trackSelections"] > .mq-track-enhanced {
+    /* velvetfin-allow-important: Reset native .trackSelections .selectContainer and gallery .cardBox-bottompadded margins. Zero specificity clears late [dir] .itemsContainer > .card > .cardBox gutters in Next Up while preserving its important .cardBox-bottompadded spacing. */
+    margin: 0 !important;
+}
+
+:where(html).mq-look-on :where(#itemDetailPage).mq-detail-layout .trackSelections > .mq-track-enhanced {
+    border: 0;
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: min(100%, 24rem);
+    min-inline-size: 0;
+    padding: 0;
+    position: relative;
+}
+
+:where(html).mq-look-on :where(#itemDetailPage).mq-detail-layout .mq-track-enhanced > :not(.mq-track-ui) {
+    display: none;
+}
+
+/* Switchable-only frosted track pills. Static/single-option selects remain hidden
+   in CSS so native Jellyfin change tracking still works when options arrive later. */
+:where(html) :where(.mq-look-on #itemDetailPage).mq-detail-layout .trackSelections:not(:has(.mq-track-control:not(:disabled))),
+:where(html) :where(.mq-look-on #itemDetailPage).mq-detail-layout .mq-track-enhanced:has(.mq-track-control:disabled) {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control {
+    align-items: center;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    background: rgb(var(--mq-raised-rgb) / 68%);
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 999px;
+    box-sizing: border-box;
+    color: rgb(var(--mq-text-rgb));
+    cursor: pointer;
+    display: grid;
+    font: inherit;
+    font-size: 0.85rem;
+    gap: 0.6rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    inline-size: auto;
+    line-height: 1.3;
+    max-inline-size: 100%;
+    min-block-size: 2.35rem;
+    padding-block: 0.42rem;
+    padding-inline: 0.9rem;
+    text-align: start;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-label { font-weight: 650; }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control > svg {
+    block-size: 0.95rem;
+    inline-size: 0.95rem;
+    opacity: 0.85;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:disabled {
+    color: rgb(var(--mq-dim-rgb));
+    cursor: default;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:where(:disabled) > svg { visibility: hidden; }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:hover:where(:not(:disabled)) {
+    background: rgb(var(--mq-raised-rgb) / 92%);
+    border-color: rgb(255 255 255 / 38%);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:focus-visible,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control[aria-expanded="true"] {
+    outline: 2px solid var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+    outline-offset: 2px;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:where([aria-expanded="true"]) > svg { transform: rotate(180deg); }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-menu {
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    background: rgb(var(--mq-raised-rgb) / 96%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 12px;
+    box-shadow: 0 16px 42px rgb(0 0 0 / 55%);
+    box-sizing: border-box;
+    color: rgb(var(--mq-text-rgb));
+    inline-size: min(max(100%, 16rem), calc(100vw - 2rem));
+    inset-block-start: calc(100% + 0.4rem);
+    inset-inline-start: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.35rem;
+    position: absolute;
+    scrollbar-width: thin;
+    z-index: 20;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-menu-end {
+    inset-inline: auto 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-menu-above {
+    inset-block: auto calc(100% + 0.4rem);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option {
+    align-items: center;
+    border-radius: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    font-size: 0.9rem;
+    gap: 0.6rem;
+    line-height: 1.4;
+    min-block-size: 2.75rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.6rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option > span {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option > svg {
+    block-size: 1rem;
+    flex: 0 0 1rem;
+    inline-size: 1rem;
+    visibility: hidden;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option:where([aria-selected="true"]) > svg { visibility: visible; }
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option[aria-selected="true"] { background: rgb(255 255 255 / 10%); }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option.mq-track-current,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option:not([aria-disabled="true"]):hover { background: rgb(255 255 255 / 18%); }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-option[aria-disabled="true"] {
+    cursor: default;
+    opacity: 0.45;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailPagePrimaryContent, .detailSection) {
+    display: contents;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPagePrimaryContent::after {
+    content: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailSectionContent {
+    flex: 1 0 100%;
+    margin-block: 0.35rem 0;
+    max-inline-size: min(100%, 62ch);
+    min-inline-size: 0;
+    order: 7;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .overview.detail-clamp-text {
+    -webkit-line-clamp: 3;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .tagline {
+    border-inline-start: 2px solid rgb(var(--mq-accent-rgb, 240 242 248) / 70%);
+    color: rgb(var(--mq-text-rgb) / 88%);
+    font-size: 0.96rem;
+    font-style: italic;
+    font-weight: 500;
+    margin-block: 0.55rem 0.65rem;
+    margin-inline: 0;
+    padding-inline-start: 0.85rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-next:where(:not(:has(.nextUpSection:not(.hide)))),
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes:where(:not(:has(.verticalSection:not(.hide)))),
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-dossier[hidden],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout):has(.mq-detail-next .nextUpSection:not(.hide)) .mq-detail-dossier {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.mq-detail-next, .mq-detail-dossier) {
+    align-self: end;
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    backdrop-filter: blur(18px) saturate(1.35);
+    background: rgb(var(--mq-bg-rgb) / 68%);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: max(14px, var(--mq-radius));
+    box-shadow: 0 22px 48px -22px rgb(0 0 0 / 80%);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: 1.2rem 1.35rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-dossier-list {
+    display: grid;
+    gap: 0.72rem;
+    margin: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-dossier-row {
+    display: grid;
+    gap: 0.16rem;
+    margin: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-dossier-label {
+    color: rgb(var(--mq-dim-rgb) / 82%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-dossier-value {
+    color: rgb(var(--mq-text-rgb) / 92%);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) a.mq-detail-person,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-person.button-link {
+    color: rgb(var(--mq-text-rgb));
+    font-weight: 600;
+    text-decoration: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) a.mq-detail-person:hover,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-person.button-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-person:focus-visible {
+    outline: 2px solid var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+    outline-offset: 2px;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-next .nextUpSection {
+    margin: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-next .nextUpItems {
+    display: block;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-next .card {
+    float: none;
+    inline-size: 100%;
+    max-inline-size: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-next :is(.cardText, .cardFooter, .cardOverlayContainer) {
+    opacity: 1;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-extra-body .itemDetailsGroup {
+    margin-block-start: 0.75rem;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-episodes {
+    padding: 1.5rem var(--mq-side) 0;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-inline {
+    padding: 1.25rem var(--mq-side) 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .verticalSection:where(:not(.hide)) {
+    margin-block: clamp(1.25rem, 2.5vw, 2rem) 0;
+    position: relative;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .sectionTitle {
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-block: 0 0.25rem;
+    margin-inline: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer {
+    --mq-detail-cols: var(--mq-cols-details, var(--mq-cols-medium));
+
+    display: grid;
+    gap: clamp(0.75rem, 1vw, 1.15rem);
+    grid-auto-columns: calc((100% - (var(--mq-detail-cols) - 1) * clamp(0.75rem, 1vw, 1.15rem)) / var(--mq-detail-cols));
+    grid-auto-flow: column;
+    margin-block: 0;
+    margin-inline: -0.5rem;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    padding-block: 0.75rem 1.15rem;
+    padding-inline: 0.5rem;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer::-webkit-scrollbar {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .itemsContainer {
+    gap: 1.15rem;
+    grid-auto-columns: calc(clamp(6.75rem, 8.8vw, 8.5rem) * var(--mq-size-details, 1));
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .card {
+    contain: layout style;
+    display: block;
+    flex: 0 0 auto;
+    inline-size: auto;
+    margin: 0;
+    max-inline-size: none;
+    min-inline-size: 0;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .cardBox {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .cardImageContainer,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .cardScalable {
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 45%);
+    overflow: hidden;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .cardPadder {
+    aspect-ratio: 1 / 1;
+    padding-block-end: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .cardText {
+    padding-block-start: 0.55rem;
+    text-align: center;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-similar .cardImageContainer {
+    border-radius: max(8px, calc(var(--mq-radius) - 2px));
+    box-shadow: 0 12px 28px -10px rgb(0 0 0 / 60%);
+    overflow: hidden;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-layout .mq-detail-inline) .card-hoverable:hover .cardBox:where(:not(.visualCardBox)) > .cardScalable,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout .mq-detail-inline) .card:focus-visible .cardBox:where(:not(.visualCardBox)) > .cardScalable {
+    transform: translateY(-5px);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline :is(a, button):focus-visible {
+    outline: 2px solid var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+    outline-offset: -2px;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn {
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    background: rgb(var(--mq-bg-rgb) / 76%);
+    block-size: 2.65rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 50%;
+    box-shadow: 0 10px 26px rgb(0 0 0 / 50%);
+    color: rgb(var(--mq-text-rgb));
+    cursor: pointer;
+    display: grid;
+    inline-size: 2.65rem;
+    inset-block-start: 44%;
+    opacity: 0;
+    padding: 0;
+    place-items: center;
+    pointer-events: none;
+    position: absolute;
+    transform: translateY(-50%);
+    transition: opacity 160ms ease, background-color 160ms ease, transform 160ms ease;
+    z-index: 4;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn[hidden] {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn--prev {
+    inset-inline-start: -0.6rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn--next {
+    inset-inline-end: -0.6rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn svg {
+    block-size: 1.2rem;
+    inline-size: 1.2rem;
+    transform: var(--mqh-arrow-transform, none);
+}
+
+@media (hover: hover) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn:hover {
+        background: rgb(var(--mq-raised-rgb) / 96%);
+        border-color: rgb(255 255 255 / 42%);
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(-50%) scale(1.06);
+    }
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+    outline-offset: 2px;
+    pointer-events: auto;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .verticalSection:hover .mq-detail-rail-btn,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .verticalSection:focus-within .mq-detail-rail-btn {
+    opacity: 0.94;
+    pointer-events: auto;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-inline, .detailPageSecondaryContainer) .sectionTitle {
+    text-shadow: 0 1px 10px rgb(0 0 0 / 75%);
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-episodes > .verticalSection {
+    margin: 0 0 1.5rem;
+}
+
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-known.mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-inline) .sectionTitle,
+:where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-known.mq-detail-layout) .mq-detail-episodes .itemsContainer {
+    padding-inline: 0;
+}
+
+@media (min-width: 1100px) {
+    :where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .detailPagePrimaryContainer:where(:has(.nextUpSection:not(.hide), .mq-detail-dossier:not([hidden]))) {
+        grid-template-columns: minmax(0, 1fr) minmax(18.5rem, min(28vw, 25rem));
+    }
+
+    :where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.mq-detail-next, .mq-detail-dossier) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 1099px) {
+    :where(html.mq-look-on.layout-desktop [id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.mq-detail-next, .mq-detail-dossier) {
+        inline-size: min(100%, 32rem);
+    }
+}
+
+@media (hover: none) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn {
+        opacity: 0.9;
+    }
+}
+
+/* Let the artwork show through each surface in the active layout. */
+:where(html).mq-look-on [id="itemDetailPage"].mq-detail-layout,
+:where(html).mq-look-on :where([id="itemDetailPage"]).mq-detail-layout.mq-detail-known :is(.detailPagePrimaryContainer, .detailPageSecondaryContainer),
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-episodes,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-inline {
+    background: transparent;
+}
+
+/* Continuous cinema backdrop with directional readability, bottom dissolve, and header fade scrims. */
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-backdrop {
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: -1;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-backdrop::after {
+    background:
+        linear-gradient(180deg, rgb(var(--mq-bg-rgb) / 56%) 0%, rgb(var(--mq-bg-rgb) / 0%) 16%),
+        linear-gradient(var(--mq-hero-fade-direction, 90deg), rgb(var(--mq-bg-rgb) / 86%) 0%, rgb(var(--mq-bg-rgb) / 48%) 42%, rgb(var(--mq-bg-rgb) / 14%) 100%),
+        linear-gradient(0deg, rgb(var(--mq-bg-rgb)) 0%, rgb(var(--mq-bg-rgb) / 82%) 28%, rgb(var(--mq-bg-rgb) / 12%) 78%);
+    content: '';
+    inset: 0;
+    position: absolute;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout:not(.mq-detail-hero)) .mq-detail-backdrop {
+    display: none;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-backdrop {
+    background-position: center top;
+    block-size: min(46vh, 23rem);
+    inset-block: 0 auto;
+    inset-inline: 0;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout .mq-detail-backdrop::after {
+    background:
+        linear-gradient(180deg, rgb(var(--mq-bg-rgb) / 52%) 0%, rgb(var(--mq-bg-rgb) / 0%) 24%),
+        linear-gradient(0deg, rgb(var(--mq-bg-rgb)) 0%, rgb(var(--mq-bg-rgb) / 86%) 26%, rgb(var(--mq-bg-rgb) / 36%) 58%, rgb(var(--mq-bg-rgb) / 0%) 88%);
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known.mq-detail-hero .itemBackdrop {
+    block-size: clamp(10.5rem, 24vh, 15.5rem);
+    margin-block-start: 0;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .itemBackdrop {
+    display: none;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"]).mq-detail-layout.mq-detail-known .mq-detail-intro {
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    padding-inline: 0;
+    text-align: start;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout :is(.parentName, .itemName, .itemMiscInfo) {
+    justify-content: flex-start;
+    text-align: start;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-layout.mq-detail-known:not(.mq-detail-episode)) .infoWrapper > :has(.itemName) > h1.itemName {
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
+    margin: 0 0 0.2rem;
+}
+
+:where(html.mq-look-on.layout-mobile) [id="itemDetailPage"].mq-detail-layout.mq-detail-known .itemMiscInfo > * {
+    margin-block-start: 0;
+}
+
+:where(html.mq-look-on.layout-mobile) [id="itemDetailPage"].mq-detail-layout.mq-detail-known .mainDetailButtons {
+    gap: 0.5rem;
+    justify-content: flex-start;
+    margin-block: 0.3rem 0;
+    margin-inline: 0;
+    padding: 0;
+    text-align: start;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout :is(.mq-detail-trailer-slot, .mq-detail-collections) {
+    gap: 0.5rem;
+    margin-block: 0.3rem 0;
+    margin-inline: 0;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout :is(.mq-detail-next, .mq-detail-dossier) {
+    margin-inline: 0;
+    padding: 0.95rem 1rem;
+}
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-known).mq-detail-layout :is(.mq-detail-episodes, .mq-detail-inline) {
+    padding-block-start: 1rem;
+    padding-inline: 5%;
+}
+
+:where(html).mq-look-on .MuiAppBar-root:has(~ :where(main) :where(#itemDetailPage:not(.hide)).mq-detail-layout) {
+    box-shadow: none;
+}
+
+/* Neutralize native horizontal drag-scroller transform overrides on grids and inline rails. */
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .itemsContainer:has(> .card),
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> .card, > .listItem[data-type="Episode"])) {
+    /* velvetfin-allow-important: Native scroller positioning writes translateX or translateY inline on this slider. */
+    transform: none !important;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .itemsContainer:has(> .card),
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> .card, > .listItem[data-type="Episode"])) {
+    --mq-grid-gap: 1.1rem;
+
+    align-items: stretch;
+    display: grid;
+    gap: var(--mq-grid-gap);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    inline-size: 100%;
+    margin: 0;
+
+    /* velvetfin-allow-important: Native emby-scroller writes white-space: nowrap inline on this slider. */
+    white-space: normal !important;
+}
+
+@media (max-width: 699px) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .itemsContainer:has(> .card),
+    :where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> .card, > .listItem[data-type="Episode"])) {
+        --mq-grid-gap: 0.75rem;
+
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr));
+    }
+}
+
+/* A season contains native list-view episodes, not poster cards. Keep their
+   live controls and labels, but stack each row into a wide episode tile. */
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> :is(.listItem, .card)[data-type="Episode"])) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+/* Season grids share the exact container scale as Home, Browse, Library, and More Like This. */
+:where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> .card[data-type="Season"])) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc((100% - (var(--mq-cols-seasons, var(--mq-cols-medium)) - 1) * var(--mq-grid-gap, 1.1rem)) / var(--mq-cols-seasons, var(--mq-cols-medium)) - 0.5px)), 1fr));
+}
+
+:where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+    --mq-ep-cols-small: 1;
+    --mq-ep-cols-medium: 1;
+    --mq-ep-cols-large: 1;
+    --mq-ep-cols-x-large: 1;
+}
+
+@media (min-width: 700px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 3;
+        --mq-ep-cols-medium: 2;
+        --mq-ep-cols-large: 2;
+        --mq-ep-cols-x-large: 1;
+    }
+}
+
+@media (min-width: 900px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 4;
+        --mq-ep-cols-medium: 3;
+        --mq-ep-cols-large: 2;
+        --mq-ep-cols-x-large: 1;
+    }
+}
+
+@media (min-width: 1200px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 5;
+        --mq-ep-cols-medium: 4;
+        --mq-ep-cols-large: 3;
+        --mq-ep-cols-x-large: 2;
+    }
+}
+
+@media (min-width: 1600px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 6;
+        --mq-ep-cols-medium: 5;
+        --mq-ep-cols-large: 4;
+        --mq-ep-cols-x-large: 3;
+    }
+}
+
+@media (min-width: 2200px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 8;
+        --mq-ep-cols-medium: 6;
+        --mq-ep-cols-large: 5;
+        --mq-ep-cols-x-large: 4;
+    }
+}
+
+@media (min-width: 3000px) {
+    :where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout {
+        --mq-ep-cols-small: 11;
+        --mq-ep-cols-medium: 9;
+        --mq-ep-cols-large: 7;
+        --mq-ep-cols-x-large: 5;
+    }
+}
+
+:where(html.mq-look-on:not(.layout-tv) [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> :is(.card, .listItem)[data-type="Episode"])) {
+    --mq-ep-cols: var(--mq-ep-cols-medium);
+
+    grid-template-columns: repeat(var(--mq-ep-cols), minmax(0, 1fr));
+}
+
+:where(html.mq-look-on:not(.layout-tv)[data-mq-size-episodes="small"] [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> :is(.card, .listItem)[data-type="Episode"])) {
+    --mq-ep-cols: var(--mq-ep-cols-small);
+}
+
+:where(html.mq-look-on:not(.layout-tv)[data-mq-size-episodes="large"] [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> :is(.card, .listItem)[data-type="Episode"])) {
+    --mq-ep-cols: var(--mq-ep-cols-large);
+}
+
+:where(html.mq-look-on:not(.layout-tv)[data-mq-size-episodes="x-large"] [id="itemDetailPage"]).mq-detail-layout .mq-detail-episodes .itemsContainer:where(:has(> :is(.card, .listItem)[data-type="Episode"])) {
+    --mq-ep-cols: var(--mq-ep-cols-x-large);
+}
+
+/* Keep the native video artwork backdrop surface, opting into contain under Fit full. */
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-next, .mq-detail-inline, .mq-detail-modal-body) .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="Video"], [data-type="Trailer"], [data-type="MusicVideo"]) .cardImageContainer {
+    background-color: rgb(var(--mq-raised-rgb));
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+:where(html.mq-look-on.mqh-art-contain [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-next, .mq-detail-inline, .mq-detail-modal-body) .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="Video"], [data-type="Trailer"], [data-type="MusicVideo"]) .cardImageContainer {
+    background-size: contain;
+}
+
+/* Jellyfin's normal fade adds 500ms after download. Keep a short animation so
+   its animationend handler still clears blurhash canvases and placeholders. */
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.cardImageContainer, .listItemImage):is(.lazy-image-fadein, .lazy-image-fadein-fast) {
+    animation-delay: 0ms;
+    animation-duration: 1ms;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] {
+    align-items: stretch;
+    background: rgb(var(--mq-raised-rgb) / 86%);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: var(--mq-radius);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 28%);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.65rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listItem-content {
+    align-items: stretch;
+    flex-direction: column;
+    min-inline-size: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listItemImage {
+    aspect-ratio: 16 / 9;
+    background-color: rgb(var(--mq-raised-rgb));
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    block-size: auto;
+    border-radius: max(4px, calc(var(--mq-radius) - 4px));
+    inline-size: 100%;
+    inset: auto;
+    margin: 0;
+    min-block-size: 0;
+    min-inline-size: 0;
+    position: relative;
+}
+
+:where(html.mq-look-on.mqh-art-contain [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listItemImage {
+    background-size: contain;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listItemBody {
+    color: rgb(var(--mq-text-rgb));
+    inline-size: auto;
+    min-inline-size: 0;
+    padding-block: 0.65rem 0.4rem;
+    padding-inline: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listItemBodyText {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] .listViewUserDataButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-block-start: auto;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .listItem[data-type="Episode"] :is(.listItem-overview, .listItem-bottomoverview) {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-modal-body) .card {
+    contain: layout style;
+    display: block;
+    float: none;
+    inline-size: 100%;
+    margin: 0;
+    max-inline-size: none;
+    min-inline-size: 0;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-episodes .cardBox,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .cardBox {
+    background: rgb(var(--mq-raised-rgb) / 88%);
+    block-size: 100%;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: var(--mq-radius);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 25%);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.65rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-inline, .mq-detail-modal-body) :is(.cardText, .cardFooter) {
+    --mq-card-titles-idle: 1;
+
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-modal-body) .cardText {
+    padding-block-start: 0.5rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-similar .cardText {
+    padding-block-start: 0.5rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-inline, .mq-detail-modal-body) [is="emby-scroller"],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .scrollX {
+    block-size: auto;
+    contain: none;
+    display: block;
+    margin: 0;
+    overflow: visible;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-episodes, .mq-detail-inline, .mq-detail-modal-body) .emby-scrollbuttons,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .sectionTitle {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-eyebrow[hidden],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline[hidden],
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-specs[hidden] {
+    display: none;
+}
+
+:where(html).mq-look-on :where([id="itemDetailPage"]).mq-detail-layout .mq-detail-next .sectionTitle {
+    margin-block: 0 0.75rem;
+    margin-inline: 0;
+    padding: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-trailer-slot[hidden] {
+    display: none;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button {
+    align-items: center;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    background: rgb(var(--mq-raised-rgb) / 68%);
+    block-size: 2.85rem;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 999px;
+    box-sizing: border-box;
+    color: rgb(var(--mq-text-rgb));
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    padding-block: 0;
+    padding-inline: 1.15rem;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button[hidden] { display: none; }
+
+:where(html.mq-look-on.layout-mobile [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button {
+    block-size: 2.75rem;
+    padding-inline: 1rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-count {
+    color: rgb(var(--mq-dim-rgb));
+    font-size: 0.88em;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button svg {
+    block-size: 1rem;
+    inline-size: 1rem;
+}
+
+/* Below Jellyfin's native dialog layer (999998/999999), above the page and app bar. */
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout.mq-detail-modal-active {
+    /* velvetfin-allow-important: Native .mainAnimatedPage sets important contain: style size. Fixed overlays need unconstrained containers. */
+    contain: none !important;
+    z-index: var(--mq-layer-detail-page, 2000);
+}
+html.mq-detail-modal-open:where(.mq-look-on) { scrollbar-gutter: stable; }
+
+html.mq-detail-modal-open:where(.mq-look-on),
+html.mq-detail-modal-open:where(.mq-look-on) body {
+    /* velvetfin-allow-important: Keep the Details lock when Jellyfin's MUI modal manager restores saved inline overflow. */
+    overflow: hidden !important;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-overlay {
+    align-items: center;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    background: rgb(0 0 0 / 76%);
+    box-sizing: border-box;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 2rem;
+    position: fixed;
+    z-index: var(--mq-layer-detail-overlay, 2001);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal {
+    background: rgb(var(--mq-bg-rgb));
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: max(12px, var(--mq-radius));
+    box-shadow: 0 30px 100px rgb(0 0 0 / 70%);
+    color: rgb(var(--mq-text-rgb));
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, 72rem);
+    max-block-size: min(88dvh, 60rem);
+    overflow: hidden;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal[hidden] { display: none; }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-head {
+    align-items: center;
+    background: rgb(var(--mq-raised-rgb));
+    border-block-end: 1px solid rgb(255 255 255 / 9%);
+    display: flex;
+    flex-shrink: 0;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-block: 1rem;
+    padding-inline: 1.5rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-head h2 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-close {
+    background: transparent;
+    block-size: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    place-items: center;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-close svg {
+    block-size: 1.25rem;
+    inline-size: 1.25rem;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button:hover:where(:not(:disabled)),
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-close:hover {
+    background: rgb(var(--mq-raised-rgb) / 96%);
+    border-color: rgb(var(--mq-text-rgb) / 70%);
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button:focus-visible,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-close:focus-visible {
+    outline: 2px solid var(--mq-focus-color, rgb(var(--mq-focus-rgb)));
+    outline-offset: 3px;
+}
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body {
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem;
+}
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-modal-body > .verticalSection { margin: 0; }
+:where(html.mq-look-on [id="itemDetailPage"]).mq-detail-layout .mq-detail-modal-body .itemsContainer { padding: 0; }
+
+/* The shared native outline paints artwork focus beneath native overlays, inside the card edge. */
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal .mq-detail-modal-body :is(a, button, input, select, textarea, [tabindex]):focus-visible,
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) :is(.mq-detail-inline, .mq-detail-modal-body) .mq-detail-artwork-focus {
+    outline-offset: -2px;
+}
+
+@media (max-width: 699px) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer {
+        gap: 0.7rem;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline-cast .itemsContainer {
+        grid-auto-columns: calc(clamp(6rem, 26vw, 7.5rem) * var(--mq-size-details, 1));
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn--prev { inset-inline-start: 0.2rem; }
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn--next { inset-inline-end: 0.2rem; }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-overlay { padding: 0.75rem; }
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal { max-block-size: 94dvh; }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-head {
+        padding-block: 0.75rem;
+        padding-inline: 1rem;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body { padding: 1rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer.mq-detail-rail-scrollable {
+        cursor: grab;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer.is-dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-inline .itemsContainer.is-dragging * {
+        cursor: grabbing;
+        pointer-events: none;
+    }
+}
+
+/* The native synopsis stays available for renderer updates and exact theme restoration. */
+:where(html).mq-look-on :where(#itemDetailPage).mq-detail-layout .mq-detail-intro .overview,
+:where(html).mq-look-on :where(#itemDetailPage).mq-detail-layout .mq-detail-intro .overview-controls { display: none; }
+
+:where(html).mq-look-on :where(#itemDetailPage).mq-detail-layout .mq-detail-synopsis {
+    color: rgb(var(--mq-text-rgb) / 88%);
+    inline-size: min(100%, 60ch);
+    line-height: 1.6;
+    margin-block: 0.45rem 0.75rem;
+    overflow-wrap: anywhere;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-synopsis[hidden] { display: none; }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-synopsis-preview {
+    margin: 0;
+    white-space: pre-wrap;
+}
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal--details { max-inline-size: 48rem; }
+
+:where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal--details .mq-detail-extra-body {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: none), (pointer: coarse), (any-pointer: coarse) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn {
+        block-size: 2.75rem;
+        inline-size: 2.75rem;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control {
+        min-block-size: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control {
+        transition: none;
+    }
+
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn:hover {
+        transform: translateY(-50%);
+    }
+
+    :where(html.mq-look-on.layout-desktop [id="itemDetailPage"].mq-detail-layout .mq-detail-inline) .card-hoverable:hover .cardBox:where(:not(.visualCardBox)) > .cardScalable,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout .mq-detail-inline) .card:focus-visible .cardBox:where(:not(.visualCardBox)) > .cardScalable {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-track-control:focus-visible,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-collection-button:focus-visible,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-close:focus-visible,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-rail-btn:focus-visible,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-person:focus-visible,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal-body .mq-detail-artwork-focus,
+    :where(html.mq-look-on [id="itemDetailPage"].mq-detail-layout) .mq-detail-modal .mq-detail-modal-body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+        --mq-focus-color: Highlight;
+
+        outline-offset: -2px;
+    }
+}

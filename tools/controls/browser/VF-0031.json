@@ -1,0 +1,13 @@
+{
+  "id": "2.11",
+  "behaviours": [
+    "VF-0031"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "age<VIEW_LIFETIME&&matchingViewActor(scope",
+  "after": "matchingViewActor(scope",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0031",
+  "failure_pattern": "VF-0031"
+}

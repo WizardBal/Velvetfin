@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to Velvetfin.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the Jellyfin page and the task you want to complete.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-behavior
+    attributes:
+      label: What should Velvetfin do?
+      description: Describe what you would see or be able to do after the change.
+    validations:
+      required: true
+  - type: input
+    id: clients
+    attributes:
+      label: Affected clients
+      description: Include any browser, app or layout relevant to the request.

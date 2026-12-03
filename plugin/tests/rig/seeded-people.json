@@ -1,0 +1,12 @@
+{
+  "admin": {"name": "Rig Admin", "password": "rig-admin-local", "administrator": true},
+  "adult-history": {"name": "Rig Adult History", "password": "rig-adult-local", "history": true},
+  "adult-new": {"name": "Rig New Adult", "password": "rig-new-local", "history": false},
+  "child-pg": {"name": "Rig Child PG", "password": "rig-child-local", "maxParentalRating": "PG"},
+  "one-library": {"name": "Rig One Library", "password": "rig-one-local", "libraries": ["Movies"]},
+  "no-libraries": {"name": "Rig No Libraries", "password": "rig-none-local", "libraries": []},
+  "arabic": {"name": "Rig Arabic", "password": "rig-arabic-local", "language": "ar"},
+  "japanese": {"name": "Rig Japanese", "password": "rig-japanese-local", "language": "ja"},
+  "shared-device-a": {"name": "Rig Shared A", "password": "rig-shared-a-local"},
+  "shared-device-b": {"name": "Rig Shared B", "password": "rig-shared-b-local"}
+}

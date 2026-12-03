@@ -1,0 +1,12 @@
+{
+  "id": "B5.current-XML",
+  "behaviours": [
+    "VF-0403"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Plugin.cs",
+  "before": "var stored = this.XmlSerializer.DeserializeFromFile(typeof(PluginConfiguration), this.ConfigurationFilePath) as PluginConfiguration\n                ?? throw new InvalidDataException(\"The XML does not contain Velvetfin settings\");",
+  "after": "var stored = new PluginConfiguration();",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.SettingsStartupReadTests.UnreadableSettingsWarnOnceWithOriginalPath",
+  "failure_pattern": "VF-0403"
+}

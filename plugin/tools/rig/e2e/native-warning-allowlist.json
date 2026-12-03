@@ -1,0 +1,41 @@
+[
+  {
+    "message": "^Failed to load resource: net::ERR_BLOCKED_BY_CLIENT(?:\\.Inspector)?$",
+    "source": "^https://www\\.gstatic\\.com/cv/js/sender/v1/cast_sender\\.js$",
+    "reason": "Native jellyfin-web loads the optional Google Cast bridge. The offline rig blocks it before any external socket is opened. No Velvetfin interface is replaced."
+  },
+  {
+    "message": "^Service Worker registration blocked by Playwright$",
+    "source": "^(?:|debugger eval code|web-inspector://bootstrap\\.js)$",
+    "reason": "Playwright intentionally blocks native service workers so all requests remain visible to fault injection and loopback isolation. The pinned coreBundle.js emits this exact test-transport warning; WebKit run204 reports its source as web-inspector://bootstrap.js."
+  },
+  {
+    "message": "^WebSocket connection to 'ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket(?:\\?ApiKey=[a-f0-9]+)?' failed: Error during WebSocket handshake: Unexpected response code: 403$",
+    "source": "^http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?",
+    "during": "native-signout",
+    "reason": "Native Jellyfin SDK reconnects its socket after Sign Out revoked the token. Only its exact SDK source, exact loopback socket and 403 handshake during the measured native sign-out window are expected. An initial-login or Velvetfin warning still fails. Tokenized query form independently reproduced in plugin-disabled stock Episode run84 during the same measured sign-out window; initial authentication still permits only the bare tokenless socket."
+  },
+  {
+    "message": "^WebSocket connection to 'ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket' failed: Error during WebSocket handshake: Unexpected response code: 403$",
+    "source": "^http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?",
+    "during": "native-authentication",
+    "reason": "Stock Jellyfin 12.2 independently opens a tokenless SDK socket before login (stock run-35/run-36 evidence); server rejects it with Token is required. Scoped to the measured initial native-authentication interval. Soak separately requires a live authenticated native socket receiving real server frames before its timer starts."
+  },
+  {
+    "message": "^\\[JavaScript Warning: \"Fingerprinting Protection is altering screen\\.availWidth and screen\\.availHeight\\. These values may not match your actual screen dimensions\\. This protection helps prevent websites building a fingerprint that can be used to track users\\. Learn more: https://support\\.mozilla\\.org/kb/firefox-protection-against-fingerprinting\" \\{file: \"http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/\\d+\\.[a-f0-9]+\\.chunk\\.js\" line: \\d+\\}\\]$",
+    "source": "^http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/\\d+\\.[a-f0-9]+\\.chunk\\.js$",
+    "reason": "Independently reproduced in plugin-disabled real Jellyfin12.1 Firefox run69. Firefox itself reports native jellyfin-web reading privacy-protected screen dimensions. No privacy preference is disabled and no Velvetfin warning is accepted."
+  },
+  {
+    "message": "^\\[JavaScript Error: \"(?:Firefox can[\\u2019\\x27]t establish a connection to the server at ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket(?:\\?ApiKey=[a-f0-9]+)?\\.|The connection to ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket\\?ApiKey=[a-f0-9]+ was interrupted while the page was loading\\.)\" \\{file: \"http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?[a-f0-9]+\" line: \\d+\\}\\]$",
+    "source": "^http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?",
+    "during": "native-authentication",
+    "reason": "Exact native SDK Firefox wording independently captured in plugin-disabled real Jellyfin12.1 run69 initial login and one native sign-out click. Accepted only inside the measured native authentication/sign-out window; an ongoing connection failure outside that window still fails."
+  },
+  {
+    "message": "^\\[JavaScript Error: \"(?:Firefox can[\\u2019\\x27]t establish a connection to the server at ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket(?:\\?ApiKey=[a-f0-9]+)?\\.|The connection to ws://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?socket\\?ApiKey=[a-f0-9]+ was interrupted while the page was loading\\.)\" \\{file: \"http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?[a-f0-9]+\" line: \\d+\\}\\]$",
+    "source": "^http://127\\.0\\.0\\.1:\\d+/(?:jellyfin/)?web/node_modules\\.%40jellyfin\\.sdk\\.bundle\\.js\\?",
+    "during": "native-signout",
+    "reason": "Exact native SDK Firefox wording independently captured in plugin-disabled real Jellyfin12.1 run69 initial login and one native sign-out click. Accepted only inside the measured native authentication/sign-out window; an ongoing connection failure outside that window still fails."
+  }
+]

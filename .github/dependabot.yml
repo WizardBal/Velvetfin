@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /tools/test-deps
+      - /tools/mutation
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    # The bind projects are intentionally fixed to their server ABI versions.
+    directories:
+      - /plugin/src/Jellyfin.Plugin.Velvetfin
+      - /plugin/harness
+      - /tests/server
+      - /plugin/tools/rig/test-provider
+      - /tools/mutation/dotnet
+      - /tools/perf/middleware-benchmark
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

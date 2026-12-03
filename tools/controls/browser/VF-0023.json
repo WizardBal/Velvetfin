@@ -1,0 +1,13 @@
+{
+  "id": "2.3",
+  "behaviours": [
+    "VF-0023"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "or=actor;return}retireAc",
+  "after": "or=actor;if(home.root)home.refreshAll();return}retireAc",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0023",
+  "failure_pattern": "VF-0023"
+}

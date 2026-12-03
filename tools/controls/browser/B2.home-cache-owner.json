@@ -1,0 +1,13 @@
+{
+  "id": "B2.home-cache-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(cache.disposed||!deps.sessionLifetime.isActive(cache.actor))return[];if(deps.visibility.isCurrentRevision(scan))storeHomeFeed(owner",
+  "after": "storeHomeFeed(owner",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_actor.cjs",
+  "test_pattern": "^VF-0024 pending cached row",
+  "failure_pattern": "VF-0024 pending cached row"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "B9.popup-viewport",
+  "behaviours": [
+    "VF-0480"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "before": "const top = clamp(desiredTop, marginY, window.innerHeight - node.offsetHeight - marginY);",
+  "after": "const top = desiredTop;",
+  "suite": "unit",
+  "test_file": "tests/unit/check_popup_viewport.cjs",
+  "test_pattern": "^actual popup remains in viewport through open and late metadata$|^home bottom, offset root and document scroll$",
+  "failure_pattern": "^home bottom, offset root and document scroll$"
+}

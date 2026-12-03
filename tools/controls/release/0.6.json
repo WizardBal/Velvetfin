@@ -1,0 +1,11 @@
+{
+  "id": "0.6",
+  "behaviours": [
+    "VF-0006"
+  ],
+  "file": "tools/verify_release.py",
+  "before": "if not binding.get('packaged'):",
+  "after": "if False and not binding.get('packaged'):",
+  "suite": "packaging",
+  "failure_pattern": "test_packaged_false_receipt_is_rejected"
+}

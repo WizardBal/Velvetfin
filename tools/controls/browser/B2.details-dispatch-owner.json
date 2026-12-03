@@ -1,0 +1,11 @@
+{
+  "id": "B2.details-dispatch-owner",
+  "behaviours": ["VF-0247"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/details.js",
+  "before": "if (current && view && !view.aborted) deps.current().apply(item);",
+  "after": "if (actor.uid && requestedUid === actor.uid && client === deps.getClient()) deps.current().apply(item);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_details_ownership.cjs",
+  "test_pattern": "^VF-0247 details pending getItem",
+  "failure_pattern": "VF-0247 details pending getItem"
+}

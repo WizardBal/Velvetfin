@@ -1,0 +1,13 @@
+{
+  "id": "2.10",
+  "behaviours": [
+    "VF-0030"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "!!preview);try{dependenc",
+  "after": "!!preview);if(preview){const committed=this.values;this.values=preview.values;try{this.writeLocal()}finally{this.values=committed}}try{dependenc",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0030",
+  "failure_pattern": "VF-0030"
+}

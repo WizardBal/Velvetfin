@@ -1,0 +1,11 @@
+{
+  "id": "0.4",
+  "behaviours": [
+    "VF-0004"
+  ],
+  "file": "tools/check_hygiene.py",
+  "before": "r'\\bcontrol\\b', ",
+  "after": "",
+  "suite": "hygiene",
+  "failure_pattern": "test_changelog_must_exist_and_avoid_internal_terms_and_other_builds"
+}

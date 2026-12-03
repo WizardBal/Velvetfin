@@ -1,0 +1,13 @@
+{
+  "id": "B2.item-cache-owner",
+  "behaviours": [
+    "VF-0220"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(!this.actor||!data.sessionLifetime.isActive(this.actor)){this.clear();this.actor=data.scope()}",
+  "after": "",
+  "suite": "unit",
+  "test_file": "tests/unit/check_item_cache_ownership.cjs",
+  "test_pattern": "^VF-0220",
+  "failure_pattern": "VF-0220"
+}

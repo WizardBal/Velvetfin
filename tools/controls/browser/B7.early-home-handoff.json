@@ -1,0 +1,13 @@
+{
+  "behaviours": [
+    "VF-0467"
+  ],
+  "after": "retireEarlyHome();owner.mount(tab,featuredAfter",
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_boot_home_readiness.cjs",
+  "failure_pattern": "VF-0467 cached boot mask hands native Home to an attached root at every layout read",
+  "id": "B7.early-home-handoff",
+  "test_pattern": "^VF-0467 cached boot mask hands native Home to an attached root at every layout read",
+  "before": "owner.mount(tab,featuredAfter);retireEarlyHome("
+}

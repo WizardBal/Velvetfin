@@ -1,0 +1,13 @@
+{
+  "id": "B2.native-render-owner",
+  "behaviours": [
+    "VF-0220"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(Array.isArray(items2))owner.renderActors.set(items2,actor)",
+  "after": "void items2",
+  "suite": "unit",
+  "test_file": "tests/unit/check_library_renderer_ownership.cjs",
+  "test_pattern": "^VF-0220 native library completion",
+  "failure_pattern": "VF-0220 native library completion"
+}

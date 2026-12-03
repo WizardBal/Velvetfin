@@ -1,0 +1,11 @@
+{
+  "id": "B6.segmented-control-contrast",
+  "behaviours": ["VF-0469"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.css",
+  "before": ".mqx-seg button{appearance:none;background:transparent;border:0;border-radius:8px;color:var(--mqx-ink);",
+  "after": ".mqx-seg button{appearance:none;background:transparent;border:0;border-radius:8px;color:var(--mqx-dim);",
+  "suite": "unit",
+  "failure_pattern": "VF-0469 Customize segmented contrast",
+  "test_file": "tests/unit/check_hero_text_geometry.cjs",
+  "test_pattern": "^VF-0469"
+}

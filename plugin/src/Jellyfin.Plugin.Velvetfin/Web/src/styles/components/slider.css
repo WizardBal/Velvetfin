@@ -1,0 +1,17 @@
+/* Sliders: stock fixes them at its blue. Their sheet loads after this one, hence the element in each selector.
+   The sheet is off on the player, so its sliders stay stock until phase D. */
+input.mdl-slider {
+    color: rgb(var(--mq-accent-rgb));
+}
+
+input.mdl-slider::-webkit-slider-thumb {
+    background: rgb(var(--mq-accent-rgb));
+}
+
+input.mdl-slider::-moz-range-thumb {
+    background: rgb(var(--mq-accent-rgb));
+}
+
+div.mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) {
+    background-color: rgb(var(--mq-accent-rgb));
+}

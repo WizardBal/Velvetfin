@@ -1,0 +1,13 @@
+{
+  "id": "B2.customize-session-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "return _this.actor === actor && data.sessionLifetime.isActive(actor) && prefs.sessionLifetime.isActive(preferenceScope);",
+  "after": "return true;",
+  "suite": "unit",
+  "test_file": "tests/unit/check_panel_actor.cjs",
+  "test_pattern": "^VF-0024 Customize stops",
+  "failure_pattern": "VF-0024 Customize stops"
+}

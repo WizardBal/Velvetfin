@@ -1,0 +1,11 @@
+{
+  "id": "1.2",
+  "behaviours": [
+    "VF-0010"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/EnglishLogosTask.cs",
+  "before": "if (previousOffers >= 5)",
+  "after": "if (previousOffers >= 0)",
+  "suite": "server",
+  "failure_pattern": "VF-0010"
+}

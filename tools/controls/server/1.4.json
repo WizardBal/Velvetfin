@@ -1,0 +1,12 @@
+{
+  "id": "1.4",
+  "behaviours": [
+    "VF-0012"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/EnglishLogosTask.cs",
+  "before": "        progress.Report(100);",
+  "after": "        LogoState.Save(new());\n        progress.Report(100);",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.RetiredLogoTaskTests.RetiredTaskPreservesLegacyStateAndHistoricalBackups",
+  "failure_pattern": "VF-0012"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "B5.synopsis-styles",
+  "behaviours": [
+    "VF-0414",
+    "VF-0415"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/details.js",
+  "before": "style.replaceWith(document.createTextNode(style.textContent ?? \"\"));",
+  "after": "void style;",
+  "suite": "unit",
+  "test_file": "tests/unit/check_synopsis_styles.cjs",
+  "test_pattern": "^VF-041[45] B5",
+  "failure_pattern": "VF-041[45] B5"
+}

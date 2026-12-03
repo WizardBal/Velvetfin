@@ -1,0 +1,11 @@
+{
+  "id": "1.1",
+  "behaviours": [
+    "VF-0009"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Plugin.cs",
+  "before": "File.Delete(temp);",
+  "after": "_ = temp;",
+  "suite": "server",
+  "failure_pattern": "VF-0009"
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/ThemeCssBuilder.cs",
+  "sourceSha256": "432af3e2040401ab9d6d3e04511cb5a206bdcc198d279311114fed7b9995262b",
+  "reviewed_by": "Velvetfin source review, 2026-11-16",
+  "baseline_report": ".test-results/mutation/dotnet/reports/mutation-report.json",
+  "campaignReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436",
+  "equivalents": [
+    {
+      "reviewedReportId": "852",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 72,
+          "column": 73
+        },
+        "end": {
+          "line": 72,
+          "column": 85
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "For a null background, both sentinels miss the fixed background palette and pick the same graphite colors.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "893",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 91,
+          "column": 128
+        },
+        "end": {
+          "line": 91,
+          "column": 134
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"0.##\"",
+      "reason": "Glass opacity ranges from zero to 100 integer percent. Division by 100 and invariant formatting produce the same decimal for every allowed value.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "898",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 92,
+          "column": 130
+        },
+        "end": {
+          "line": 92,
+          "column": 137
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"0.###\"",
+      "reason": "Hover scale ranges from 100 to 115 integer percent. Division by 100 and invariant formatting produce the same decimal for every allowed value.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "913",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 95,
+          "column": 139
+        },
+        "end": {
+          "line": 95,
+          "column": 145
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"0.##\"",
+      "reason": "Backdrop shade ranges from zero to 100 integer percent. Division by 100 and invariant formatting produce the same decimal for every allowed value.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "936",
+      "mutatorName": "Bitwise mutation",
+      "location": {
+        "start": {
+          "line": 128,
+          "column": 25
+        },
+        "end": {
+          "line": 128,
+          "column": 32
+        }
+      },
+      "replacement": "n >>> 16",
+      "original": "n >> 16",
+      "reason": "A validated six-digit RGB integer has its sign bit clear, so arithmetic and logical right shifts by 16 yield the same red channel.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "939",
+      "mutatorName": "Bitwise mutation",
+      "location": {
+        "start": {
+          "line": 128,
+          "column": 42
+        },
+        "end": {
+          "line": 128,
+          "column": 48
+        }
+      },
+      "replacement": "n >>> 8",
+      "original": "n >> 8",
+      "reason": "A validated six-digit RGB integer has its sign bit clear, so arithmetic and logical right shifts by eight yield the same green channel.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "947",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 138,
+          "column": 20
+        },
+        "end": {
+          "line": 138,
+          "column": 32
+        }
+      },
+      "replacement": "c < 0.03928",
+      "original": "c <= 0.03928",
+      "reason": "Every input channel is an integer from zero to 255. The equality cutoff would require channel 10.0164, so both comparisons select the same branch.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "973",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 169,
+          "column": 28
+        },
+        "end": {
+          "line": 169,
+          "column": 38
+        }
+      },
+      "replacement": "step <= 255",
+      "original": "step < 255",
+      "reason": "The optional final lift step produces pure white. If its contrast passes the method returns white, and if it fails the method reaches the existing white fallback.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1047",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 223,
+          "column": 17
+        },
+        "end": {
+          "line": 223,
+          "column": 22
+        }
+      },
+      "replacement": "t <= 0",
+      "original": "t < 0",
+      "reason": "At precisely zero the original hue segment returns p. Wrapping zero to one also returns p.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1052",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 228,
+          "column": 17
+        },
+        "end": {
+          "line": 228,
+          "column": 22
+        }
+      },
+      "replacement": "t >= 1",
+      "original": "t > 1",
+      "reason": "At precisely one the original hue segment returns p. Wrapping one to zero also returns p.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "1071",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 243,
+          "column": 17
+        },
+        "end": {
+          "line": 243,
+          "column": 28
+        }
+      },
+      "replacement": "t <= 2.0 / 3",
+      "original": "t < 2.0 / 3",
+      "reason": "At precisely two thirds the interpolation adds zero to p, equal to the adjacent fallback return.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!doctype html><html class="layout-desktop"><meta charset="utf-8"><title>Velvetfin cold home startup regression</title>
+<link rel="stylesheet" href="card.css"><link id="velvetfin-theme" rel="stylesheet" href="theme-core.css"><link rel="stylesheet" href="home.css">
+<style>
+:root{--mq-bg-rgb:11 12 15;--mq-raised-rgb:27 28 34;--mq-text-rgb:245 245 247;--mq-dim-rgb:152 153 162;--mq-radius:14px;--mq-font:system-ui}
+body{margin:0;background:#0b0c0f;color:#eee;font:16px system-ui}.hide,[hidden]{display:none!important}.skinHeader{height:60px;display:flex;justify-content:flex-end}.page{padding-top:16px}.sections{padding:16px}
+#testResult{position:fixed;inset:0 auto auto 0;z-index:5000;background:#111;padding:8px;font-size:12px}
+</style>
+<script id="velvetfin-config" type="application/json">{"theme":true,"home":true,"rows":["latestMovies"],"heroSource":"latest"}</script>
+<header class="skinHeader"><button class="headerUserButton">User</button></header>
+<div id="testResult">Waiting for delayed sign-in…</div>
+<div id="indexPage" class="page"><div id="homeTab"><div class="sections"><h2>My Media — native home</h2></div></div></div>
+<script>
+const q=new URLSearchParams(location.search),signInDelay=Number(q.get('signInDelay')||100),preferenceDelay=Number(q.get('preferenceDelay')||0);
+document.documentElement.className='layout-'+(q.get('layout')||'desktop');
+const storedActor=q.get('storedActor')==='1';
+const visibilityRecovery=q.get('visibilityRecovery')==='1';
+const holdVisibility=visibilityRecovery&&q.get('holdVisibility')==='1';
+const emptyMixedLibrary=visibilityRecovery&&q.get('emptyMixedLibrary')==='1';
+const holdInitialPreferences=q.get('holdInitialPreferences')==='1';
+const settingsRecovery=q.get('settingsRecovery')==='1';
+if(holdInitialPreferences||emptyMixedLibrary||settingsRecovery){
+ const config=document.getElementById('velvetfin-config'),settings=JSON.parse(config.textContent);
+ const rows=emptyMixedLibrary?['latestMovies','libraries']:['continue','latestMovies'];
+ config.textContent=JSON.stringify({...settings,rows});
+}
+let currentViewer=storedActor||visibilityRecovery||settingsRecovery?'first-viewer':null;
+const savedProfiles=new Map(),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const startup={unreadyReads:0,requests:[],insertions:[]};
+const settingsFixture=settingsRecovery?{reads:0,failures:0,pending:false,recovered:false}:null;
+const settingsReady=settingsRecovery?new Promise(resolve=>{settingsFixture.release=resolve;}):null;
+const preferenceFixture=visibilityRecovery?{requests:0,firstFailed:false,retryPending:false,settingsRead:false,released:false,catalogReads:[]}:null;
+const preferencesReady=visibilityRecovery?new Promise(resolve=>{
+ preferenceFixture.release=()=>{preferenceFixture.released=true;resolve();};
+}):null;
+const viewsReady=holdVisibility?new Promise(resolve=>{
+ preferenceFixture.releaseViews=resolve;
+}):null;
+const membershipReady=holdVisibility?new Promise(resolve=>{
+ preferenceFixture.releaseMembership=resolve;
+}):null;
+const cacheKey='velvetfin:prefs:server:server:first-viewer';
+const previousCache=storedActor?localStorage.getItem(cacheKey):null;
+if(storedActor){
+ const crafted=JSON.stringify({version:1,serverId:'server',userId:'second-viewer',
+  values:{home:'off',theme:'off',hero:'random',libsHidden:null}});
+ localStorage.setItem(cacheKey,crafted);
+ startup.craftedCacheRead=false;
+ const readItem=Storage.prototype.getItem;
+ Storage.prototype.getItem=function(key){
+  const value=readItem.call(this,key);
+  if(this===localStorage&&key===cacheKey&&value===crafted)startup.craftedCacheRead=true;
+  return value;
+ };
+}
+const mediaSelector='.mqh-slide[data-id],.mqh-card[data-id]'+(visibilityRecovery?',.mqh-pop[aria-label]':'');
+function captureMedia(records){
+ for(const record of records)for(const node of record.addedNodes){
+  if(!(node instanceof Element))continue;
+  const media=[...(node.matches(mediaSelector)?[node]:[]),...node.querySelectorAll(mediaSelector)];
+  for(const item of media)if(!item.closest('[data-row="libraries"]')){
+   const entry={viewer:currentViewer,id:item.dataset.id,hero:item.matches('.mqh-slide')};
+   if(visibilityRecovery)Object.assign(entry,{preview:item.matches('.mqh-pop')?item.getAttribute('aria-label'):null,beforePreferences:!preferenceFixture.released});
+   startup.insertions.push(entry);
+  }
+ }
+}
+const startupObserver=new MutationObserver(captureMedia);
+startupObserver.observe(visibilityRecovery?document.body:document.getElementById('homeTab'),{subtree:true,childList:true});
+function fixtureItem(viewer,index=0){
+ const Name=settingsRecovery?['Amber Harbor','Glass Forest','Winter Station'][index]:'Featured test movie '+index;
+ return {Id:(viewer||'foreign-viewer')+'-movie'+(index?'-'+index:''),Name,Type:'Movie',MediaType:'Video',ProductionYear:2026,CommunityRating:8,Overview:'A local startup regression fixture.',Genres:['Drama'],ImageTags:{Primary:'test',Logo:'test'},BackdropImageTags:['test'],UserData:{}};
+}
+async function visibilityResponse(path,u,viewer){
+ const fixture=preferenceFixture,parent=u.searchParams.get('ParentId');
+ if(path==='/Velvetfin/Settings'){fixture.settingsRead=true;return {defaultHidden:[]};}
+ if(path==='/DisplayPreferences/velvetfin'){
+  if(viewer!==currentViewer)throw Error('Fixture received another actor’s preferences request');
+  if(++fixture.requests===1){fixture.firstFailed=true;throw Error('The first preference request failed');}
+  fixture.retryPending=true;
+  await preferencesReady;
+  fixture.retryPending=false;
+  return {CustomPrefs:{home:'on',hero:'latest',libsCustom:'1',libsHidden:'hidden-movies'}};
+ }
+ const visibleParents=holdVisibility?['visible-movies','visible-alternate','visible-other']:['visible-movies'];
+ if(path==='/UserViews'){
+  fixture.viewsStarted=true;
+  if(viewsReady)await viewsReady;
+  const views=visibleParents.concat('hidden-movies').map(Id=>({Id,Name:Id,CollectionType:'movies'}));
+  if(emptyMixedLibrary)views.push({Id:'mixed-library',Name:'Mixed Library',CollectionType:'mixed'});
+  return {Items:views};
+ }
+ const all=[0,1,2,3].map(index=>{
+  const item=fixtureItem(currentViewer,index);
+  return holdVisibility?{...item,Id:'visibility_movie_'+index}:item;
+ });
+ if(path.startsWith('/Items/'))return all.find(item=>item.Id===path.split('/').pop());
+ if(path!=='/Items')return {Items:[],TotalRecordCount:0};
+ const visibleIndex=visibleParents.indexOf(parent);
+ let rows=parent==='visible-movies'?all.slice(0,3):parent==='hidden-movies'?all.slice(3):all;
+ if(holdVisibility&&visibleIndex!==-1)rows=[all[visibleIndex]];
+ if(emptyMixedLibrary&&parent==='mixed-library')rows=fixture.mixedHasTitle?[fixtureItem(currentViewer,4)]:[];
+ const start=Number(u.searchParams.get('StartIndex')||0),limit=Number(u.searchParams.get('Limit')||rows.length);
+ const membership=limit===5000&&u.searchParams.get('EnableTotalRecordCount')==='true';
+ const emptyProbe=limit===1&&u.searchParams.get('EnableTotalRecordCount')==='true'&&
+  u.searchParams.get('EnableImages')==='false'&&u.searchParams.get('EnableUserData')==='false';
+ fixture.catalogReads.push({parent,membership,emptyProbe,beforePreferences:!fixture.released,count:rows.length});
+ if(holdVisibility&&membership&&parent==='visible-other'&&!fixture.allowMembership){
+  await membershipReady;
+  fixture.incompleteMembership=true;
+  return {Items:[]};
+ }
+ if(emptyMixedLibrary&&parent==='mixed-library'&&emptyProbe&&fixture.mixedHasTitle)return {Items:[]};
+ return {Items:rows.slice(start,start+limit),TotalRecordCount:rows.length};
+}
+window.ApiClient={getCurrentUserId:()=>{if(!currentViewer)startup.unreadyReads++;return currentViewer;},serverId:()=> 'server',
+ getUrl:(path,params)=>{const url=new URL(path.includes('/Images/')?'backdrop.svg':path,visibilityRecovery?location.origin:location.href);for(const [key,value]of Object.entries(params||{}))url.searchParams.set(key,value);return url.href;},
+ getJSON:async url=>{const u=new URL(url),path=u.pathname,actors=[...u.searchParams].filter(([key])=>key.toLowerCase()==='userid'),viewer=actors.length===1?actors[0][1]:null;
+  if(actors.length||/\/(?:Items|UserViews|DisplayPreferences\/[^/]+)$/.test(path))startup.requests.push({viewer:currentViewer,requested:viewer,path});
+  if(visibilityRecovery)return visibilityResponse(path,u,viewer);
+  if(path.includes('DisplayPreferences')){await pause(preferenceDelay);return {CustomPrefs:savedProfiles.get(viewer)||{home:'on',hero:'latest'}};}
+  if(path.includes('Velvetfin/Settings')){
+   if(settingsFixture){
+    if(++settingsFixture.reads<=2){settingsFixture.failures++;throw Error('Fixture startup settings are unavailable');}
+    settingsFixture.pending=true;
+    await settingsReady;
+    settingsFixture.pending=false;
+    settingsFixture.recovered=true;
+   }
+   return {defaultHidden:[]};
+  }
+  if(path.endsWith('/UserViews'))return {Items:[{Id:'movies',Name:'Movies',CollectionType:'movies'}]};
+  if(path.endsWith('/Shows/NextUp'))return {Items:[]};
+  if(path.endsWith('/UserItems/Resume'))return {Items:[{...fixtureItem(viewer),Id:viewer+'-movie-resume',UserData:{PlaybackPositionTicks:10000000}}]};
+  return {Items:[0,1,2].map(index=>fixtureItem(viewer,index)),TotalRecordCount:3};
+ },ajax:async options=>{const u=new URL(options.url),viewer=u.searchParams.get('userId');
+  startup.requests.push({viewer:currentViewer,requested:viewer,path:u.pathname});
+  savedProfiles.set(viewer,JSON.parse(options.data).CustomPrefs);return {};},
+ getItem:async viewer=>{startup.requests.push({viewer:currentViewer,requested:viewer,path:'/Items/one'});return fixtureItem(viewer);}};
+if(!storedActor&&!visibilityRecovery&&!holdInitialPreferences&&!settingsRecovery)document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
+ captureMedia(startupObserver.takeRecords());
+ currentViewer='first-viewer';
+},signInDelay),{once:true});
+</script>
+<script src="velvetfin.js"></script><script src="home-startup-setup.js"></script></html>

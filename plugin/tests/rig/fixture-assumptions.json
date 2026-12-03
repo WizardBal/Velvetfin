@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "sourceFixtures": [
+    "tools/fixtures/jellyfin/header-modern.html",
+    "tools/fixtures/jellyfin/header-legacy.html",
+    "tools/fixtures/jellyfin/details.html",
+    "tools/fixtures/jellyfin/details-controller.js"
+  ],
+  "assumptions": {
+    "homeLinkHref": "#/",
+    "detailLogoBackgroundBeforeFirstPaint": false,
+    "detailLogoSelector": ".detailLogo"
+  },
+  "knownDriftRequiredForM2": [
+    "homeLinkHref",
+    "detailLogoBackgroundBeforeFirstPaint"
+  ],
+  "negativeControlFixture": "plugin/tests/rig/fixture-assumptions-1.2.0.19.json",
+  "nativeObservationBasis": [
+    {
+      "path": ".test-results/rig-receipts/run-85/journeys/fidelity-capture.json",
+      "sha256": "dfebebf266bdab60c729abe72166c60e554ea5d225266419960707c19ed2c2d7",
+      "runtimeVersion": "12.1"
+    },
+    {
+      "path": ".test-results/rig-receipts/run-86/journeys/fidelity-capture.json",
+      "sha256": "9ea948f490fd0fb2909779842d6f932529a4f4368e46c2bba03d8bc60153a0a0",
+      "runtimeVersion": "12.0"
+    },
+    {
+      "path": ".test-results/rig-receipts/run-87/journeys/fidelity-capture.json",
+      "sha256": "441624281feb87920603b6649731ade395d73b04349622323a7cc698af43a870",
+      "runtimeVersion": "12.2"
+    },
+    {
+      "path": ".test-results/rig-receipts/run-88/journeys/fidelity-capture.json",
+      "sha256": "47d58097af3a8f57f99302cf7b04b1d57ecd973d485fdf576817e79d12a5b1e3",
+      "runtimeVersion": "12.3"
+    }
+  ]
+}

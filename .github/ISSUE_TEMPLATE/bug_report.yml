@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a problem using Velvetfin.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the repository's [security policy](https://github.com/WizardBal/Velvetfin/blob/main/SECURITY.md)
+        for private vulnerability reports. Remove server addresses, tokens, account names
+        and personal information from anything you share here.
+  - type: input
+    id: velvetfin-version
+    attributes:
+      label: Velvetfin version
+      description: Find the version on the Jellyfin Dashboard Plugins page.
+    validations:
+      required: true
+  - type: input
+    id: jellyfin-server-version
+    attributes:
+      label: Jellyfin server version
+    validations:
+      required: true
+  - type: input
+    id: jellyfin-web-version
+    attributes:
+      label: Jellyfin web client version
+      description: Enter the installed web client version or "unknown".
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser or app and operating system
+      description: Include the browser or app version and the operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: Add redacted [Velvetfin] lines from the Jellyfin log or browser console.
+      render: text

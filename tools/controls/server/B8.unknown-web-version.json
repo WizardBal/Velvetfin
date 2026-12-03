@@ -1,0 +1,11 @@
+{
+  "id": "B8.unknown-web-version",
+  "behaviours": ["VF-0413"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/VelvetfinMiddleware.cs",
+  "before": "this.webCompatibility.Allows(plugin.Paths.WebPath)",
+  "after": "(this.webCompatibility is not null)",
+  "occurrences": 2,
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.WebCompatibilityFallbackTests.RejectsUnknownBundleForOwnedBoot",
+  "failure_pattern": "VF-0413 unknown jellyfin-web version"
+}

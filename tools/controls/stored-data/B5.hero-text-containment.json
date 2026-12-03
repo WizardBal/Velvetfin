@@ -1,0 +1,11 @@
+{
+  "id": "B5.hero-text-containment",
+  "behaviours": ["VF-0468"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/home.css",
+  "before": ".mqh-meta>span{max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  "after": "",
+  "suite": "unit",
+  "failure_pattern": "VF-0468 hero long text containment",
+  "test_file": "tests/unit/check_hero_text_geometry.cjs",
+  "test_pattern": "^VF-0468"
+}

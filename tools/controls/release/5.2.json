@@ -1,0 +1,13 @@
+{
+  "id": "5.2",
+  "behaviours": [
+    "VF-0055"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Configuration/configPage.html",
+  "before": "Dashboard.alert(\"Couldn't save Velvetfin settings: \" + (err && (err.message || err.statusText) || 'Unknown error'));",
+  "after": "console.warn(err && (err.message || err.statusText) || 'Unknown error');",
+  "suite": "unit",
+  "failure_pattern": "VF-0055",
+  "test_file": "tests/unit/check_admin_review20.cjs",
+  "test_pattern": "VF-0055"
+}

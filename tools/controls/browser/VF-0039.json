@@ -1,0 +1,13 @@
+{
+  "id": "3.6",
+  "behaviours": [
+    "VF-0039"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "done&&pass<10;pass++){co",
+  "after": "done&&pass<2;pass++){co",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0039",
+  "failure_pattern": "VF-0039"
+}

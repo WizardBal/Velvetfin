@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/HostSettings.cs",
+  "sourceSha256": "6f1e4c397998f4b51003536b00356b576b52139da2286ce3e8f82dfe935d0481",
+  "reviewed_by": "Velvetfin source review, 2026-11-16",
+  "baseline_report": ".test-results/mutation/dotnet/reports/mutation-report.json",
+  "campaignReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436",
+  "equivalents": [
+    {
+      "reviewedReportId": "655",
+      "mutatorName": "Object initializer mutation",
+      "location": {
+        "start": {
+          "line": 128,
+          "column": 20
+        },
+        "end": {
+          "line": 128,
+          "column": 57
+        }
+      },
+      "replacement": "new HostSettings {}",
+      "original": "new HostSettings { Resolved = false }",
+      "reason": "The reflection fallback initializes a new HostSettings whose Resolved Boolean already defaults to false. All other fields retain their defaults.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "701",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 212,
+          "column": 91
+        },
+        "end": {
+          "line": 212,
+          "column": 103
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "Neither the empty string nor the replacement for a null subnet begins with ! or parses as an IP address or network. Both leave the same configured and default ranges.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "713",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 225,
+          "column": 32
+        },
+        "end": {
+          "line": 225,
+          "column": 45
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"127.0.0.0/8\"",
+      "reason": "IPv4-mapped peers are converted to IPv4 and every 127/8 address is admitted by IsLoopback before the default network list. The removed range cannot admit any other address.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "726",
+      "mutatorName": "Object initializer mutation",
+      "location": {
+        "start": {
+          "line": 248,
+          "column": 20
+        },
+        "end": {
+          "line": 248,
+          "column": 57
+        }
+      },
+      "replacement": "new HostSettings {}",
+      "original": "new HostSettings { Resolved = false }",
+      "reason": "The typed service fallback initializes a new HostSettings whose Resolved Boolean already defaults to false. All other fields retain their defaults.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "749",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 291,
+          "column": 52
+        },
+        "end": {
+          "line": 291,
+          "column": 83
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"network configuration missing\"",
+      "reason": "The private registered-policy reader throws the same exception type for a missing configuration. The typed fallback catches and discards the exception and returns the same unresolved policy with the same generic middleware warning.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "750",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 293,
+          "column": 52
+        },
+        "end": {
+          "line": 293,
+          "column": 81
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"LocalNetworkSubnets missing\"",
+      "reason": "The private registered-policy reader throws the same exception type for missing subnets. The typed fallback catches and discards the exception and returns the same unresolved policy with the same generic middleware warning.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "751",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 295,
+          "column": 52
+        },
+        "end": {
+          "line": 295,
+          "column": 74
+        }
+      },
+      "replacement": "\"\"",
+      "original": "\"KnownProxies missing\"",
+      "reason": "The private registered-policy reader throws the same exception type for missing proxies. The typed fallback catches and discards the exception and returns the same unresolved policy with the same generic middleware warning.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    }
+  ]
+}

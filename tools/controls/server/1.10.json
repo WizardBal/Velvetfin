@@ -1,0 +1,12 @@
+{
+  "id": "1.10",
+  "behaviours": [
+    "VF-0018"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Api/VelvetfinController.cs",
+  "before": ".Where(CanSee).ToArray();",
+  "after": ".Where(value => CanSee(value) || value.Length > 0).ToArray();",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.SettingsAccessTests.OmitsInaccessibleDefaultHiddenLibraries",
+  "failure_pattern": "VF-0018"
+}

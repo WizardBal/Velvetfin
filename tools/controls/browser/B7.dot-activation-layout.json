@@ -1,0 +1,11 @@
+{
+  "id": "B7.dot-activation-layout",
+  "behaviours": [],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "ndex];if(restartDot){dot",
+  "after": "ndex];if(dot){dot",
+  "suite": "unit",
+  "test_file": "tests/unit/check_hero_dot_layout.cjs",
+  "test_pattern": "^B7 initial Featured dot activation",
+  "failure_pattern": "B7 initial Featured dot activation"
+}

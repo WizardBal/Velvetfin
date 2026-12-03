@@ -1,0 +1,426 @@
+.mqh-hero-controls {
+    align-items: center;
+    block-size: 44px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, max-content) max-content;
+    inset-block-end: calc(var(--mqh-feed-overlap) + 64px);
+    inset-inline-end: var(--mqh-side);
+    max-inline-size: calc(54% - 2 * var(--mqh-side) - 16px);
+    pointer-events: none;
+    position: absolute;
+    touch-action: auto;
+    z-index: 3;
+}
+
+:where(.mqh-hero.is-loading) .mqh-hero-controls {
+    visibility: hidden;
+}
+
+.mqh-dots {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-inline-size: 0;
+}
+
+.mqh-dot {
+    background: transparent;
+    block-size: 44px;
+    border: 0;
+    border-radius: 9px;
+    box-sizing: border-box;
+    cursor: pointer;
+    flex: 0 0 58px;
+    inline-size: 58px;
+    padding: 5px 2px;
+    position: relative;
+}
+
+.mqh-dot-thumb {
+    background: rgb(var(--mq-text-rgb) / 10%);
+    block-size: 100%;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 7px;
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    transition: var(--mq-motion-transition, opacity 0.25s ease, border-color 0.25s ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :where(.mqh-dot:hover) .mqh-dot-thumb {
+        border-color: rgb(var(--mq-text-rgb) / 55%);
+        opacity: 0.95;
+    }
+}
+
+:where(.mqh-dot.is-active) .mqh-dot-thumb {
+    border-color: rgb(var(--mq-text-rgb) / 78%);
+    opacity: 1;
+}
+
+.mqh-dot-thumb:not([src]) {
+    opacity: 0;
+}
+
+.mqh-dot::before {
+    background: rgb(var(--mq-text-rgb) / 38%);
+    block-size: 3px;
+    border-radius: 99px;
+    content: "";
+    inline-size: calc(100% - 12px);
+    inset-block: auto 7px;
+    inset-inline-start: 6px;
+    position: absolute;
+    transition: var(--mq-motion-transition, background-color 0.2s ease);
+}
+
+.mqh-dot.is-active::before {
+    background: rgb(var(--mq-text-rgb) / 28%);
+}
+
+.mqh-dot.is-active::after {
+    animation: mqh-fill var(--mq-motion-duration, var(--mqh-dur, 9s)) linear forwards;
+    background: var(--mqh-ink);
+    block-size: 3px;
+    border-radius: 99px;
+    content: "";
+    inline-size: calc(100% - 12px);
+    inset-block: auto 7px;
+    inset-inline-start: 6px;
+    position: absolute;
+    transform-origin: var(--mqh-dot-origin, left center);
+}
+
+:where(.mqh-hero).is-paused .mqh-dot.is-active::after,
+:where(.mqh-hero).is-static .mqh-dot.is-active::after {
+    animation-play-state: paused;
+}
+
+:where(.mqh-hero).is-static .mqh-dot.is-active::after {
+    animation: none;
+    transform: none;
+}
+
+@keyframes mqh-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.mqh-arrow {
+    background: transparent;
+    border: 0;
+    color: var(--mqh-ink);
+    cursor: pointer;
+    display: grid;
+    inline-size: max(var(--mqh-side), 56px);
+    inset-block: 0;
+    opacity: 0;
+    padding: 0;
+    place-items: center;
+    pointer-events: none;
+    position: absolute;
+    transition: var(--mq-motion-transition, opacity 0.25s ease, background-color 0.25s ease);
+    z-index: 3;
+}
+
+.mqh-arrow[hidden] {
+    display: none;
+}
+
+.mqh-arrow svg {
+    block-size: 2.2rem;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 60%));
+    inline-size: 2.2rem;
+    transform: var(--mqh-arrow-transform, none);
+    transition: var(--mq-motion-transition, transform 0.2s ease);
+}
+
+.mqh-arrow--prev {
+    inset-inline-start: 0;
+}
+
+.mqh-arrow--next {
+    inset-inline-end: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mqh-arrow:hover svg { transform: var(--mqh-arrow-hover-transform, scale(1.18)); }
+}
+
+/* Only a mouse reveals the arrows, so a tap at a row's edge reaches the card
+   underneath. Keyboard focus shows an arrow whatever the last input was. */
+:where(.mqh-root.mqh-mouse-input .mqh-viewport:hover) .mqh-arrow:not([hidden]),
+:where(.mqh-root.mqh-mouse-input .mqh-hero:hover) .mqh-hero-arrow,
+.mqh-arrow:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mqh-arrow:focus-visible {
+    outline: 3px solid rgb(var(--mq-focus-rgb));
+    outline-offset: -6px;
+}
+
+.mqh-hero-arrow {
+    inset-block: 30%;
+}
+
+.mqh-hero-ambient {
+    background-image: var(--mqh-ambient, none);
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+    display: block;
+    filter: blur(80px) saturate(1.4);
+    inset-block: 30% -14%;
+    inset-inline: 18% -6%;
+    opacity: 0.22;
+    pointer-events: none;
+    position: absolute;
+    transition: var(--mq-motion-transition, background-image 0.7s ease);
+    z-index: 0;
+}
+
+.mqh-specs {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.mqh-spec {
+    --mq-spec-bg: rgb(14 16 22 / 76%);
+    --mq-spec-border: rgb(226 232 242 / 58%);
+    --mq-spec-ink: rgb(246 248 252);
+    --mq-spec-sub-bg: linear-gradient(180deg, rgb(238 242 248 / 96%), rgb(198 206 218 / 92%));
+    --mq-spec-sub-ink: rgb(14 16 22);
+
+    align-items: stretch;
+    -webkit-backdrop-filter: blur(var(--mq-blur, 14px));
+    backdrop-filter: blur(var(--mq-blur, 14px));
+    background: var(--mq-spec-bg);
+    border: 1.5px solid var(--mq-spec-border);
+    border-radius: 0.36rem;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(255 255 255 / 14%);
+    color: var(--mq-spec-ink);
+    display: inline-flex;
+    font-size: clamp(0.84rem, 0.92vw, 1rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    min-block-size: clamp(26px, 2.2vw, 32px);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.mqh-spec[data-spec-tier="premium"] {
+    --mq-spec-bg: rgb(20 17 11 / 80%);
+    --mq-spec-border: rgb(238 198 112 / 72%);
+    --mq-spec-ink: rgb(252 232 184);
+    --mq-spec-sub-bg: linear-gradient(180deg, rgb(246 212 132 / 96%), rgb(208 164 74 / 94%));
+    --mq-spec-sub-ink: rgb(20 15 6);
+}
+
+.mq-spec-main {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.32em;
+    padding-block: 0.24em;
+    padding-inline: 0.56em;
+}
+
+.mq-spec-sub {
+    align-items: center;
+    background: var(--mq-spec-sub-bg);
+    color: var(--mq-spec-sub-ink);
+    display: inline-flex;
+    font-size: 0.82em;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding-block: 0.24em;
+    padding-inline: 0.48em;
+}
+
+.mq-spec-ico {
+    block-size: 1.08em;
+    flex: none;
+    inline-size: 1.08em;
+    transform: scaleX(var(--mqh-chevron-scale, 1));
+}
+
+/* ── Rows ─────────────────────────────────────────────────────────── */
+
+.mqh-rows {
+    /* Empty/removed first rows must not let a later row’s margin move the whole feed. */
+    display: flow-root;
+    margin-block-start: calc(-1 * var(--mqh-feed-overlap, clamp(3rem, 8vh, 6.5rem)));
+    position: relative;
+    z-index: 2;
+}
+
+.mqh-row {
+    --n: 6.5;
+
+    margin-block-start: clamp(1.1rem, 2.1vw, 2.5rem);
+}
+
+.mqh-row:first-child,
+:where([hidden]):first-child ~ .mqh-row {
+    margin-block-start: 0;
+}
+
+:where([hidden]):first-child ~ :not([hidden]) ~ .mqh-row {
+    margin-block-start: clamp(1.1rem, 2.1vw, 2.5rem);
+}
+
+.mqh-row--poster { --n: 8; }
+.mqh-row--library { --n: 6; }
+
+/* One genre skeleton becomes many rows. Rows after it wait, so they are never pushed down. */
+.mqh-genre-hold > .mqh-slot.mqh-genre-pending ~ :where(.mqh-row, .mqh-slot) {
+    display: none;
+}
+
+.mqh-row-head {
+    align-items: baseline;
+    display: flex;
+    gap: 0.7em;
+    margin-block-end: 0.1rem;
+    padding-block: 0;
+    padding-inline: var(--mqh-side);
+}
+
+.mqh-row-title {
+    color: var(--mqh-ink);
+    font-size: clamp(1.08rem, 1.28vw, 1.75rem);
+    font-weight: 680;
+    letter-spacing: -0.018em;
+    margin: 0;
+}
+
+.mqh-row-sub {
+    color: var(--mqh-dim);
+    font-size: clamp(0.8rem, 0.85vw, 1rem);
+    font-weight: 500;
+}
+
+/* Row titles open the feed's full page: "See all" and a chevron follow the title. */
+.mqh-row-link {
+    all: unset;
+    align-items: center;
+    border-radius: 6px;
+    color: var(--mqh-ink);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    gap: 0.5em;
+    letter-spacing: inherit;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mqh-row-title-text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.mqh-row-more {
+    color: rgb(var(--mq-text-rgb) / 75%);
+    font-size: clamp(0.78rem, 0.8vw, 0.95rem);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.mqh-row-link svg {
+    --mqh-element-mirror: var(--mqh-chevron-scale, 1);
+
+    align-self: center;
+    block-size: 1em;
+    color: rgb(var(--mq-text-rgb) / 75%);
+    flex: none;
+    inline-size: 1em;
+    transform: scaleX(var(--mqh-element-mirror));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mqh-row-more,
+    .mqh-row-link svg {
+        opacity: 0;
+        transform: translateX(var(--mqh-row-reveal-offset, -0.4em)) scaleX(var(--mqh-element-mirror, 1));
+        transition: var(--mq-motion-transition, opacity 0.25s ease, transform 0.25s ease, color 0.2s ease);
+    }
+
+    :where(.mqh-row):hover .mqh-row-more,
+    :where(.mqh-row):hover .mqh-row-link svg,
+    .mqh-row-link:hover .mqh-row-more,
+    .mqh-row-link:hover svg,
+    .mqh-row-link:focus-visible .mqh-row-more,
+    .mqh-row-link:focus-visible svg {
+        opacity: 1;
+        transform: scaleX(var(--mqh-element-mirror, 1));
+    }
+
+    .mqh-row-link:hover .mqh-row-more,
+    .mqh-row-link:hover svg {
+        color: var(--mqh-ink);
+    }
+}
+
+/* Touch: just the chevron, always there. */
+@media (hover: none), (pointer: coarse) {
+    .mqh-row-more {
+        display: none;
+    }
+}
+
+.mqh-viewport {
+    position: relative;
+}
+
+/* The track controller scrolls and snaps on the horizontal axis. */
+.mqh-track {
+    display: grid;
+    gap: var(--mqh-gap);
+    grid-auto-columns: calc((100% - (var(--n) - 1) * var(--mqh-gap)) / var(--n));
+    grid-auto-flow: column;
+    overflow: auto hidden;
+    overscroll-behavior: contain auto;
+    padding-block: 0.7rem 0.9rem;
+    padding-inline: var(--mqh-side);
+    scroll-padding-inline: var(--mqh-side);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.mqh-track::-webkit-scrollbar {
+    display: none;
+}
+
+.mqh-viewport .mqh-arrow {
+    background: rgb(var(--mq-bg-rgb) / 55%);
+    inline-size: var(--mqh-side);
+    inset-block: 0.7rem 0.9rem;
+    min-inline-size: 44px;
+}
+
+.mqh-viewport .mqh-arrow--prev {
+    border-end-end-radius: var(--mqh-r);
+    border-start-end-radius: var(--mqh-r);
+}
+
+.mqh-viewport .mqh-arrow--next {
+    border-end-start-radius: var(--mqh-r);
+    border-start-start-radius: var(--mqh-r);
+}
+
+/* Continue Watching cards have two lines of text under the artwork; keep the arrows beside the art. */
+.mqh-row--continue .mqh-arrow {
+    inset-block-end: calc(0.9rem + 2.9em);
+}

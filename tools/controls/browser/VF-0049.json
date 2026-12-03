@@ -1,0 +1,13 @@
+{
+  "id": "4.8",
+  "behaviours": [
+    "VF-0049"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/browse.js",
+  "before": "if (!owner.node || !owner.inUrl) return;",
+  "after": "if (!owner.node || !owner.inUrl) return;\n    if (owner.dialogHold) { owner.setUrl(owner.dialogHold.key, false); return; }",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0049",
+  "failure_pattern": "VF-0049"
+}

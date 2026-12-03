@@ -1,0 +1,10 @@
+{
+  "id": "B8.LAN-exclusions",
+  "behaviours": ["VF-0412"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/HostSettings.cs",
+  "before": "        if (configured.Any(value => value.StartsWith('!') && Contains(value[1..].Trim(), address, true)))\n        {\n            return false;\n        }",
+  "after": "        _ = configured;",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.NetworkLanTests.BootExcludedIpv4FollowsPolicy",
+  "failure_pattern": "VF-0412"
+}

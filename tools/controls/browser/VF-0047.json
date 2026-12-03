@@ -1,0 +1,13 @@
+{
+  "id": "4.6",
+  "behaviours": [
+    "VF-0047"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "before": "hold.observer = new MutationObserver(function() {\n        if (!dialog.isConnected) release();",
+  "after": "hold.observer = new MutationObserver(function() {\n        if (false) release();",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0047",
+  "failure_pattern": "VF-0047"
+}

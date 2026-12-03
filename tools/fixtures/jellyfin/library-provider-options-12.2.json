@@ -1,0 +1,1195 @@
+{
+  "MetadataSavers": [
+    {
+      "Name": "Nfo",
+      "DefaultEnabled": false
+    }
+  ],
+  "MetadataReaders": [
+    {
+      "Name": "Nfo",
+      "DefaultEnabled": true
+    }
+  ],
+  "SubtitleFetchers": [],
+  "LyricFetchers": [],
+  "MediaSegmentProviders": [],
+  "TypeOptions": [
+    {
+      "Type": "Series",
+      "MetadataFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": true
+        },
+        {
+          "Name": "The Open Movie Database",
+          "DefaultEnabled": false
+        }
+      ],
+      "ImageFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Velvetfin Test Provider",
+          "DefaultEnabled": false
+        }
+      ],
+      "SimilarItemProviders": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Local Genre/Tag",
+          "DefaultEnabled": true
+        }
+      ],
+      "SupportedImageTypes": [
+        "Primary",
+        "Backdrop",
+        "Logo",
+        "Thumb"
+      ],
+      "DefaultImageOptions": [
+        {
+          "Type": "Backdrop",
+          "Limit": 1,
+          "MinWidth": 1280
+        },
+        {
+          "Type": "Art",
+          "Limit": 0,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Primary",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Banner",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Thumb",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Logo",
+          "Limit": 1,
+          "MinWidth": 0
+        }
+      ]
+    },
+    {
+      "Type": "Season",
+      "MetadataFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        }
+      ],
+      "ImageFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Velvetfin Test Provider",
+          "DefaultEnabled": false
+        }
+      ],
+      "SimilarItemProviders": [],
+      "SupportedImageTypes": [
+        "Primary",
+        "Logo"
+      ],
+      "DefaultImageOptions": [
+        {
+          "Type": "Backdrop",
+          "Limit": 0,
+          "MinWidth": 1280
+        },
+        {
+          "Type": "Primary",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Banner",
+          "Limit": 0,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Thumb",
+          "Limit": 0,
+          "MinWidth": 0
+        }
+      ]
+    },
+    {
+      "Type": "Episode",
+      "MetadataFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "The Open Movie Database",
+          "DefaultEnabled": false
+        }
+      ],
+      "ImageFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Velvetfin Test Provider",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "The Open Movie Database",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Embedded Image Extractor",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Screen Grabber",
+          "DefaultEnabled": true
+        }
+      ],
+      "SimilarItemProviders": [],
+      "SupportedImageTypes": [
+        "Primary",
+        "Logo"
+      ],
+      "DefaultImageOptions": [
+        {
+          "Type": "Backdrop",
+          "Limit": 0,
+          "MinWidth": 1280
+        },
+        {
+          "Type": "Primary",
+          "Limit": 1,
+          "MinWidth": 0
+        }
+      ]
+    },
+    {
+      "Type": "Movie",
+      "MetadataFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": true
+        },
+        {
+          "Name": "The Open Movie Database",
+          "DefaultEnabled": false
+        }
+      ],
+      "ImageFetchers": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": true
+        },
+        {
+          "Name": "Velvetfin Test Provider",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "The Open Movie Database",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Embedded Image Extractor",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Screen Grabber",
+          "DefaultEnabled": true
+        }
+      ],
+      "SimilarItemProviders": [
+        {
+          "Name": "TheMovieDb",
+          "DefaultEnabled": false
+        },
+        {
+          "Name": "Local Genre/Tag",
+          "DefaultEnabled": true
+        }
+      ],
+      "SupportedImageTypes": [
+        "Primary",
+        "Backdrop",
+        "Logo",
+        "Thumb"
+      ],
+      "DefaultImageOptions": [
+        {
+          "Type": "Backdrop",
+          "Limit": 1,
+          "MinWidth": 1280
+        },
+        {
+          "Type": "Art",
+          "Limit": 0,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Disc",
+          "Limit": 0,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Primary",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Banner",
+          "Limit": 0,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Thumb",
+          "Limit": 1,
+          "MinWidth": 0
+        },
+        {
+          "Type": "Logo",
+          "Limit": 1,
+          "MinWidth": 0
+        }
+      ]
+    }
+  ],
+  "ByContentType": {
+    "movies": {
+      "MetadataSavers": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "Movie",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Backdrop",
+            "Logo",
+            "Thumb"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Disc",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        }
+      ]
+    },
+    "tvshows": {
+      "MetadataSavers": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "Series",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Backdrop",
+            "Logo",
+            "Thumb"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Season",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Primary",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 0,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 0,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Episode",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Primary",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 0,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        }
+      ]
+    },
+    "mixed": {
+      "MetadataSavers": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "Series",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Backdrop",
+            "Logo",
+            "Thumb"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Season",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Primary",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 0,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 0,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Episode",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Primary",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 0,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Movie",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "The Open Movie Database",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Backdrop",
+            "Logo",
+            "Thumb"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Disc",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        }
+      ]
+    },
+    "music": {
+      "MetadataSavers": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "MusicArtist",
+          "MetadataFetchers": [
+            {
+              "Name": "MusicBrainz",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "TheAudioDB",
+              "DefaultEnabled": true
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheAudioDB",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "ListenBrainz",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Logo",
+            "Banner",
+            "Backdrop"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "MusicAlbum",
+          "MetadataFetchers": [
+            {
+              "Name": "MusicBrainz",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "TheAudioDB",
+              "DefaultEnabled": true
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheAudioDB",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Primary",
+            "Disc",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 0,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Disc",
+              "Limit": 0,
+              "MinWidth": 0
+            }
+          ]
+        },
+        {
+          "Type": "Audio",
+          "MetadataFetchers": [],
+          "ImageFetchers": [
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Image Extractor",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [
+            {
+              "Name": "Local Genre/Tag",
+              "DefaultEnabled": true
+            }
+          ],
+          "SupportedImageTypes": [
+            "Logo",
+            "Primary"
+          ],
+          "DefaultImageOptions": []
+        },
+        {
+          "Type": "MusicVideo",
+          "MetadataFetchers": [],
+          "ImageFetchers": [
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Logo",
+            "Primary",
+            "Backdrop"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Disc",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            }
+          ]
+        }
+      ]
+    },
+    "homevideos": {
+      "MetadataSavers": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Nfo",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "Video",
+          "MetadataFetchers": [],
+          "ImageFetchers": [
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Embedded Image Extractor",
+              "DefaultEnabled": false
+            },
+            {
+              "Name": "Screen Grabber",
+              "DefaultEnabled": true
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Logo",
+            "Primary",
+            "Backdrop"
+          ],
+          "DefaultImageOptions": []
+        },
+        {
+          "Type": "Photo",
+          "MetadataFetchers": [],
+          "ImageFetchers": [],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [],
+          "DefaultImageOptions": []
+        }
+      ]
+    },
+    "boxsets": {
+      "MetadataSavers": [
+        {
+          "Name": "Emby Xml",
+          "DefaultEnabled": false
+        }
+      ],
+      "MetadataReaders": [
+        {
+          "Name": "Emby Xml",
+          "DefaultEnabled": true
+        }
+      ],
+      "SubtitleFetchers": [],
+      "LyricFetchers": [],
+      "MediaSegmentProviders": [],
+      "TypeOptions": [
+        {
+          "Type": "BoxSet",
+          "MetadataFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            }
+          ],
+          "ImageFetchers": [
+            {
+              "Name": "TheMovieDb",
+              "DefaultEnabled": true
+            },
+            {
+              "Name": "Velvetfin Test Provider",
+              "DefaultEnabled": false
+            }
+          ],
+          "SimilarItemProviders": [],
+          "SupportedImageTypes": [
+            "Primary",
+            "Backdrop",
+            "Thumb",
+            "Logo"
+          ],
+          "DefaultImageOptions": [
+            {
+              "Type": "Backdrop",
+              "Limit": 1,
+              "MinWidth": 1280
+            },
+            {
+              "Type": "Primary",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Thumb",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Logo",
+              "Limit": 1,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Art",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Disc",
+              "Limit": 0,
+              "MinWidth": 0
+            },
+            {
+              "Type": "Banner",
+              "Limit": 0,
+              "MinWidth": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

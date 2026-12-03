@@ -1,0 +1,13 @@
+{
+  "id": "3.7",
+  "behaviours": [
+    "VF-0040"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/details.js",
+  "before": "observer.observe(logo, { attributes: true, attributeFilter: [\"style\"] });",
+  "after": "observer.observe(logo, { attributes: true, attributeFilter: [\"class\"] });",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0040",
+  "failure_pattern": "VF-0040"
+}

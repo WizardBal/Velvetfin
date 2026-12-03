@@ -1,0 +1,13 @@
+{
+  "id": "B2.customize-save-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "    if (!isCurrent()) {\n      close();\n      return;\n    }\n    const pendingHadFocus = document.activeElement === saveError || document.activeElement === pendingClose;",
+  "after": "    const pendingHadFocus = document.activeElement === saveError || document.activeElement === pendingClose;",
+  "suite": "unit",
+  "test_file": "tests/unit/check_panel_actor.cjs",
+  "test_pattern": "^VF-0024 pending Customize save",
+  "failure_pattern": "VF-0024 pending Customize save"
+}

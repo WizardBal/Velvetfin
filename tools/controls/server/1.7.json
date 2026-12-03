@@ -1,0 +1,11 @@
+{
+  "id": "1.7",
+  "behaviours": [
+    "VF-0015"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Plugin.cs",
+  "before": "var taskFiles = new HashSet<string>();",
+  "after": "var taskFiles = new HashSet<string> { Path.GetFullPath(Path.Combine(applicationPaths.ConfigurationDirectoryPath, \"ScheduledTasks\", oldTask)), Path.GetFullPath(Path.Combine(applicationPaths.DataPath, \"ScheduledTasks\", oldTask)) };",
+  "suite": "server",
+  "failure_pattern": "VF-0015"
+}

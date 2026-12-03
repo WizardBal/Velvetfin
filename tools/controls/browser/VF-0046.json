@@ -1,0 +1,13 @@
+{
+  "id": "4.5",
+  "behaviours": [
+    "VF-0046"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "+featuredDirection(owner.node)",
+  "after": "+1",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0046",
+  "failure_pattern": "VF-0046"
+}

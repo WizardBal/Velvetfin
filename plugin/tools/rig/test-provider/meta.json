@@ -1,0 +1,16 @@
+{
+  "category": "General",
+  "changelog": "Test-only offline image provider for Velvetfin's disposable Jellyfin rig.",
+  "description": "Never install in a normal Jellyfin server.",
+  "guid": "d2b05c37-9b02-4b65-9576-bd427cfd2c19",
+  "name": "Velvetfin.TestProvider",
+  "overview": "Rig-only provider fixture.",
+  "owner": "Velvetfin rig",
+  "targetAbi": "12.0.0.0",
+  "timestamp": "2026-10-24T00:00:00Z",
+  "version": "0.1.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "imagePath": "",
+  "assemblies": []
+}

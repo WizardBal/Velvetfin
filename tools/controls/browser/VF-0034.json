@@ -1,0 +1,13 @@
+{
+  "id": "3.1",
+  "behaviours": [
+    "VF-0034"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(limitFranchise&&franchises.has(franchise",
+  "after": "if(franchises.has(franchise",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0034",
+  "failure_pattern": "VF-0034"
+}

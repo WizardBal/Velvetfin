@@ -1,0 +1,13 @@
+{
+  "id": "B2.home-monitor-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "state.lastUser&&deps.lifetime.isActive(state.lastActor)&&current",
+  "after": "state.lastUser",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_actor.cjs",
+  "test_pattern": "^VF-0024 home monitor",
+  "failure_pattern": "VF-0024 home monitor"
+}

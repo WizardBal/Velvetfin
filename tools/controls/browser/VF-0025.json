@@ -1,0 +1,13 @@
+{
+  "id": "2.5",
+  "behaviours": [
+    "VF-0025"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "try{dependencies.refreshDetails()}catch(err){console.debug(\"[Velvetfin] details preference effect unavailable\",err)}try",
+  "after": "dependencies.refreshDetails();try",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0025",
+  "failure_pattern": "VF-0025"
+}

@@ -1,0 +1,217 @@
+.mqh-card {
+    min-inline-size: 0;
+    position: relative;
+    scroll-snap-align: start;
+}
+
+.mqh-hit {
+    all: unset;
+    border-radius: var(--mqh-r);
+    cursor: pointer;
+    display: block;
+    inline-size: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mqh-art {
+    aspect-ratio: 16 / 9;
+    background: rgb(var(--mq-raised-rgb));
+    border-radius: var(--mqh-r);
+    box-shadow: 0 10px 26px -6px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 7%) inset;
+    overflow: hidden;
+    position: relative;
+    transition: var(--mq-motion-transition, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease);
+}
+
+.mqh-row--poster .mqh-art {
+    aspect-ratio: 2 / 3;
+}
+
+.mqh-img {
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+
+    /* Loaded artwork should be visible immediately; don't add 400ms to image I/O. */
+    transition: none;
+}
+
+/* When Fit full is chosen in Customize > Libraries, keep the full artwork visible. */
+:where(html.mqh-art-contain) .mqh-art > .mqh-img:not(.mqh-art-logo) {
+    object-fit: contain;
+}
+
+.mqh-img.is-loaded {
+    opacity: 1;
+}
+
+.mqh-art.has-logo::after,
+.mqh-art.has-text::after {
+    background: linear-gradient(0deg, rgb(0 0 0 / 62%) 0%, rgb(0 0 0 / 15%) 42%, transparent 62%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* Reset the shared image inset before placing the logo at the block end and inline start. */
+.mqh-art-logo {
+    block-size: 32%;
+    filter: drop-shadow(0 2px 10px rgb(0 0 0 / 65%));
+    inline-size: 50%;
+    inset-block: auto 10%;
+    inset-inline: 7% auto;
+    object-fit: contain;
+    object-position: var(--mqh-art-logo-position, left bottom);
+    position: absolute;
+    z-index: 1;
+}
+
+.mqh-art-text {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    font-size: clamp(0.9rem, 1.05vw, 1.35rem);
+    font-weight: 780;
+    inset-block-end: 10%;
+    inset-inline: 7%;
+    letter-spacing: -0.02em;
+    -webkit-line-clamp: 2;
+    line-height: 1.05;
+    overflow: hidden;
+    position: absolute;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 70%);
+    z-index: 1;
+}
+
+/* Logos made for light backgrounds are shown in white (velvetfin.js measures them). */
+.mqh-art-logo.is-dark,
+.mqh-title-logo.is-dark {
+    filter: brightness(0) invert(1) drop-shadow(0 2px 12px rgb(0 0 0 / 60%));
+}
+
+.mqh-art.has-progress .mqh-art-logo,
+.mqh-art.has-progress .mqh-art-text {
+    inset-block-end: 13%;
+}
+
+/* Progress sits on the bottom edge so it never covers titles baked into the artwork. */
+.mqh-art .mqh-bar {
+    background: rgb(0 0 0 / 55%);
+    block-size: 5px;
+    border-radius: 0;
+    inset-block-end: 0;
+    inset-inline: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: 1;
+}
+
+.mqh-art .mqh-bar > i {
+    border-end-end-radius: 3px;
+    border-start-end-radius: 3px;
+}
+
+.mqh-tag {
+    background: rgb(var(--mq-accent-rgb));
+    border-radius: 0.45em;
+    color: rgb(var(--mq-on-accent-rgb, 255 255 255));
+    font-size: clamp(0.62rem, 0.62vw, 0.8rem);
+    font-weight: 750;
+    inset-block-start: 8%;
+    inset-inline-start: 6%;
+    letter-spacing: 0.06em;
+    padding: 0.28em 0.6em;
+    position: absolute;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+.mqh-meta-line {
+    all: unset;
+    border-radius: 6px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.6em 0.2em 0;
+    -webkit-tap-highlight-color: transparent;
+    text-align: start;
+}
+
+.mqh-meta-line strong,
+.mqh-meta-line span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mqh-meta-line strong {
+    color: var(--mqh-ink);
+    font-size: clamp(0.84rem, 0.85vw, 1.05rem);
+    font-weight: 620;
+}
+
+.mqh-meta-line span {
+    color: var(--mqh-dim);
+    font-size: clamp(0.76rem, 0.75vw, 0.92rem);
+    margin-block-start: 0.15em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mqh-card .mqh-art:hover {
+        box-shadow: 0 20px 42px -10px rgb(0 0 0 / 65%), 0 0 0 1px rgb(255 255 255 / 16%) inset;
+        transform: translateY(-4px);
+    }
+
+    .mqh-meta-line:hover strong {
+        text-decoration: underline;
+    }
+}
+
+.mqh-hit:focus-visible {
+    outline: 2px solid transparent;
+}
+
+.mqh-card-badge {
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    backdrop-filter: blur(10px) saturate(1.4);
+    background: rgb(var(--mq-bg-rgb) / 80%);
+    block-size: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+    box-sizing: border-box;
+    color: rgb(var(--mq-text-rgb));
+    display: grid;
+    font-size: 0.74rem;
+    font-weight: 700;
+    inset-block-start: 0.45rem;
+    inset-inline-end: 0.45rem;
+    min-inline-size: 1.5rem;
+    padding-inline: 0.35rem;
+    place-items: center;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+}
+
+.mqh-card-watched {
+    background: rgb(var(--mq-accent-rgb));
+    border-color: rgb(0 0 0 / 30%);
+    color: rgb(var(--mq-on-accent-rgb, 255 255 255));
+    padding-inline: 0;
+}
+
+.mqh-card-watched svg {
+    block-size: 0.95rem;
+    inline-size: 0.95rem;
+}
+
+html.mqh-badges-off .mqh-card-badge {
+    display: none;
+}

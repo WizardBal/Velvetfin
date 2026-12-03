@@ -1,0 +1,13 @@
+{
+  "id": "B2.preview-metadata-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/preview.js",
+  "before": "if (!full || signal.aborted || !deps.sessionLifetime.isActive(actor)) return false;\n          Object.assign(item, full);",
+  "after": "if (!full) return false;\n          Object.assign(item, full);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_panel_actor.cjs",
+  "test_pattern": "^VF-0024 pending home hover metadata",
+  "failure_pattern": "VF-0024 pending home hover metadata"
+}

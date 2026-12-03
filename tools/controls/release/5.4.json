@@ -1,0 +1,12 @@
+{
+  "id": "5.4",
+  "behaviours": [
+    "VF-0057"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/VelvetfinMiddleware.cs",
+  "before": "this.ReadResourceText(\"Velvetfin.home.css\"), includeFont: true",
+  "after": "this.ReadResourceText(\"Velvetfin.home.css\"), includeFont: !config.ThemeEnabled",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.WebCompatibilityFallbackTests.FontAndGeneratedTokensAppearOnlyInHomeStylesheet",
+  "failure_pattern": "font|font-face|VF-0057"
+}

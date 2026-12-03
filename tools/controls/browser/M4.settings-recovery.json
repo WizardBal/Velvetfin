@@ -1,0 +1,13 @@
+{
+  "id": "M4.settings-recovery",
+  "behaviours": [
+    "VF-0021"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(!owner.recovering)return",
+  "after": "return",
+  "suite": "unit",
+  "test_file": "tests/unit/check_startup_retry_window.cjs",
+  "test_pattern": "^successful in-flight startup recovery retires a replacement library timer exactly once$",
+  "failure_pattern": "^successful in-flight startup recovery retires a replacement library timer exactly once$"
+}

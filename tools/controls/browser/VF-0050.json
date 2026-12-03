@@ -1,0 +1,13 @@
+{
+  "id": "4.9",
+  "behaviours": [
+    "VF-0050"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/details.js",
+  "before": "if (event.key === \" \" && !isOpen()) {",
+  "after": "if (false) {",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0050",
+  "failure_pattern": "VF-0050"
+}

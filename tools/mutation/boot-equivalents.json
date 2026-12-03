@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/boot.js",
+  "sourceSha256": "a6f026bf14b8d0352a441ded1498e1d155d485f8a9076fec564dccd02eca7e2d",
+  "reviewed_by": "Sol boot mutation survivor review",
+  "baseline_report": ".test-results/mutation/boot-smoke.json",
+  "equivalents": [
+    {
+      "reviewedReportId": "16",
+      "mutatorName": "Regex",
+      "location": {
+        "end": {
+          "column": 78,
+          "line": 16
+        },
+        "start": {
+          "column": 65,
+          "line": 16
+        }
+      },
+      "replacement": "/velvetfin:/",
+      "original": "/^velvetfin:/",
+      "sourceFragmentSha256": "1f82b22eef0d4d26d0d1cee296d4e0947af6e2839fa84dd9917ba7d889236c13",
+      "replacementSha256": "8db101fc6c3dc712ae0b22de0e197775bcc1c248d871329ab2fdbd29fc86fb76",
+      "mutantSourceSha256": "454cd4a4812b41bf29b5b062bcb4a6fb9f994de774eafe04b4df7ed97087eebe",
+      "reason": "stored() is called only with internally constructed keys beginning 'velvetfin:theme:' or 'velvetfin:look:'; removing the regex start anchor still replaces the same first prefix."
+    },
+    {
+      "reviewedReportId": "30",
+      "mutatorName": "StringLiteral",
+      "location": {
+        "end": {
+          "column": 93,
+          "line": 26
+        },
+        "start": {
+          "column": 87,
+          "line": 26
+        }
+      },
+      "replacement": "\"\"",
+      "original": "'null'",
+      "sourceFragmentSha256": "70e2c20cc983d3820acbecfbb8b6dfd0f91c017a5ceda2156ca06fed1f87d654",
+      "replacementSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "mutantSourceSha256": "3ee647903b51b89c5f3648a634ccb2d06630208ed856bd0deb081cafe667302b",
+      "reason": "When credentials are absent, parsing null returns no user whereas parsing the empty replacement throws into the outer silent catch; both leave default styling and execute the identical placement code outside that try."
+    },
+    {
+      "reviewedReportId": "31",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 32,
+          "line": 28
+        },
+        "start": {
+          "column": 27,
+          "line": 28
+        }
+      },
+      "replacement": "true",
+      "original": "false",
+      "sourceFragmentSha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "replacementSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "mutantSourceSha256": "494780370545573bdf18b24825e76edb25262c7763cdc2e9326bfbe09f5a3fc5",
+      "reason": "The first eligible server always enters the !best clause and assigns bestMatches=matches; with no eligible server bestMatches is never used, so its initial boolean cannot affect selection."
+    },
+    {
+      "reviewedReportId": "37",
+      "mutatorName": "ArrayDeclaration",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 29
+        },
+        "start": {
+          "column": 51,
+          "line": 29
+        }
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "sourceFragmentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "replacementSha256": "f1a54ff5e3ef9098fff1a0a83c8c4341695fe6cd06ee256344aaed548657b00a",
+      "mutantSourceSha256": "74c60173c1e48565de060de2e2c42e9e1bbee0aaab45c404a524aa03b497885d",
+      "reason": "The fallback array is used only when Servers is absent; its single string has no UserId and is skipped, producing the same no-user result and no preference writes as an empty array."
+    },
+    {
+      "reviewedReportId": "66",
+      "mutatorName": "BlockStatement",
+      "location": {
+        "end": {
+          "column": 121,
+          "line": 35
+        },
+        "start": {
+          "column": 104,
+          "line": 35
+        }
+      },
+      "replacement": "{}",
+      "original": "{ return false; }",
+      "sourceFragmentSha256": "6515cbe0195080720546558819d43f8dcaea6f3cda1ba59a8e54ba493e896606",
+      "replacementSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "mutantSourceSha256": "48aa9ebe09ae54ad5a91bde3f6943f6b7ef1297c3424f6c4000fa568f336ce28",
+      "reason": "A caught invalid URL returns undefined instead of false; Array.some treats both as false, and the catch performs no other work."
+    },
+    {
+      "reviewedReportId": "101",
+      "mutatorName": "StringLiteral",
+      "location": {
+        "end": {
+          "column": 101,
+          "line": 43
+        },
+        "start": {
+          "column": 97,
+          "line": 43
+        }
+      },
+      "replacement": "\"\"",
+      "original": "'{}'",
+      "sourceFragmentSha256": "437da515a768a74bdc5d9c67803dfe8e3f0339ebad2e87474f5d3fde0427bd80",
+      "replacementSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "mutantSourceSha256": "d51b6c586433206b26d1bbbd0a91e573c3fdf6d2623f2ed7c663b92b7d52d99a",
+      "reason": "With a missing config node the original empty object enables neither user feature; the empty replacement instead reaches the outer catch, with identical default styling and stylesheet placement and no cache writes."
+    },
+    {
+      "reviewedReportId": "121",
+      "mutatorName": "StringLiteral",
+      "location": {
+        "end": {
+          "column": 77,
+          "line": 51
+        },
+        "start": {
+          "column": 71,
+          "line": 51
+        }
+      },
+      "replacement": "\"\"",
+      "original": "'null'",
+      "sourceFragmentSha256": "70e2c20cc983d3820acbecfbb8b6dfd0f91c017a5ceda2156ca06fed1f87d654",
+      "replacementSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "mutantSourceSha256": "9d0dc8933075cbf7cddaa30c6aee879c4ade7866a3f2244be204ce34a595110a",
+      "reason": "When a saved look is absent, parsing null does nothing whereas parsing the empty replacement reaches the outer catch; stored() has already performed the same migration and neither path sets a CSS property."
+    },
+    {
+      "reviewedReportId": "122",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 21,
+          "line": 52
+        },
+        "start": {
+          "column": 17,
+          "line": 52
+        }
+      },
+      "replacement": "true",
+      "original": "look",
+      "sourceFragmentSha256": "3c01eba119e00d79c82b6f65d70bc5f1044d568618bf41377e6d1432023fc2b8",
+      "replacementSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "mutantSourceSha256": "c5ac6fa92b4e4a3d7819b6ca89950f7f6e278c07fa08359a2f4a62ffd9542b95",
+      "reason": "Only JSON falsey look values change this condition: null, false, zero and the empty string have no enumerable properties for the subsequent for-in loop, so forcing entry still sets nothing."
+    },
+    {
+      "reviewedReportId": "143",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 45,
+          "line": 63
+        },
+        "start": {
+          "column": 13,
+          "line": 63
+        }
+      },
+      "replacement": "false",
+      "original": "!node || node.tagName !== 'LINK'",
+      "sourceFragmentSha256": "d3eb3ad2e093a980203c4d6469761312c9fef07f43271375aff83a01691367dc",
+      "replacementSha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "mutantSourceSha256": "cbadce7b18f506379aa60ddb7dd21d8b270b9807d29d81e038a19c06b32ad602",
+      "reason": "isJellyfinTheme() is called only for entries from the native link[rel=stylesheet][href*=themes/] NodeList inside its strict length bound; every entry is a non-null LINK, making these two checks false for every call."
+    },
+    {
+      "reviewedReportId": "144",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 45,
+          "line": 63
+        },
+        "start": {
+          "column": 13,
+          "line": 63
+        }
+      },
+      "replacement": "!node && node.tagName !== 'LINK'",
+      "original": "!node || node.tagName !== 'LINK'",
+      "sourceFragmentSha256": "d3eb3ad2e093a980203c4d6469761312c9fef07f43271375aff83a01691367dc",
+      "replacementSha256": "e7d506a30edfd0094e8bf8911b666ceceabf1bb290c938bccaf71dd0e6faddab",
+      "mutantSourceSha256": "db2031bdc5265ed110930510b4f3cfc8025320a54d14c770db9cbd0f3cfa2811",
+      "reason": "For each non-null LINK supplied by the native selector, both !node and node.tagName!='LINK' are false; replacing their OR by AND preserves false and retains the independent self-link guard."
+    },
+    {
+      "reviewedReportId": "146",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 45,
+          "line": 63
+        },
+        "start": {
+          "column": 22,
+          "line": 63
+        }
+      },
+      "replacement": "false",
+      "original": "node.tagName !== 'LINK'",
+      "sourceFragmentSha256": "e82c7cf053d9207543eb205f41f095b8125ec7042f101630b4bbbec27f9b06ff",
+      "replacementSha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "mutantSourceSha256": "315047ae8571447e98a5d40f4ccac0ab1cce1c084c2383bf9c25f741421e479b",
+      "reason": "Every node passed to this predicate comes from a selector restricted to LINK elements, so node.tagName!='LINK' is always false; forcing just that check false preserves the null and self-link guards."
+    },
+    {
+      "reviewedReportId": "156",
+      "mutatorName": "StringLiteral",
+      "location": {
+        "end": {
+          "column": 51,
+          "line": 64
+        },
+        "start": {
+          "column": 49,
+          "line": 64
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "''",
+      "sourceFragmentSha256": "6f49cdbd80e1b95d5e6427e1501fc217790daee87055fa5b4e71064288bddede",
+      "replacementSha256": "35a34e489e84c0beaa8bf0c3c1deffd1fc22821848c65cbb58d8c92cc00463c1",
+      "mutantSourceSha256": "31a48ec3db6ef82b69558313bce475c0ee342eb013cfbef80fe558e3be59878e",
+      "reason": "For a missing or empty href, both the original empty fallback and 'Stryker was here!' fail the themes/.../theme.css regex; nonempty href values are unchanged."
+    },
+    {
+      "reviewedReportId": "167",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 42,
+          "line": 73
+        },
+        "start": {
+          "column": 25,
+          "line": 73
+        }
+      },
+      "replacement": "i <= themes.length",
+      "original": "i < themes.length",
+      "sourceFragmentSha256": "5a13e1eceacfaadcbe4cb5507869235a432b0d071fdb236ae9613b0b4131f113",
+      "replacementSha256": "5bdcb4438df4435ef2b23e581685e310d8e4a22d9ad305f9121afb8bcc39aa93",
+      "mutantSourceSha256": "d4ad1d4282d5b3d6e06bdedc8c38f8c36a61d81bbb4fd748be8ac89d062bb65a",
+      "reason": "The extra final NodeList lookup is undefined; the unchanged !node guard immediately returns false, so the same last real theme is selected and no DOM operation is added."
+    },
+    {
+      "reviewedReportId": "204",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 48,
+          "line": 88
+        },
+        "start": {
+          "column": 25,
+          "line": 88
+        }
+      },
+      "replacement": "true",
+      "original": "added[a].nodeType === 1",
+      "sourceFragmentSha256": "0ead1e527e1a76e7bf5e2cbd7fcb057fd4c1d414038e918c1c9c536aedb768d7",
+      "replacementSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "mutantSourceSha256": "39092e208ec1b861d994260cd4fa3e2e07fb3dd6a757408df099992ee075c845",
+      "reason": "MutationRecord.addedNodes contains Elements or non-Element nodes such as Text and Comment, not the DocumentFragment passed to append; non-Elements have neither tagName='LINK' nor querySelector, so the remaining predicate still rejects them."
+    }
+  ]
+}

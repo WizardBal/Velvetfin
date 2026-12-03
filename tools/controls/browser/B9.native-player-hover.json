@@ -1,0 +1,13 @@
+{
+  "id": "B9.native-player-hover",
+  "behaviours": [
+    "VF-0484"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "\"indexPage\",\"videoOsdPage\"",
+  "after": "\"indexPage\"",
+  "suite": "unit",
+  "test_file": "tests/unit/check_native_theme_scope.cjs",
+  "test_pattern": "^native player page never becomes a library hover host on a supported library route$",
+  "failure_pattern": "^native player page never becomes a library hover host on a supported library route$"
+}

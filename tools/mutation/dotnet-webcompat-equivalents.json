@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/WebClientCompatibility.cs",
+  "sourceSha256": "c6a880ed2558ac64048ec3d06fce14ed51c258a9428d01f6efa68deaf5dd5f78",
+  "reviewed_by": "Sol and Root, 2026-10-31",
+  "baseline_report": ".test-results/mutation-dotnet-completed-baseline-20261031/mutation-report.json",
+  "campaignReportSha256": "3aa4c3061b7dc661deacfc1d0f00b135e87a93766ffaf4f15ae109242b9ce7b7",
+  "equivalents": [
+    {
+      "reviewedReportId": "1528",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 42,
+          "column": 46
+        },
+        "end": {
+          "line": 42,
+          "column": 58
+        }
+      },
+      "replacement": "end > start",
+      "original": "end >= start",
+      "reason": "When end equals start both branches yield the same empty version string."
+    },
+    {
+      "reviewedReportId": "1541",
+      "mutatorName": "Equality mutation",
+      "location": {
+        "start": {
+          "line": 44,
+          "column": 24
+        },
+        "end": {
+          "line": 44,
+          "column": 90
+        }
+      },
+      "replacement": "script.IndexOf(VersionPrefix, start, StringComparison.Ordinal) <= 0",
+      "original": "script.IndexOf(VersionPrefix, start, StringComparison.Ordinal) < 0",
+      "reason": "The second marker search starts strictly above zero and therefore cannot return zero."
+    },
+    {
+      "reviewedReportId": "1529",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 42,
+          "column": 82
+        },
+        "end": {
+          "line": 42,
+          "column": 94
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "An absent or incomplete version banner produces either fallback string, neither of which is an allowed web version.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "5d85630e1af4140e5dbf7b166f50297248c48fd224aa722a23da64a2845be013"
+    }
+  ]
+}

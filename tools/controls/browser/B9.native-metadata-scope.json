@@ -1,0 +1,13 @@
+{
+  "id": "B9.native-metadata-scope",
+  "behaviours": [
+    "VF-0484"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/boot.js",
+  "before": "const a=e.enabled;",
+  "after": "const a=e.enabled&&!document.querySelector(\".dialogContainer .editItemMetadataForm:not([hidden])\");",
+  "suite": "unit",
+  "test_file": "tests/unit/check_native_theme_scope.cjs",
+  "test_pattern": "^F-14 D metadata keeps the look through routes, dialogs, opt-out and actor changes: boot-and-runtime$",
+  "failure_pattern": "^F-14 D metadata keeps the look through routes, dialogs, opt-out and actor changes: boot-and-runtime$"
+}

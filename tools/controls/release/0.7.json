@@ -1,0 +1,11 @@
+{
+  "id": "0.7",
+  "behaviours": [
+    "VF-0007"
+  ],
+  "file": "tools/check_hygiene.py",
+  "before": "if marker.lower() in text.lower() and rel not in LEGACY_ALLOWLIST.get(marker, set()):",
+  "after": "if False and marker.lower() in text.lower() and rel not in LEGACY_ALLOWLIST.get(marker, set()):",
+  "suite": "hygiene",
+  "failure_pattern": "^test_removed_migration_exemptions_reject_old_identifiers$"
+}

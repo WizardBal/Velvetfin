@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "private_beta_level": 2,
+  "decision": "Private beta uses Level 2; Level 3 is for public 1.0.0.0+ releases. CPU-throttled budgets are report-only for beta; normal-speed budgets remain blocking.",
+  "private_beta_soak_waiver": {"version": "1.2.0.20", "status": "not_performed", "authorization": "user explicitly waived eight-hour soak for private beta"},
+  "manual_after_install": ["NAS installation and migration", "NAS probe", "real device checks", "screen reader device pass"],
+  "screenshots_require_explicit_approval": true,
+  "signed_level_three_required": true
+}

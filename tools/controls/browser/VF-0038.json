@@ -1,0 +1,13 @@
+{
+  "id": "3.5",
+  "behaviours": [
+    "VF-0038"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "StartIndex:single?params.StartIndex||0:0,Limit:single?limit:Math.max((params.StartIndex||0)+limit,requested)",
+  "after": "StartIndex:params.StartIndex||0,Limit:limit",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0038",
+  "failure_pattern": "VF-0038"
+}

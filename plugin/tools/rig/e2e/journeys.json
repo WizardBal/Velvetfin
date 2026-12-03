@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "journeys": {
+    "J-01": {
+      "behaviorIds": [
+        "VF-0404"
+      ],
+      "implemented": true
+    },
+    "J-02": {
+      "behaviorIds": [
+        "VF-0405"
+      ],
+      "implemented": true
+    },
+    "J-03": {
+      "behaviorIds": [],
+      "implemented": true
+    },
+    "J-04": {
+      "behaviorIds": [],
+      "implemented": true
+    },
+    "J-05": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-06": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-07": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-08": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-09": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-10": {
+      "behaviorIds": [
+        "VF-0406"
+      ],
+      "implemented": true
+    },
+    "J-11": {
+      "behaviorIds": [
+        "VF-0407"
+      ],
+      "implemented": true
+    },
+    "J-12": {
+      "behaviorIds": [],
+      "implemented": false
+    },
+    "J-13": {
+      "behaviorIds": [
+        "VF-0408"
+      ],
+      "implemented": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0.8",
+  "behaviours": [
+    "VF-0008"
+  ],
+  "file": "tools/verify_release.py",
+  "before": "blocking = list(report['automated_gaps']) + report['approval_gaps']",
+  "after": "blocking = list(report['automated_gaps'])",
+  "suite": "packaging",
+  "failure_pattern": "test_pending_visual_approval_blocks_even_a_private_beta"
+}

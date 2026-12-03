@@ -1,0 +1,40 @@
+/* ── Velvetfin home ────────────────────────────────────────────────────
+   Styles for the Netflix / Apple TV style home that velvetfin.js builds.
+   Velvetfin controls use .mqh-* and .mqx-*; native accessibility corrections
+   below target only the affected native controls.
+   The theme tokens (--mq-*) are prepended by the plugin.
+   ─────────────────────────────────────────────────────────────────── */
+
+@layer velvetfin.tokens, velvetfin.base, velvetfin.components, velvetfin.pages, velvetfin.admin, velvetfin.overrides;
+
+/* Global overlay layers. See tools/TESTING.md for Jellyfin's reference layers
+   and the limits imposed by ancestor stacking contexts. */
+@layer velvetfin.tokens {
+    :root {
+        --mq-layer-customize: 1350;
+        --mq-layer-library-preview: 2000;
+        --mq-layer-detail-page: 2000;
+        --mq-layer-detail-overlay: 2001;
+        --mq-layer-cast-dialog: 3000;
+    }
+}
+
+/* Only owned motion declarations consume these tokens. Keep the media block
+   unlayered for older WebViews; fallbacks retain normal and inline timings. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --mq-motion-delay: 0s;
+        --mq-motion-duration: 0.01ms;
+        --mq-motion-transition: none;
+    }
+}
+
+/* One scale. The same size name gives the same poster on every page, as columns of the window
+   rather than a fixed pixel size, so it holds from a phone to a 4K screen. Landscape cards are a
+   third wider. Customize picks a step for each page through --mq-cols-<page>. */
+:root {
+    --mq-cols-small: 4;
+    --mq-cols-medium: 3;
+    --mq-cols-large: 3;
+    --mq-cols-x-large: 2;
+}

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Velvetfin</title>
+</head>
+<body>
+<div id="velvetfinConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <style>
+        #velvetfinConfigPage .mq-wrap { max-width: 54rem; }
+        #velvetfinConfigPage .mq-lede { opacity: 0.8; margin: 0 0 1.5em; line-height: 1.5; }
+        #velvetfinConfigPage .mq-card { padding: 1.2em 1.4em 0.6em; margin: 0 0 1.2em; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+        #velvetfinConfigPage details.mq-card { padding: 0; overflow: hidden; }
+        #velvetfinConfigPage summary.mq-card-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 1.05em 1.4em; cursor: pointer; list-style: none; user-select: none; }
+        #velvetfinConfigPage summary.mq-card-head::-webkit-details-marker { display: none; }
+        #velvetfinConfigPage summary.mq-card-head:hover { background: rgba(255, 255, 255, 0.03); }
+        #velvetfinConfigPage summary.mq-card-head:focus-visible { outline: 2px solid rgb(var(--mq-focus-rgb, 245 245 247)); outline-offset: -2px; }
+        #velvetfinConfigPage details.mq-card[open] > summary.mq-card-head { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        #velvetfinConfigPage .mq-card-heading { display: flex; flex-direction: column; gap: 0.22em; min-width: 0; }
+        #velvetfinConfigPage .mq-card-name { font-size: 1.15em; font-weight: 600; }
+        #velvetfinConfigPage .mq-card-sub { font-size: 0.84em; opacity: 0.68; line-height: 1.35; }
+        #velvetfinConfigPage .mq-card-chevron { flex: none; opacity: 0.72; transition: transform 0.2s ease; }
+        #velvetfinConfigPage details.mq-card[open] > summary.mq-card-head .mq-card-chevron { transform: rotate(180deg); }
+        #velvetfinConfigPage .mq-card-body { padding: 1.15em 1.4em 0.7em; }
+        #velvetfinConfigPage .mq-card h3 { margin: 0 0 0.6em; font-size: 1.15em; }
+        #velvetfinConfigPage .mq-card h4 { margin: 0 0 0.75em; font-size: 1.05em; }
+        #velvetfinConfigPage .mq-save-bar { margin: 0.2em 0 1.6em; }
+        #velvetfinConfigPage .mq-hint { font-size: 0.86em; opacity: 0.7; margin: -0.2em 0 1.1em; line-height: 1.45; }
+        #velvetfinConfigPage .mq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5em; }
+        #velvetfinConfigPage .mq-range { margin: 0 0 1.3em; }
+        #velvetfinConfigPage .mq-range label { display: flex; justify-content: space-between; font-size: 0.92em; margin-bottom: 0.35em; }
+        #velvetfinConfigPage .mq-range output { opacity: 0.7; font-variant-numeric: tabular-nums; }
+        #velvetfinConfigPage .mq-range input { width: 100%; accent-color: var(--mq-accent, #e50914); }
+        #velvetfinConfigPage .mq-moods { display: flex; flex-wrap: wrap; gap: 0.55em; margin: 0 0 1.2em; }
+        #velvetfinConfigPage .mq-mood { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.45em 0.85em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: inherit; font: 600 0.86em/1.1 inherit; cursor: pointer; }
+        #velvetfinConfigPage .mq-mood:hover { background: rgba(255, 255, 255, 0.12); }
+        #velvetfinConfigPage .mq-mood.on { border-color: #fff; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+        #velvetfinConfigPage .mq-mood-dot { width: 0.7em; height: 0.7em; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3); }
+        #velvetfinConfigPage .mq-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; margin: 0 0 1.4em; }
+        #velvetfinConfigPage .mq-swatch { width: 2.2em; height: 2.2em; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+        #velvetfinConfigPage .mq-swatch[aria-pressed="true"] { border-color: #fff; }
+        #velvetfinConfigPage .mq-color { width: 3em; height: 2.2em; border: 0; padding: 0; background: none; cursor: pointer; }
+        #velvetfinConfigPage .mq-rows { list-style: none; margin: 0 0 1.4em; padding: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); }
+        #velvetfinConfigPage .mq-rows li { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 0.5em 0.35em 0.9em; background: rgba(255, 255, 255, 0.025); }
+        #velvetfinConfigPage .mq-rows li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        #velvetfinConfigPage .mq-rows li.is-off { opacity: var(--mq-admin-row-off-opacity, 0.5); }
+        #velvetfinConfigPage .mq-rows label { flex: 1; display: flex; align-items: center; gap: 0.7em; cursor: pointer; }
+        #velvetfinConfigPage .mq-rows button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0.35em; border-radius: 8px; line-height: 0; }
+        #velvetfinConfigPage .mq-rows button:hover { background: rgba(255, 255, 255, 0.1); }
+        #velvetfinConfigPage .mq-rows button:disabled { opacity: 0.25; cursor: default; }
+        #velvetfinConfigPage .mq-libs { display: flex; flex-wrap: wrap; gap: 0.3em 1.4em; margin: 0 0 1.2em; }
+        #velvetfinConfigPage .mq-saved { margin-left: 1em; opacity: 0.8; }
+        #velvetfinConfigPage .hide { display: none !important; }
+        #velvetfinConfigPage .mqx-inline { --mqx-ink: rgb(var(--mq-text-rgb, 245 245 247)); --mqx-dim: rgb(var(--mq-dim-rgb, 152 153 162)); color: var(--mqx-ink); font-family: var(--mq-font, inherit); display: flex; flex-direction: column; gap: 12px; padding-bottom: 0.6em; }
+        #velvetfinConfigPage .mqx-inline [hidden] { display: none !important; }
+        #velvetfinConfigPage .mqx-logo-list { display: flex; flex-direction: column; gap: 8px; }
+        #velvetfinConfigPage .mqx-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); }
+        #velvetfinConfigPage .mqx-logo-preview { width: 56px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: rgb(var(--svc-rgb, var(--mq-text-rgb, 245 245 247)) / 14%); border: 1px solid rgb(var(--svc-rgb, var(--mq-text-rgb, 245 245 247)) / 30%); color: rgb(var(--svc-rgb, var(--mq-text-rgb, 245 245 247))); padding: 4px 6px; box-sizing: border-box; flex: none; overflow: hidden; }
+        #velvetfinConfigPage .mqx-logo-preview svg { width: 20px; height: 20px; }
+        #velvetfinConfigPage .mqx-logo-preview img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+        #velvetfinConfigPage .mqx-logo-meta { flex: 1 1 10rem; min-width: 0; }
+        #velvetfinConfigPage .mqx-logo-meta strong { display: block; font-size: 0.92rem; font-weight: 620; }
+        #velvetfinConfigPage .mqx-logo-meta span { display: block; color: var(--mqx-dim); font-size: 0.78rem; margin-top: 2px; }
+        #velvetfinConfigPage .mqx-logo-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        #velvetfinConfigPage .mqx-logo-btn { appearance: none; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; color: var(--mqx-ink); cursor: pointer; font-size: 0.82rem; font-weight: 600; padding: 6px 13px; white-space: nowrap; }
+        #velvetfinConfigPage .mqx-logo-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+        #velvetfinConfigPage .mqx-logo-btn:disabled { opacity: 0.45; cursor: default; }
+        #velvetfinConfigPage .mqx-logo-remove { background: transparent; border-color: rgba(255, 150, 150, 0.35); color: rgb(255, 175, 175); }
+        #velvetfinConfigPage .mqx-logo-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+        @media (pointer: coarse), (any-pointer: coarse) {
+            #velvetfinConfigPage .mqx-inline .mqx-logo-btn { min-height: 44px; min-width: 44px; }
+        }
+        .mqx-admin-toast { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 2500; padding: 16px; }
+        .mqx-admin-toast-card { display: inline-flex; align-items: center; gap: 10px; max-width: min(28rem, calc(100vw - 32px)); padding: 14px 22px; border-radius: 16px; background: rgb(var(--mq-raised-rgb, 27 28 34) / 96%); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58); color: rgb(var(--mq-text-rgb, 245 245 247)); font-family: var(--mq-font, inherit); font-size: 0.95rem; font-weight: 600; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: mqx-toast-in 0.18s ease both; }
+        .mqx-admin-toast-icon { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: rgb(var(--mq-accent-rgb, 46 196 182) / 22%); color: rgb(var(--mq-accent-hover-rgb, 110 231 183)); flex: none; }
+        .mqx-admin-toast-icon[hidden] { display: none; }
+        .mqx-admin-toast-icon svg { inline-size: 15px; block-size: 15px; }
+        @keyframes mqx-toast-in { from { opacity: 0; transform: scale(0.96); } }
+        @media (prefers-reduced-motion: reduce) {
+            #velvetfinConfigPage .mq-card-chevron, #velvetfinConfigPage .mqx-inline * { transition: none; }
+            .mqx-admin-toast-card { animation: none; }
+        }
+    </style>
+    <div data-role="content">
+        <div class="content-primary mq-wrap">
+            <form class="velvetfinForm">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Velvetfin</h2>
+                    <p class="mq-lede">A Netflix and Apple TV style home screen and look for everyone who uses this server in a browser, the desktop app or the Android app. Expand any section below to adjust the server defaults, or expand Per-user settings to configure an individual account directly. Changes apply after each person reloads Jellyfin.</p>
+                </div>
+
+                <details class="mq-card" id="mqCardHome">
+                    <summary class="mq-card-head">
+                        <span class="mq-card-heading">
+                            <span class="mq-card-name">Home screen</span>
+                            <span class="mq-card-sub">Enable Velvetfin home, featured carousel, and streaming services style</span>
+                        </span>
+                        <span class="material-icons mq-card-chevron" aria-hidden="true">expand_more</span>
+                    </summary>
+                    <div class="mq-card-body">
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqHomeEnabled"><span>Use the Velvetfin home for everyone</span></label>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqAllowUserHomeOptOut"><span>Let each person switch back to the standard home</span></label>
+
+                        <div class="mq-grid">
+                            <div class="selectContainer">
+                                <select is="emby-select" id="mqHeroSource" label="Featured titles at the top">
+                                    <option value="auto">Balanced mix</option>
+                                    <option value="latest">Newly added (unwatched only)</option>
+                                    <option value="random">Surprise me</option>
+                                    <option value="favorites">My List</option>
+                                    <option value="collection">Featured collection</option>
+                                    <option value="tag">Featured tag</option>
+                                </select>
+                            </div>
+                            <div class="inputContainer mq-if-collection">
+                                <input is="emby-input" type="text" id="mqHeroCollection" label="Collection name">
+                            </div>
+                            <div class="inputContainer mq-if-tag">
+                                <input is="emby-input" type="text" id="mqHeroTag" label="Tag">
+                            </div>
+                            <div class="inputContainer">
+                                <input is="emby-input" type="number" id="mqHeroCount" label="Number of featured titles">
+                            </div>
+                            <div class="inputContainer">
+                                <input is="emby-input" type="number" id="mqHeroSeconds" label="Seconds per featured title (0 = don't rotate)">
+                            </div>
+                            <div class="selectContainer">
+                                <select is="emby-select" id="mqServiceStyle" label="Streaming services (TV shows)">
+                                    <option value="tiles">Tiles that open in place (recommended)</option>
+                                    <option value="bar">A service bar above one row</option>
+                                    <option value="rows">One row per service</option>
+                                    <option value="off">Off</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="mq-card" id="mqCardRows">
+                    <summary class="mq-card-head">
+                        <span class="mq-card-heading">
+                            <span class="mq-card-name">Default rows &amp; hidden libraries</span>
+                            <span class="mq-card-sub">Row order, enabled feeds, and libraries hidden from feeds by default</span>
+                        </span>
+                        <span class="material-icons mq-card-chevron" aria-hidden="true">expand_more</span>
+                    </summary>
+                    <div class="mq-card-body">
+                        <h4>Rows</h4>
+                        <p class="mq-hint">Tick the rows everyone can have and use the arrows to order them. Each person can turn rows off for themselves. Rows with nothing to show hide themselves.</p>
+                        <ul class="mq-rows" id="mqRows"></ul>
+
+                        <h4 style="margin-top:0.4em">Libraries hidden from feeds by default</h4>
+                        <p class="mq-hint">Ticked libraries start out of every feed except Your Libraries for anyone who hasn't chosen their own. Each person can change this in Customize; their choice never affects anyone else. Libraries stay in the menu either way.</p>
+                        <div class="mq-libs" id="mqLibraries"></div>
+                    </div>
+                </details>
+
+                <details class="mq-card" id="mqCardLook">
+                    <summary class="mq-card-head">
+                        <span class="mq-card-heading">
+                            <span class="mq-card-name">Look</span>
+                            <span class="mq-card-sub">Theme opt-out, accent colour, background, corners, and frosted glass</span>
+                        </span>
+                        <span class="material-icons mq-card-chevron" aria-hidden="true">expand_more</span>
+                    </summary>
+                    <div class="mq-card-body">
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqThemeEnabled"><span>Use the Velvetfin look for everyone</span></label>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqAllowUserThemeOptOut"><span>Let each person switch the look off</span></label>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqAllowUserLook"><span>Let each person pick their own colour, background, Play button, corners and blur (the settings below are where they start)</span></label>
+
+                        <p style="margin:0.6em 0 0.5em">Mood preset</p>
+                        <div class="mq-moods" id="mqMoods"></div>
+
+                        <p style="margin:0.6em 0 0.5em">Accent colour</p>
+                        <div class="mq-swatches" id="mqSwatches">
+                            <input type="color" class="mq-color" id="mqAccentColor" aria-label="Custom accent colour">
+                        </div>
+
+                        <div class="mq-grid">
+                            <div class="selectContainer">
+                                <select is="emby-select" id="mqBackground" label="Background">
+                                    <option value="graphite">Graphite</option>
+                                    <option value="oled">OLED black</option>
+                                    <option value="midnight">Midnight blue</option>
+                                </select>
+                            </div>
+                            <div class="selectContainer">
+                                <select is="emby-select" id="mqPlayButton" label="Play button">
+                                    <option value="white">White (Apple TV)</option>
+                                    <option value="accent">Accent colour (Netflix)</option>
+                                </select>
+                            </div>
+                            <div class="selectContainer">
+                                <select is="emby-select" id="mqFont" label="Font">
+                                    <option value="inter">Inter (included with the plugin)</option>
+                                    <option value="system">Each device's own font</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mq-grid">
+                            <div class="mq-range"><label for="mqCornerRadius">Card corners <output data-for="mqCornerRadius" data-unit="px"></output></label><input type="range" id="mqCornerRadius" step="1"></div>
+                            <div class="mq-range"><label for="mqHoverScalePercent">Hover lift on library pages <output data-for="mqHoverScalePercent" data-unit="%"></output></label><input type="range" id="mqHoverScalePercent" step="1"></div>
+                            <div class="mq-range"><label for="mqDetailsHeroHeight">Artwork height on movie and show pages <output data-for="mqDetailsHeroHeight" data-unit="% of screen"></output></label><input type="range" id="mqDetailsHeroHeight" step="1"></div>
+                            <div class="mq-range"><label for="mqBackdropShadePercent">Artwork fade on movie and show pages <output data-for="mqBackdropShadePercent" data-unit="%"></output></label><input type="range" id="mqBackdropShadePercent" step="1"></div>
+                            <div class="mq-range"><label for="mqGlassBlur">Frosted glass blur <output data-for="mqGlassBlur" data-unit="px"></output></label><input type="range" id="mqGlassBlur" step="1"></div>
+                            <div class="mq-range"><label for="mqGlassOpacityPercent">Frosted glass opacity <output data-for="mqGlassOpacityPercent" data-unit="%"></output></label><input type="range" id="mqGlassOpacityPercent" step="1"></div>
+                        </div>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="mqCardTitlesAlways"><span>Always show titles under cards on library pages (off: on hover only)</span></label>
+                    </div>
+                </details>
+
+                <div class="mq-save-bar">
+                    <button is="emby-button" type="submit" class="raised button-submit block" disabled><span>Save server defaults</span></button>
+                </div>
+                <div data-velvetfin-load-error role="alert" hidden><p data-velvetfin-load-reason></p><button type="button" data-velvetfin-retry>Retry</button></div>
+                <p class="mq-hint" style="margin-top:0.2em">Saving server defaults makes every browser and app fetch the new version the next time it loads. To undo everything, disable or uninstall Velvetfin under Dashboard &gt; Plugins and restart Jellyfin.</p>
+            </form>
+
+            <details class="mq-card" id="mqCardUsers">
+                <summary class="mq-card-head">
+                    <span class="mq-card-heading">
+                        <span class="mq-card-name">Per-user settings</span>
+                        <span class="mq-card-sub">View, adjust, or reset hidden libraries, rows, services, and look for any user</span>
+                    </span>
+                    <span class="material-icons mq-card-chevron" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="mq-card-body">
+                    <p class="mq-hint">Changes made here apply to the selected person when they reload Jellyfin, without changing your own live screen or the server defaults above.</p>
+                    <div id="mqPerUserHost" class="mqx-inline"></div>
+                    <p class="mq-hint" id="mqManageUsersStatus" role="status" hidden></p>
+                </div>
+            </details>
+
+            <details class="mq-card" id="mqCardServiceLogos">
+                <summary class="mq-card-head">
+                    <span class="mq-card-heading">
+                        <span class="mq-card-name">Streaming service logos</span>
+                        <span class="mq-card-sub">Upload local PNG, WebP, JPEG, or SVG logos for Streaming Services tiles and bar</span>
+                    </span>
+                    <span class="material-icons mq-card-chevron" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="mq-card-body">
+                    <p class="mq-hint">Logos stay locally on your Jellyfin server and appear in both Tiles and Bar views. Leave a service blank to use Velvetfin&#8217;s built-in badge.</p>
+                    <div id="mqServiceLogosHost" class="mqx-inline"></div>
+                    <p class="mq-hint" id="mqServiceLogosStatus" role="status" hidden></p>
+                </div>
+            </details>
+
+            <div class="mq-card">
+                <h3>Artwork</h3>
+                <p class="mq-hint">Velvetfin uses the artwork already in Jellyfin and leaves your image files unchanged.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '7ec9b8b8-51c5-4462-bad0-63ba142c905e';
+            var page = document.querySelector('#velvetfinConfigPage');
+            var ROWS = [
+                ['continue', 'Continue Watching'],
+                ['services', 'Streaming Services'],
+                ['latestMovies', 'Newly Added Movies'],
+                ['latestShows', 'Newly Added Episodes'],
+                ['recent', 'Released This Year'],
+                ['because', 'Because You Watched…'],
+                ['mylist', 'My List'],
+                ['rewatch', 'Watch It Again'],
+                ['gems', 'Highly Rated'],
+                ['decades', 'Decades (\u201980s to 2020s)'],
+                ['genres', 'Genres (one row for every genre with enough titles)'],
+                ['libraries', 'Your Libraries']
+            ];
+            var PRESETS = [['Cinema red', '#e50914'], ['Studio silver', '#d6d8de'], ['Ocean', '#0a84ff'], ['Lagoon', '#2ec4b6'], ['Orchid', '#bf5af2'], ['Ember', '#ff8a00']];
+            var MOODS = [
+                { key: 'cinema', label: 'Cinema', accent: '#e50914', background: 'graphite', play: 'white', radius: 14, blur: 24 },
+                { key: 'oled-noir', label: 'OLED Noir', accent: '#d6d8de', background: 'oled', play: 'white', radius: 12, blur: 18 },
+                { key: 'midnight-glass', label: 'Midnight Glass', accent: '#0a84ff', background: 'midnight', play: 'accent', radius: 18, blur: 32 },
+                { key: 'nordic-frost', label: 'Nordic Frost', accent: '#2ec4b6', background: 'graphite', play: 'white', radius: 16, blur: 28 },
+                { key: 'velvet-orchid', label: 'Velvet Orchid', accent: '#bf5af2', background: 'midnight', play: 'accent', radius: 16, blur: 26 }
+            ];
+            var CHECKS = ['HomeEnabled', 'AllowUserHomeOptOut', 'ThemeEnabled', 'AllowUserThemeOptOut', 'AllowUserLook', 'CardTitlesAlways'];
+            var TEXTS = ['HeroSource', 'HeroCollection', 'HeroTag', 'ServiceStyle', 'Background', 'PlayButton', 'Font'];
+            var NUMBERS = ['HeroCount', 'HeroSeconds', 'CornerRadius', 'HoverScalePercent', 'DetailsHeroHeight', 'BackdropShadePercent', 'GlassBlur', 'GlassOpacityPercent'];
+            var current = null;
+            var loaded = false;
+            var saving = false;
+            var generation = 0;
+            var edits = {};
+            var saveButton = page.querySelector('[type="submit"]');
+            var loadError = page.querySelector('[data-velvetfin-load-error]');
+
+            function applySchema(schema) {
+                if (!schema || !schema.ranges || !Array.isArray(schema.heroChoices)) throw new Error('Settings controls could not be loaded.');
+                NUMBERS.forEach(function (key) {
+                    var range = schema.ranges[key.charAt(0).toLowerCase() + key.slice(1)];
+                    if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.min > range.max) throw new Error('Invalid settings range: ' + key);
+                    $(key).min = range.min;
+                    $(key).max = range.max;
+                });
+                var select = $('HeroSource');
+                select.textContent = '';
+                schema.heroChoices.forEach(function (choice) {
+                    var option = document.createElement('option');
+                    option.value = choice.key;
+                    option.textContent = choice.label + (choice.unwatchedOnly ? ' (unwatched only)' : '');
+                    select.appendChild(option);
+                });
+            }
+
+            function $(id) { return page.querySelector('#mq' + id); }
+
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+            }
+
+            function paintOutputs() {
+                page.querySelectorAll('output[data-for]').forEach(function (o) {
+                    var input = page.querySelector('#' + o.getAttribute('data-for'));
+                    o.textContent = input.value + ' ' + o.getAttribute('data-unit');
+                });
+            }
+
+            function paintSource() {
+                var source = $('HeroSource').value;
+                page.querySelector('.mq-if-collection').classList.toggle('hide', source !== 'collection');
+                page.querySelector('.mq-if-tag').classList.toggle('hide', source !== 'tag');
+            }
+
+            function paintMoods() {
+                var accent = ($('AccentColor').value || '').toLowerCase();
+                var bg = $('Background').value;
+                var play = $('PlayButton').value;
+                var radius = parseInt($('CornerRadius').value, 10);
+                var blur = parseInt($('GlassBlur').value, 10);
+                page.querySelectorAll('.mq-mood').forEach(function (b, idx) {
+                    var m = MOODS[idx];
+                    var active = m.accent === accent && m.background === bg && m.play === play && m.radius === radius && m.blur === blur;
+                    b.classList.toggle('on', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            }
+
+            function buildMoods() {
+                var host = page.querySelector('#mqMoods');
+                if (host.querySelector('.mq-mood')) return;
+                MOODS.forEach(function (m) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'mq-mood';
+                    b.setAttribute('data-mood', m.key);
+                    var dot = document.createElement('span');
+                    dot.className = 'mq-mood-dot';
+                    dot.style.background = m.accent;
+                    var text = document.createElement('span');
+                    text.textContent = m.label;
+                    b.appendChild(dot);
+                    b.appendChild(text);
+                    b.addEventListener('click', function () {
+                        $('AccentColor').value = m.accent;
+                        $('Background').value = m.background;
+                        $('PlayButton').value = m.play;
+                        $('CornerRadius').value = String(m.radius);
+                        $('GlassBlur').value = String(m.blur);
+                        edits.CornerRadius = (edits.CornerRadius || 0) + 1;
+                        edits.GlassBlur = (edits.GlassBlur || 0) + 1;
+                        paintOutputs();
+                        paintSwatches();
+                    });
+                    host.appendChild(b);
+                });
+                $('Background').addEventListener('change', paintMoods);
+                $('PlayButton').addEventListener('change', paintMoods);
+            }
+
+            function paintSwatches() {
+                var value = ($('AccentColor').value || '').toLowerCase();
+                page.querySelectorAll('.mq-swatch').forEach(function (b) {
+                    b.setAttribute('aria-pressed', String(b.getAttribute('data-hex') === value));
+                });
+                page.style.setProperty('--mq-accent', value);
+                paintMoods();
+            }
+
+            function buildSwatches() {
+                var host = page.querySelector('#mqSwatches');
+                if (host.querySelector('.mq-swatch')) return;
+                PRESETS.forEach(function (p) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'mq-swatch';
+                    b.title = p[0];
+                    b.setAttribute('aria-label', p[0]);
+                    b.setAttribute('data-hex', p[1]);
+                    b.style.background = p[1];
+                    b.addEventListener('click', function () { $('AccentColor').value = p[1]; paintSwatches(); });
+                    host.insertBefore(b, $('AccentColor'));
+                });
+                $('AccentColor').addEventListener('input', paintSwatches);
+            }
+
+            function renderRows(order) {
+                var known = ROWS.map(function (r) { return r[0]; });
+                var enabled = order.filter(function (k) { return known.indexOf(k) !== -1; });
+                var rows = enabled.map(function (k) { return { key: k, on: true }; })
+                    .concat(known.filter(function (k) { return enabled.indexOf(k) === -1; }).map(function (k) { return { key: k, on: false }; }));
+                renderRowsFromList(rows);
+            }
+
+            function readRows() {
+                return Array.prototype.map.call(page.querySelectorAll('#mqRows li'), function (li) {
+                    return { key: li.getAttribute('data-key'), on: li.querySelector('input').checked };
+                });
+            }
+
+            function rowsToString(rows) {
+                return rows.filter(function (r) { return r.on; }).map(function (r) { return r.key; }).join(',');
+            }
+
+            page.querySelector('#mqRows').addEventListener('click', function (e) {
+                var button = e.target.closest('button[data-move]');
+                if (!button) return;
+                var li = button.closest('li');
+                var rows = readRows();
+                var i = rows.findIndex(function (r) { return r.key === li.getAttribute('data-key'); });
+                var j = i + parseInt(button.getAttribute('data-move'), 10);
+                if (j < 0 || j >= rows.length) return;
+                var tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
+                renderRowsFromList(rows);
+                var moved = page.querySelector('#mqRows li[data-key="' + tmp.key + '"] button[data-move="' + button.getAttribute('data-move') + '"]');
+                if (moved && !moved.disabled) moved.focus();
+            });
+
+            page.querySelector('#mqRows').addEventListener('change', function (e) {
+                var li = e.target.closest('li');
+                if (li) li.classList.toggle('is-off', !e.target.checked);
+            });
+
+            function renderRowsFromList(rows) {
+                var list = page.querySelector('#mqRows');
+                list.innerHTML = rows.map(function (r, i) {
+                    var label = ROWS.filter(function (x) { return x[0] === r.key; })[0][1];
+                    return '<li data-key="' + r.key + '" class="' + (r.on ? '' : 'is-off') + '">' +
+                        '<label><input type="checkbox" ' + (r.on ? 'checked' : '') + '> <span>' + escapeHtml(label) + '</span></label>' +
+                        '<button type="button" data-move="-1" aria-label="Move ' + escapeHtml(label) + ' up"' + (i === 0 ? ' disabled' : '') + '><span class="material-icons" aria-hidden="true">arrow_upward</span></button>' +
+                        '<button type="button" data-move="1" aria-label="Move ' + escapeHtml(label) + ' down"' + (i === rows.length - 1 ? ' disabled' : '') + '><span class="material-icons" aria-hidden="true">arrow_downward</span></button>' +
+                        '</li>';
+                }).join('');
+            }
+
+            var librariesLoaded = false;
+
+            function norm(id) { return String(id || '').trim().replace(/[{()}-]/g, '').toLowerCase(); }
+
+            function libraryChecklist(feeds, selected) {
+                var set = (selected || '').split(',').map(norm).filter(Boolean);
+                return feeds.map(function (f) {
+                    var id = norm(f.ItemId);
+                    return '<label class="checkboxContainer" style="margin:0"><input type="checkbox" data-lib="' + id + '"' + (set.indexOf(id) !== -1 ? ' checked' : '') + '> <span>' + escapeHtml(f.Name) + '</span></label>';
+                }).join('') || '<span class="mq-hint">No libraries found.</span>';
+            }
+
+            function checkedLibraries() {
+                return Array.prototype.filter.call(page.querySelectorAll('#mqLibraries input[data-lib]'), function (i) { return i.checked; })
+                    .map(function (i) { return i.getAttribute('data-lib'); }).join(',');
+            }
+
+            var libraryRun = 0;
+            function renderLibraries(config) {
+                var host = page.querySelector('#mqLibraries');
+                var run = ++libraryRun;
+                librariesLoaded = false;
+                return ApiClient.getJSON(ApiClient.getUrl('Library/VirtualFolders')).then(function (folders) {
+                    if (run !== libraryRun) return;
+                    // Only libraries that feed the home rows (not music, books, photos, collections or playlists).
+                    var feeds = (folders || []).filter(function (f) {
+                        return !f.CollectionType || ['movies', 'tvshows', 'homevideos', 'musicvideos', 'mixed'].indexOf(String(f.CollectionType).toLowerCase()) !== -1;
+                    });
+                    host.innerHTML = libraryChecklist(feeds, config.DefaultHiddenLibraries);
+                    librariesLoaded = true;
+                }).catch(function () {
+                    if (run !== libraryRun) return;
+                    host.innerHTML = '<span class="mq-hint">Couldn’t load your libraries.</span>';
+                });
+            }
+
+            var inlineCards = [
+                {
+                    kind: 'users',
+                    card: page.querySelector('#mqCardUsers'),
+                    host: page.querySelector('#mqPerUserHost'),
+                    status: page.querySelector('#mqManageUsersStatus'),
+                    missing: 'Reload Jellyfin to manage individual user settings.'
+                },
+                {
+                    kind: 'serviceLogos',
+                    card: page.querySelector('#mqCardServiceLogos'),
+                    host: page.querySelector('#mqServiceLogosHost'),
+                    status: page.querySelector('#mqServiceLogosStatus'),
+                    missing: 'Reload Jellyfin to manage streaming service logos.'
+                }
+            ];
+
+            function resetInlineCards() {
+                inlineCards.forEach(function (entry) {
+                    entry.card.open = false;
+                    entry.status.hidden = true;
+                    if (typeof entry.host._velvetfinUnmount === 'function') entry.host._velvetfinUnmount();
+                    entry.host.textContent = '';
+                });
+            }
+
+            function load() {
+                var run = ++generation;
+                loaded = false;
+                saveButton.disabled = true;
+                loadError.hidden = true;
+                resetInlineCards();
+                Dashboard.showLoadingMsg();
+                buildMoods();
+                buildSwatches();
+                Promise.all([ApiClient.getPluginConfiguration(pluginId), ApiClient.getJSON(ApiClient.getUrl('Velvetfin/Schema'))]).then(function (results) {
+                    if (run !== generation) return;
+                    var config = results[0];
+                    applySchema(results[1]);
+                    current = config;
+                    edits = {};
+                    CHECKS.forEach(function (k) { $(k).checked = !!config[k]; });
+                    TEXTS.forEach(function (k) { $(k).value = config[k] || ''; });
+                    NUMBERS.forEach(function (k) { $(k).value = config[k]; });
+                    $('AccentColor').value = /^#[0-9a-f]{6}$/i.test(config.AccentColor || '') ? config.AccentColor.toLowerCase() : '#e50914';
+                    renderRows((config.Rows || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean));
+                    paintOutputs();
+                    paintSource();
+                    paintSwatches();
+                    if (!$('ServiceStyle').value) $('ServiceStyle').value = 'tiles';
+                    return renderLibraries(config);
+                }).then(function () {
+                    if (run !== generation) return;
+                    loaded = true;
+                    saveButton.disabled = saving;
+                    Dashboard.hideLoadingMsg();
+                }, function (err) {
+                    if (run !== generation) return;
+                    loaded = false;
+                    saveButton.disabled = true;
+                    loadError.hidden = false;
+                    page.querySelector('[data-velvetfin-load-reason]').textContent = "Couldn't load Velvetfin settings: " + (err && (err.message || err.statusText) || 'Unknown error');
+                    console.error('[Velvetfin] could not load settings', err);
+                    Dashboard.hideLoadingMsg();
+                });
+            }
+
+            function save(e) {
+                e.preventDefault();
+                if (!loaded || saving) return false;
+                saving = true;
+                saveButton.disabled = true;
+                var submitted = Object.assign({}, edits);
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    CHECKS.forEach(function (k) { config[k] = $(k).checked; });
+                    TEXTS.forEach(function (k) { config[k] = $(k).value; });
+                    NUMBERS.forEach(function (k) {
+                        // Browsers clamp a range input's displayed value on assignment.
+                        // Preserve the original server value until the admin moves it.
+                        if (!submitted[k]) return;
+                        var n = parseInt($(k).value, 10);
+                        if (!isNaN(n)) config[k] = n;
+                    });
+                    config.AccentColor = $('AccentColor').value;
+                    config.Rows = rowsToString(readRows());
+                    // If the library list couldn't load, keep the saved choice rather than clearing it.
+                    if (librariesLoaded) config.DefaultHiddenLibraries = checkedLibraries();
+                    return ApiClient.updatePluginConfiguration(pluginId, config);
+                }).then(function (result) {
+                    Object.keys(submitted).forEach(function (key) { if (edits[key] === submitted[key]) delete edits[key]; });
+                    saving = false;
+                    saveButton.disabled = !loaded;
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                }, function (err) {
+                    saving = false;
+                    saveButton.disabled = !loaded;
+                    Dashboard.hideLoadingMsg();
+                    console.error('[Velvetfin] could not save settings', err);
+                    Dashboard.alert("Couldn't save Velvetfin settings: " + (err && (err.message || err.statusText) || 'Unknown error'));
+                });
+                return false;
+            }
+
+            inlineCards.forEach(function (entry) {
+                entry.card.addEventListener('toggle', function () {
+                    if (!entry.card.open) return;
+                    entry.status.hidden = true;
+                    if (entry.host.childElementCount) return;
+                    if (window.Velvetfin && typeof window.Velvetfin.customize === 'function') {
+                        window.__velvetfinAdminInline = { kind: entry.kind, url: location.href, host: entry.host };
+                        window.Velvetfin.customize();
+                        return;
+                    }
+                    entry.status.textContent = entry.missing;
+                    entry.status.hidden = false;
+                });
+            });
+            page.querySelectorAll('input[type="range"]').forEach(function (r) {
+                r.addEventListener('input', function () {
+                    paintOutputs();
+                    paintMoods();
+                });
+            });
+            page.addEventListener('input', function (event) {
+                var key = String(event.target.id).slice(2);
+                if (NUMBERS.indexOf(key) !== -1) edits[key] = (edits[key] || 0) + 1;
+            });
+            page.querySelector('[data-velvetfin-retry]').addEventListener('click', load);
+            $('HeroSource').addEventListener('change', paintSource);
+            page.querySelector('.velvetfinForm').addEventListener('submit', save);
+            page.addEventListener('pageshow', load);
+        })();
+    </script>
+</div>
+</body>
+</html>

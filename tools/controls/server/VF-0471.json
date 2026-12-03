@@ -1,0 +1,10 @@
+{
+  "id": "VF-0471",
+  "behaviours": ["VF-0471"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Api/VelvetfinController.cs",
+  "before": " && entry.PolicyFingerprint == policy",
+  "after": "",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.SettingsAccessTests.RevokedPermissionsImmediatelyRemoveTitleAndLibraryIds",
+  "failure_pattern": "VF-0471"
+}

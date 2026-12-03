@@ -1,0 +1,14 @@
+{
+  "id": "B5.persisted-pref-unreadable-slot",
+  "behaviours": [
+    "VF-0022",
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(raw===null||this.readLocalRecord(raw,scope)",
+  "after": "if(true",
+  "suite": "unit",
+  "test_file": "tests/unit/check_persisted_server_cache.cjs",
+  "test_pattern": "^VF-0022 unreadable scoped slot is preserved verbatim after authenticated read and save:",
+  "failure_pattern": "VF-0022 unreadable scoped slot is preserved verbatim after authenticated read and save:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "5.6",
+  "behaviours": [
+    "VF-0059"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "return [choice.key, choice.label + (choice.unwatchedOnly ? \" (unwatched only)\" : \"\")];",
+  "after": "return [choice.key, choice.label];",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0059",
+  "failure_pattern": "VF-0059"
+}

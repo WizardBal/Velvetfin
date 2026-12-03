@@ -1,0 +1,13 @@
+{
+  "id": "B2.overlay-client-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(sameScope(this.actor,scope)",
+  "after": "if(this.identity===identity",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_actor.cjs",
+  "test_pattern": "^VF-0024 UserState overlay",
+  "failure_pattern": "VF-0024 UserState overlay"
+}

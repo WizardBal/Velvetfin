@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="plugin/src/Jellyfin.Plugin.Velvetfin/Jellyfin.Plugin.Velvetfin.csproj" />
+  <Project Path="tests/server/Velvetfin.Tests.csproj" />
+</Solution>

@@ -1,0 +1,13 @@
+{
+  "id": "2.4",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(!isCurrentHomeFeed(feed))return;const{root,state,cache,owner,deps,quiet}=feed;if(!deps.visibility.isCurrentRevision(scan)){state.dirty.add(key);if(quiet)owner.queueFeeds(key);return}if(quiet",
+  "after": "const{root,state,owner,deps,quiet}=feed;const cache=owner.cache;if(quiet",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0024",
+  "failure_pattern": "VF-0024"
+}

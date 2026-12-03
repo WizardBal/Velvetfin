@@ -1,0 +1,12 @@
+{
+  "id": "1.9",
+  "behaviours": [
+    "VF-0017"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Web/HostSettings.cs",
+  "before": "if (this.EnableRemoteAccess)",
+  "after": "if (this.EnableRemoteAccess || context.Request.Path.HasValue)",
+  "suite": "server",
+  "xunit_test": "Velvetfin.Tests.NetworkProxyTests.RemoteAccessDisabledRejectsPublicIpv4",
+  "failure_pattern": "VF-0017"
+}

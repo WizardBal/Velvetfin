@@ -1,0 +1,13 @@
+{
+  "id": "B5.preferences-current",
+  "behaviours": [
+    "VF-0409"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "return requireDisplayPreferencesRecord(dp)}",
+  "after": "return dp}",
+  "suite": "unit",
+  "failure_pattern": "VF-0409",
+  "test_file": "tests/unit/check_stored_preferences.cjs",
+  "test_pattern": "^VF-0409"
+}

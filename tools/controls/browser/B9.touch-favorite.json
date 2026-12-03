@@ -1,0 +1,13 @@
+{
+  "id": "B9.touch-favorite",
+  "behaviours": [
+    "VF-0481"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/home.css",
+  "before": ".mqh-hero .mqh-actions .mqh-btn,.mqh-hero .mqh-actions .mqh-icon{box-sizing:border-box;max-inline-size:100%;min-block-size:44px;min-inline-size:44px}",
+  "after": ".mqh-hero .mqh-actions .mqh-btn,.mqh-hero .mqh-actions .mqh-icon{box-sizing:border-box;max-inline-size:100%;min-block-size:44px;min-inline-size:44px}.mqh-hero .mqh-actions .mqh-icon.mqh-hero-fav{min-block-size:0;min-inline-size:0}",
+  "suite": "unit",
+  "test_file": "tests/unit/check_mobile_touch_targets.cjs",
+  "test_pattern": "^touch\\ Featured\\ and\\ row\\ navigation\\ controls\\ retain\\ 44px\\ visible\\ hit\\ areas$|^\\{\"width\":1366,",
+  "failure_pattern": "^\\{\"width\":1366,"
+}

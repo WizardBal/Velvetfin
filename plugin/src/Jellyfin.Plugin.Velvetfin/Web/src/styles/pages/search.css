@@ -1,0 +1,78 @@
+/* Native Search keeps Jellyfin's query, suggestions, result scrollers and actions.
+   Only their appearance follows the person's Velvetfin theme preference. */
+:where([id="searchPage"]) {
+    --mq-card-titles-idle: 1;
+
+    background-color: rgb(var(--mq-bg-rgb));
+    color: rgb(var(--mq-text-rgb));
+}
+
+:where([id="searchPage"]) [class~="searchFieldsInner"] {
+    gap: 0.75em;
+}
+
+:where([id="searchPage"]) :where([class~="searchFields"]) [class~="inputContainer"] {
+    min-inline-size: 0;
+}
+
+:where([id="searchPage"]) :where([class~="searchFields"]) [class~="searchfields-txtSearch"] {
+    background-color: rgb(var(--mq-raised-rgb));
+    border: 1px solid rgb(var(--mq-dim-rgb));
+    border-radius: var(--mq-radius);
+    box-sizing: border-box;
+    color: rgb(var(--mq-text-rgb));
+    font: inherit;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 0.8em 1em;
+}
+
+:where([id="searchPage"]) [class~="searchfields-icon"] {
+    align-self: center;
+    color: rgb(var(--mq-text-rgb));
+    margin: 0;
+}
+
+:where([id="searchPage"]) [class~="searchSuggestionsList"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    margin-block: 1em;
+}
+
+:where([id="searchPage"]) :where([class~="searchSuggestionsList"]) > div {
+    max-inline-size: 100%;
+}
+
+:where([id="searchPage"]) :where([class~="searchSuggestionsList"]) [class~="button-link"] {
+    background-color: rgb(var(--mq-raised-rgb));
+    border-radius: var(--mq-radius);
+    color: rgb(var(--mq-text-rgb));
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    text-align: start;
+    white-space: normal;
+}
+
+:where([id="searchPage"]) :where([class~="searchSuggestionsList"]) [class~="button-link"]:hover {
+    background-color: rgb(var(--mq-text-rgb) / 12%);
+}
+
+:where([id="searchPage"]) :where([class~="searchResults"]) [class~="verticalSection"] {
+    margin-block: 1.5em;
+}
+
+:where([id="searchPage"]) :where([class~="searchResults"]) [class~="cardScalable"] {
+    background-color: rgb(var(--mq-raised-rgb));
+}
+
+[id="searchPage"] [class~="searchResults"] [class~="cardOverlayButton"] {
+    background-color: rgb(var(--mq-raised-rgb) / 95%);
+    border-radius: 999px;
+    color: rgb(var(--mq-text-rgb));
+}
+
+[id="searchPage"] [class~="searchResults"] [class~="cardOverlayFab-primary"] {
+    background-color: rgb(var(--mq-play-bg-rgb));
+    color: rgb(var(--mq-play-fg-rgb));
+}

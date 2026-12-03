@@ -1,0 +1,13 @@
+{
+  "id": "2.2",
+  "behaviours": [
+    "VF-0022"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "return deps.prefs.hasCurrentValues()&&(!!deps.prefs.values.libsHidden||deps.sessionLifetime.isActive(deps.settings.loadedScope)&&deps.settings.defaultHidden!==null)",
+  "after": "return!!(deps.prefs.values&&deps.prefs.values.libsHidden)||deps.settings.defaultHidden!==null",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0022",
+  "failure_pattern": "VF-0022"
+}

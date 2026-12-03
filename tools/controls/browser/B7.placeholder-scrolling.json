@@ -1,0 +1,13 @@
+{
+  "id": "B7.placeholder-scrolling",
+  "behaviours": [
+    "VF-0478"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_skeleton_work.cjs",
+  "test_pattern": "^VF-0478 skeletons",
+  "failure_pattern": "VF-0478 skeletons preserve the row and card structure without interactive track work",
+  "before": "return buildRowSkeleton(key,kind,homePoster)",
+  "after": "const section=buildRow(key,kind,\" \");section.classList.add(\"mqh-skel\");section.querySelector(\".mqh-row-title\").style.opacity=\"0\";for(let index=0;index<8;index++){section._track.append(el(\"div\",{class:\"mqh-card mqh-card--\"+kind},el(\"div\",{class:\"mqh-art\"})))}return section"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0.2",
+  "behaviours": [
+    "VF-0002"
+  ],
+  "file": "tools/check_hygiene.py",
+  "before": "if b'\\r' in Path(path).read_bytes():",
+  "after": "if b'\\r\\r' in Path(path).read_bytes():",
+  "suite": "hygiene",
+  "failure_pattern": "test_guid_copies_must_match_and_installer_must_be_lf"
+}

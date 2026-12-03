@@ -1,0 +1,11 @@
+{
+  "id": "B5.featured-balanced-wording",
+  "behaviours": ["VF-0473"],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Configuration/SettingsSchema.cs",
+  "suite": "unit",
+  "test_file": "tests/unit/check_admin_review20.cjs",
+  "test_pattern": "^VF-0473 dashboard",
+  "failure_pattern": "VF-0473 dashboard uses the published Balanced mix and Newly added wording",
+  "before": "new HeroChoice(\"auto\", \"Balanced mix\", false)",
+  "after": "new HeroChoice(\"auto\", \"Balanced mix\", true)"
+}

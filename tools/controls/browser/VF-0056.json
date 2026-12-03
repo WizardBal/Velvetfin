@@ -1,0 +1,13 @@
+{
+  "id": "5.3",
+  "behaviours": [
+    "VF-0056"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": ".cornerRadius||SETTINGS_SCHEMA.ranges.cornerRadius",
+  "after": ".cornerRadius?{...config.ranges.cornerRadius,max:28}:SETTINGS_SCHEMA.ranges.cornerRadius",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0056",
+  "failure_pattern": "VF-0056"
+}

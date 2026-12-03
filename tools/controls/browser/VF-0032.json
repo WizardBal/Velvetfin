@@ -1,0 +1,13 @@
+{
+  "id": "2.12",
+  "behaviours": [
+    "VF-0032"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "At+MEMBERSHIP_LIFETIME,p",
+  "after": "At+6e5,p",
+  "suite": "unit",
+  "test_file": "tests/unit/check_visibility_revision.cjs",
+  "test_pattern": "^F-16 membership expiry still rebuilds an open See all page",
+  "failure_pattern": "F-16 membership expiry still rebuilds an open See all page"
+}

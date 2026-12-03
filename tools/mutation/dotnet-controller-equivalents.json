@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "source": "plugin/src/Jellyfin.Plugin.Velvetfin/Api/VelvetfinController.cs",
+  "sourceSha256": "99ef1d11ef6706052bd7ba143a18591b1333fa7d616af883e682cf0f8b910ba7",
+  "reviewed_by": "Velvetfin source review, 2026-11-16",
+  "baseline_report": ".test-results/mutation/dotnet/reports/mutation-report.json",
+  "campaignReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436",
+  "equivalents": [
+    {
+      "reviewedReportId": "14",
+      "mutatorName": "Linq method mutation (ThenBy() to ThenByDescending())",
+      "location": {
+        "start": {
+          "line": 111,
+          "column": 23
+        },
+        "end": {
+          "line": 111,
+          "column": 67
+        }
+      },
+      "replacement": "user.Permissions.OrderBy(p => p.Kind).ThenByDescending",
+      "original": "user.Permissions.OrderBy(p => p.Kind).ThenBy",
+      "reason": "Reversing Boolean values within a permission kind yields a different but equally deterministic private fingerprint. Construction and validation use the same order in the same process.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "15",
+      "mutatorName": "Linq method mutation (OrderBy() to OrderByDescending())",
+      "location": {
+        "start": {
+          "line": 111,
+          "column": 23
+        },
+        "end": {
+          "line": 111,
+          "column": 47
+        }
+      },
+      "replacement": "user.Permissions.OrderByDescending",
+      "original": "user.Permissions.OrderBy",
+      "reason": "Reversing permission kind order yields a different but equally deterministic private fingerprint. Construction and validation use the same order in the same process.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "16",
+      "mutatorName": "Linq method mutation (ThenBy() to ThenByDescending())",
+      "location": {
+        "start": {
+          "line": 112,
+          "column": 23
+        },
+        "end": {
+          "line": 112,
+          "column": 67
+        }
+      },
+      "replacement": "user.Preferences.OrderBy(p => p.Kind).ThenByDescending",
+      "original": "user.Preferences.OrderBy(p => p.Kind).ThenBy",
+      "reason": "Reversing ordinal values within a preference kind yields a different but equally deterministic private fingerprint. Construction and validation use the same order in the same process.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "17",
+      "mutatorName": "Linq method mutation (OrderBy() to OrderByDescending())",
+      "location": {
+        "start": {
+          "line": 112,
+          "column": 23
+        },
+        "end": {
+          "line": 112,
+          "column": 47
+        }
+      },
+      "replacement": "user.Preferences.OrderByDescending",
+      "original": "user.Preferences.OrderBy",
+      "reason": "Reversing preference kind order yields a different but equally deterministic private fingerprint. Construction and validation use the same order in the same process.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "102",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 241,
+          "column": 58
+        },
+        "end": {
+          "line": 241,
+          "column": 70
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "The sole Filtered construction sets PolicyFingerprint before returning or publishing the entry. The property default cannot reach a cache comparison.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    },
+    {
+      "reviewedReportId": "103",
+      "mutatorName": "String mutation",
+      "location": {
+        "start": {
+          "line": 242,
+          "column": 54
+        },
+        "end": {
+          "line": 242,
+          "column": 66
+        }
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "string.Empty",
+      "reason": "The sole Filtered construction sets HiddenSetting before returning or publishing the entry. The property default cannot reach a cache comparison.",
+      "reviewedReport": ".test-results/mutation/dotnet/reports/mutation-report.json",
+      "reviewedReportSha256": "3a998a61ac077ab6d4dc45a4b594aab1a6584a6ec7a055e78cec7ec2256ee436"
+    }
+  ]
+}

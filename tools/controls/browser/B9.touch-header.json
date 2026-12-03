@@ -1,0 +1,13 @@
+{
+  "id": "B9.touch-header",
+  "behaviours": [
+    "VF-0481"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/home.css",
+  "before": ".mqx-hbtn,.mqh-hero-fav,.mqh-actions .mqh-btn,",
+  "after": ".mqh-hero-fav,.mqh-actions .mqh-btn,",
+  "suite": "unit",
+  "test_file": "tests/unit/check_mobile_touch_targets.cjs",
+  "test_pattern": "^touch\\ Featured\\ and\\ row\\ navigation\\ controls\\ retain\\ 44px\\ visible\\ hit\\ areas$|^\\{\"width\":1366,",
+  "failure_pattern": "^\\{\"width\":1366,"
+}

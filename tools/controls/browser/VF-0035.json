@@ -1,0 +1,13 @@
+{
+  "id": "3.2",
+  "behaviours": [
+    "VF-0035"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "&&token.revision<prior)r",
+  "after": "&&(token.revision<prior||key===\"IsFavorite\"&&token.kind===\"read\"))r",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0035",
+  "failure_pattern": "VF-0035"
+}

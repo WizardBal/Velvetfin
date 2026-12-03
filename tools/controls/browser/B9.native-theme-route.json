@@ -1,0 +1,13 @@
+{
+  "id": "B9.native-theme-route",
+  "behaviours": [
+    "VF-0484"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/boot.js",
+  "before": "const a=e.enabled;",
+  "after": "const a=e.enabled&&!/^#\\/search(?:\\?|$)/i.test(location.hash);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_native_theme_scope.cjs",
+  "test_pattern": "^direct boot permits supported theme on #/search$",
+  "failure_pattern": "^direct boot permits supported theme on #/search$"
+}

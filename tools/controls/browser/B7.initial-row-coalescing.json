@@ -1,0 +1,13 @@
+{
+  "behaviours": [
+    "VF-0466"
+  ],
+  "after": "readFeedEntry(cache.livePending",
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_refresh_pending.cjs",
+  "failure_pattern": "VF-0466 a repeated home show does not refresh a row still loading on first render",
+  "id": "B7.initial-row-coalescing",
+  "test_pattern": "^VF-0466 a repeated home show does not refresh a row still loading on first render$",
+  "before": "cache.pending&&readFeedEntry(cache.pending,key)||readFeedEntry(cache.livePending"
+}

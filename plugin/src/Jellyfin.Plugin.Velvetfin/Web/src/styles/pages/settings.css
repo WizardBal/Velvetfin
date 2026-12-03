@@ -1,0 +1,30 @@
+/* Native user Settings: retain Jellyfin's forms, navigation and save actions. */
+:where([id="myPreferencesMenuPage"], [id="displayPreferencesPage"], [id="languagePreferencesPage"], [id="homeScreenPreferencesPage"], [id="controlsPreferencesPage"]) {
+    background-color: rgb(var(--mq-bg-rgb));
+    color: rgb(var(--mq-text-rgb));
+}
+
+:where([id="myPreferencesMenuPage"]) :where([class~="verticalSection"]) [class~="listItem-border"] {
+    background-color: rgb(var(--mq-raised-rgb));
+    border: 1px solid rgb(var(--mq-dim-rgb) / 45%);
+    border-radius: var(--mq-radius);
+    color: rgb(var(--mq-text-rgb));
+    margin-block: 0.35em;
+}
+
+:where([id="myPreferencesMenuPage"]) :where([class~="verticalSection"]) [class~="listItem-border"]:hover {
+    background-color: rgb(var(--mq-text-rgb) / 12%);
+}
+
+:where([id="languagePreferencesPage"], [id="homeScreenPreferencesPage"], [id="controlsPreferencesPage"]) :where([class~="selectContainer"]) [is="emby-select"] {
+    background-color: rgb(var(--mq-raised-rgb));
+    border-color: rgb(var(--mq-dim-rgb));
+    border-radius: var(--mq-radius);
+    color: rgb(var(--mq-text-rgb));
+}
+
+:where([id="displayPreferencesPage"], [id="homeScreenPreferencesPage"]) [class~="MuiOutlinedInput-root"],
+:where([id="displayPreferencesPage"], [id="homeScreenPreferencesPage"]) [class~="MuiFilledInput-root"] {
+    background-color: rgb(var(--mq-raised-rgb));
+    border-radius: var(--mq-radius);
+}

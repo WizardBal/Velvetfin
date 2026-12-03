@@ -1,0 +1,13 @@
+{
+  "id": "M4.single-home-root",
+  "behaviours": [
+    "VF-0388"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "root=tab.querySelector(\":scope > .mqh-root\");if(",
+  "after": "root=null;if(",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_startup.cjs",
+  "test_pattern": "^account monitor can initialize home before the ready poll without duplicating it$",
+  "failure_pattern": "^account monitor can initialize home before the ready poll without duplicating it$"
+}

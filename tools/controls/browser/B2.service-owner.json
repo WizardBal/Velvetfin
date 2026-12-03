@@ -1,0 +1,13 @@
+{
+  "id": "B2.service-owner",
+  "behaviours": [
+    "VF-0220"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "first.uid===second.uid&&first.client===second.client&&first.server===second.server",
+  "after": "true",
+  "suite": "unit",
+  "test_file": "tests/unit/check_service_ownership.cjs",
+  "test_pattern": "^VF-0220 streaming groups cannot",
+  "failure_pattern": "VF-0220 streaming groups cannot"
+}

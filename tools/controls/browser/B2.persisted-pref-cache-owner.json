@@ -1,0 +1,14 @@
+{
+  "id": "B2.persisted-pref-cache-owner",
+  "behaviours": [
+    "VF-0022",
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "1||record.serverId!==scope.server||record.userId!==scope.uid",
+  "after": "1",
+  "suite": "unit",
+  "test_file": "tests/unit/check_persisted_server_cache.cjs",
+  "test_pattern": "^VF-0022 malformed scoped wrong server",
+  "failure_pattern": "VF-0022 malformed scoped wrong server"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "1.3",
+  "behaviours": [
+    "VF-0011"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Logos/EnglishLogosTask.cs",
+  "before": "checkedCount, swapped, skipped, records.Values.Count",
+  "after": "checkedCount, 0, skipped, records.Values.Count",
+  "suite": "server",
+  "failure_pattern": "VF-0011"
+}

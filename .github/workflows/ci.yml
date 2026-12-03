@@ -1,0 +1,167 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  web-fixtures:
+    name: Verify official Jellyfin web fixtures
+    runs-on: ubuntu-24.04
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python tools/bootstrap_runtime.py --official-web
+      - name: Upload verified web fixtures
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jellyfin-web-fixtures-${{ github.run_attempt }}
+          path: |
+            .test-results/rig-runtime-12.0/jellyfin/jellyfin-web
+            .test-results/rig-runtime-12.1/jellyfin/jellyfin-web
+            .test-results/rig-runtime-12.2/jellyfin-web
+            .test-results/rig-runtime-12.3/jellyfin/jellyfin-web
+            .test-results/rig-runtime-12.4-full/rig-runtime-12.4/jellyfin/jellyfin-web
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  browser-assets:
+    name: Browser assets and unit tests (${{ matrix.os }})
+    needs: web-fixtures
+    runs-on: ${{ matrix.os }}
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.test-results/playwright-browsers
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore verified web fixtures
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.web-fixtures.outputs.artifact }}
+          path: .test-results
+          digest-mismatch: error
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run lint:css
+      - run: npm run test:quality
+      - run: python tools/check_hygiene.py
+      - run: python tools/test_release_hygiene.py
+      - run: python tools/check_installer.py
+      - run: python tools/test_flat_package.py
+      - run: python tools/test_installer_probe_evidence.py
+      - run: python tools/test_availability_evidence.py
+      - run: node --test tools/test_availability_faults.cjs
+      - run: npm ci --prefix tools/test-deps
+      - name: Install Playwright browsers and system dependencies
+        if: runner.os == 'Linux'
+        run: node tools/test-deps/node_modules/playwright/cli.js install --with-deps chromium firefox webkit
+      - name: Install Playwright browsers
+        if: runner.os == 'Windows'
+        run: node tools/test-deps/node_modules/playwright/cli.js install chromium firefox webkit
+      - run: npm run test:unit
+
+  server:
+    name: Server tests and coverage (${{ matrix.os }})
+    needs: web-fixtures
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore verified web fixtures
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.web-fixtures.outputs.artifact }}
+          path: .test-results
+          digest-mismatch: error
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.402'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm ci --prefix tools/test-deps
+      - name: Install pinned Coverlet
+        shell: pwsh
+        run: |
+          $coverletVersion = (Get-Content tools/test-deps/tools.json -Raw | ConvertFrom-Json).'coverlet.console'
+          dotnet tool install coverlet.console --tool-path tools/test-deps/dotnet --version $coverletVersion --add-source https://api.nuget.org/v3/index.json
+      - run: python tools/check_server.py --collect-platform
+      - name: Upload native server coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: server-coverage-${{ matrix.os }}
+          path: .test-results/server-platform-*.json
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  server-coverage:
+    name: Combined Windows and Linux server coverage
+    needs: [server, web-fixtures]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore verified web fixtures
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.web-fixtures.outputs.artifact }}
+          path: .test-results
+          digest-mismatch: error
+      - name: Restore Windows coverage
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: server-coverage-windows-2025
+          path: .test-results
+          digest-mismatch: error
+      - name: Restore Linux coverage
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: server-coverage-ubuntu-24.04
+          path: .test-results
+          digest-mismatch: error
+      - run: python tools/check_server.py --combine-platforms
+
+  browser:
+    if: github.event_name == 'pull_request' || github.ref_type == 'tag'
+    needs: web-fixtures
+    uses: ./.github/workflows/browser.yml
+    with:
+      fixtures-artifact: ${{ needs.web-fixtures.outputs.artifact }}
+
+  publish:
+    if: github.repository == 'WizardBal/Velvetfin' && github.ref_type == 'tag'
+    needs: [browser-assets, server-coverage, browser]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml

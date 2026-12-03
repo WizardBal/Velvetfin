@@ -1,0 +1,13 @@
+{
+  "id": "4.3",
+  "behaviours": [
+    "VF-0044"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "owner.hero.pause(owner.hero.shouldPause()",
+  "after": "owner.hero.pause(false",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0044",
+  "failure_pattern": "VF-0044"
+}

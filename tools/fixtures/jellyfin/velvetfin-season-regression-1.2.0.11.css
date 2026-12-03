@@ -1,0 +1,1040 @@
+/* ── Velvetfin 2.0 · Netflix × Apple TV theme for Jellyfin 12 (Modern layout) ──
+   Self-contained: no other theme needed. Colors flow through Jellyfin 12's own
+   theme variables, so menus, buttons, inputs and dialogs follow the settings.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* 1. Palette: Velvetfin settings → Jellyfin 12 theme variables */
+:root,
+:root[data-theme] {
+    color-scheme: dark;
+
+    --jf-palette-primary-main: rgb(var(--mq-accent-rgb));
+    --jf-palette-primary-mainChannel: var(--mq-accent-rgb);
+    --jf-palette-primary-light: rgb(var(--mq-accent-hover-rgb));
+    --jf-palette-primary-lightChannel: var(--mq-accent-hover-rgb);
+    --jf-palette-primary-dark: rgb(var(--mq-accent-rgb));
+    --jf-palette-primary-darkChannel: var(--mq-accent-rgb);
+    --jf-palette-primary-contrastText: rgb(var(--mq-on-accent-rgb));
+    --jf-palette-primary-contrastTextChannel: var(--mq-on-accent-rgb);
+    --jf-palette-secondary-main: rgb(var(--mq-accent-rgb));
+    --jf-palette-secondary-mainChannel: var(--mq-accent-rgb);
+    --jf-palette-secondary-light: rgb(var(--mq-accent-hover-rgb));
+    --jf-palette-secondary-lightChannel: var(--mq-accent-hover-rgb);
+    --jf-palette-secondary-dark: rgb(var(--mq-accent-rgb));
+    --jf-palette-secondary-darkChannel: var(--mq-accent-rgb);
+    --jf-palette-secondary-contrastText: rgb(var(--mq-on-accent-rgb));
+    --jf-palette-secondary-contrastTextChannel: var(--mq-on-accent-rgb);
+
+    --jf-palette-background-default: rgb(var(--mq-bg-rgb));
+    --jf-palette-background-defaultChannel: var(--mq-bg-rgb);
+    --jf-palette-background-paper: rgb(var(--mq-raised-rgb));
+    --jf-palette-background-paperChannel: var(--mq-raised-rgb);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-common-background: rgb(var(--mq-bg-rgb));
+    --jf-palette-common-backgroundChannel: var(--mq-bg-rgb);
+
+    --jf-palette-text-primary: rgb(var(--mq-text-rgb));
+    --jf-palette-text-primaryChannel: var(--mq-text-rgb);
+    --jf-palette-text-secondary: rgb(var(--mq-dim-rgb));
+    --jf-palette-text-secondaryChannel: var(--mq-dim-rgb);
+    --jf-palette-text-icon: rgb(var(--mq-text-rgb) / 0.7);
+    --jf-palette-divider: rgb(255 255 255 / 0.08);
+
+    --jf-palette-action-hover: rgb(255 255 255 / 0.08);
+    --jf-palette-action-selected: rgb(var(--mq-accent-rgb) / 0.2);
+    --jf-palette-action-focus: rgb(255 255 255 / 0.14);
+
+    --jf-palette-AppBar-defaultBg: rgb(var(--mq-raised-rgb) / var(--mq-glass));
+    --jf-palette-AppBar-darkBg: rgb(var(--mq-raised-rgb) / var(--mq-glass));
+    --jf-palette-AppBar-transparentBg: rgb(var(--mq-bg-rgb) / 0.6);
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: rgb(255 255 255 / 0.06);
+    --jf-palette-FilledInput-hoverBg: rgb(255 255 255 / 0.1);
+    --jf-palette-Button-inheritContainedBg: rgb(255 255 255 / 0.12);
+    --jf-palette-Button-inheritContainedHoverBg: rgb(255 255 255 / 0.2);
+    --jf-palette-SnackbarContent-bg: rgb(var(--mq-raised-rgb));
+    --jf-palette-SnackbarContent-color: rgb(var(--mq-text-rgb));
+    --jf-palette-LinearProgress-primaryBg: rgb(255 255 255 / 0.2);
+    --jf-palette-Slider-primaryTrack: rgb(var(--mq-accent-rgb));
+
+    --jf-card-borderRadius: var(--mq-radius);
+    --jf-shape-borderRadius: calc(var(--mq-radius) * 0.7);
+
+    --mq-side: max(3.3vw, 20px);
+    --mq-blur-eff: var(--mq-blur);
+    --mq-card-shadow: 0 8px 22px -12px rgb(0 0 0 / 0.75);
+    --mq-lift-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.9), 0 0 0 2px rgb(var(--mq-text-rgb) / 0.92);
+}
+
+/* Phones: lighter glass, blur is expensive on mobile GPUs */
+.layout-mobile {
+    --mq-blur-eff: calc(var(--mq-blur) * 0.5);
+}
+
+html,
+body,
+.backgroundContainer {
+    background-color: rgb(var(--mq-bg-rgb));
+}
+
+html,
+body {
+    font-family: var(--mq-font);
+}
+
+/* MUI parts of the Modern layout set their own font; bring them in line */
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiMenuItem-root,
+.MuiListItemText-primary,
+.MuiListItemText-secondary,
+.MuiTab-root,
+.MuiChip-root,
+.MuiTooltip-tooltip {
+    font-family: var(--mq-font) !important;
+}
+
+::selection {
+    background: rgb(var(--mq-accent-rgb) / 0.45);
+    color: #fff;
+}
+
+/* 2. Top bar: soft fade over artwork, frosted glass once you scroll */
+.MuiAppBar-root {
+    transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.MuiAppBar-root.MuiAppBar-colorTransparent {
+    background-image: linear-gradient(180deg, rgb(var(--mq-bg-rgb) / 0.78), rgb(var(--mq-bg-rgb) / 0)) !important;
+}
+
+.MuiAppBar-root.MuiAppBar-colorDefault {
+    background-color: rgb(var(--mq-raised-rgb) / var(--mq-glass)) !important;
+    background-image: none !important;
+    backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.6);
+    -webkit-backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.6);
+    box-shadow:
+        0 1px 0 rgb(255 255 255 / 0.06),
+        0 12px 30px -22px rgb(0 0 0 / 0.9) !important;
+}
+
+/* Library links become capsule tabs; the current one is a white pill */
+.MuiAppBar-root .MuiToolbar-root .MuiButton-text {
+    border-radius: 999px;
+    padding-inline: 0.9em;
+    font-weight: 550;
+    letter-spacing: -0.005em;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.MuiAppBar-root .MuiToolbar-root .MuiButton-textInherit {
+    color: rgb(var(--mq-text-rgb) / 0.86);
+}
+
+.MuiAppBar-root .MuiToolbar-root .MuiButton-textInherit:hover {
+    background-color: rgb(255 255 255 / 0.1);
+    color: rgb(var(--mq-text-rgb));
+}
+
+.MuiAppBar-root .MuiToolbar-root .MuiButton-textPrimary {
+    background-color: rgb(var(--mq-play-bg-rgb));
+    color: rgb(var(--mq-play-fg-rgb));
+    box-shadow: 0 8px 24px -12px rgb(var(--mq-play-bg-rgb) / 0.6);
+}
+
+.MuiAppBar-root .MuiToolbar-root .MuiButton-textPrimary:hover {
+    background-color: rgb(var(--mq-play-bg-rgb) / 0.9);
+}
+
+.MuiAppBar-root .MuiIconButton-root:hover {
+    background-color: rgb(255 255 255 / 0.1);
+}
+
+/* 3. Rows on the home screen */
+.sectionTitle,
+.sectionTitle-cards {
+    font-weight: 650 !important;
+    letter-spacing: -0.015em;
+    color: rgb(var(--mq-text-rgb));
+}
+
+.sectionTitleTextButton .material-icons {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.layout-desktop .sectionTitleTextButton:hover .material-icons {
+    transform: translateX(0.25em);
+}
+
+/* Row arrows: frosted circles */
+.emby-scrollbuttons-button.paper-icon-button-light {
+    background: rgb(var(--mq-raised-rgb) / 0.7);
+    backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 50%;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.layout-desktop .emby-scrollbuttons-button.paper-icon-button-light:hover {
+    background: rgb(var(--mq-text-rgb));
+    color: rgb(var(--mq-bg-rgb));
+}
+
+/* 4. Cards: rounded, soft shadow, Apple TV lift on hover and keyboard focus */
+.cardBox:not(.visualCardBox) > .cardScalable {
+    border-radius: var(--mq-radius);
+    box-shadow: var(--mq-card-shadow);
+    transition:
+        transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cardBox:not(.visualCardBox) > .cardScalable > .cardPadder,
+.cardBox:not(.visualCardBox) > .cardScalable > .blurhash-canvas,
+.cardBox:not(.visualCardBox) > .cardScalable > .cardImageContainer,
+.cardBox:not(.visualCardBox) > .cardScalable > .cardOverlayContainer {
+    border-radius: var(--mq-radius);
+}
+
+/* Jellyfin clips each card to its own box; lift the clip on desktop so the
+   hover growth and focus ring are not cut off */
+.layout-desktop .card {
+    contain: layout style;
+}
+
+.layout-desktop .card-hoverable:hover,
+.card:focus-visible {
+    position: relative;
+    z-index: 3;
+}
+
+.layout-desktop .card-hoverable:hover .cardBox:not(.visualCardBox) > .cardScalable,
+.card:focus-visible .cardBox:not(.visualCardBox) > .cardScalable {
+    /* grow upward so the card never covers its own title */
+    transform: translateY(calc((1 - var(--mq-hover-scale)) * 50% - 2px)) scale(var(--mq-hover-scale));
+    box-shadow: var(--mq-lift-shadow);
+}
+
+.card:focus-visible {
+    outline: none;
+}
+
+/* Titles under cards: bright name, dim year or episode */
+.cardBox > .cardText,
+.cardBox > .cardFooter {
+    position: relative;
+    z-index: 1;
+}
+
+.cardText {
+    color: rgb(var(--mq-dim-rgb));
+}
+
+.cardText-first {
+    color: rgb(var(--mq-text-rgb));
+    font-weight: 550;
+}
+
+.layout-desktop .cardBox:not(.visualCardBox) > .cardText,
+.layout-desktop .cardBox:not(.visualCardBox) > .cardFooter {
+    opacity: var(--mq-card-titles-idle);
+    transition: opacity 200ms ease;
+}
+
+.layout-desktop .card-hoverable:hover .cardBox > .cardText,
+.layout-desktop .card-hoverable:hover .cardBox > .cardFooter,
+.card:focus-visible .cardBox > .cardText,
+.card:focus-visible .cardBox > .cardFooter {
+    opacity: 1;
+}
+
+/* Watch progress: an inset accent line, Netflix-style */
+.innerCardFooter.innerCardFooterClear {
+    padding: 0 0.6em 0.6em;
+    box-sizing: border-box;
+}
+
+.innerCardFooter .itemProgressBar,
+.listItemImage .itemProgressBar {
+    height: 0.28em;
+    border-radius: 99px;
+    overflow: hidden;
+    background-color: rgb(255 255 255 / 0.25) !important;
+}
+
+.itemProgressBarForeground {
+    border-radius: inherit;
+    background-color: rgb(var(--mq-accent-rgb)) !important;
+    box-shadow: 0 0 10px rgb(var(--mq-accent-rgb) / 0.55);
+}
+
+/* Episode counts and watched ticks: dark glass instead of a colored blob */
+.countIndicator,
+.playedIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator {
+    background: rgb(var(--mq-bg-rgb) / 0.72) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    color: rgb(var(--mq-text-rgb)) !important;
+    font-weight: 650;
+}
+
+/* Hover overlay on cards: a soft vignette rather than a flat grey wash */
+.layout-desktop .cardOverlayContainer {
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.05) 55%);
+}
+
+.cardOverlayButton-hover {
+    transition: transform 160ms ease;
+}
+
+.layout-desktop .cardOverlayFab-primary:hover {
+    transform: scale(1.08);
+}
+
+/* 5. Movie and show pages: Apple TV-style hero (desktop, when artwork exists).
+   Jellyfin 12 shows a page's artwork as a full-screen layer behind everything,
+   dimmed by a flat overlay. On details pages Velvetfin lifts that dim so the art
+   shines through the hero, shades it with its own fades, and gives everything
+   below the hero a solid background. Logo, facts and buttons sit on the art's
+   lower left and the poster steps aside. Music pages keep Jellyfin's layout.
+   Metadata selects the hero before images load; the backdrop selector is a fallback
+   for clients where the details request has not been observed. */
+.layout-desktop:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    opacity: 0;
+}
+
+.layout-desktop #itemDetailPage .detailPageWrapperContainer {
+    background-color: rgb(var(--mq-bg-rgb));
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) {
+    --mq-hero-fade: linear-gradient(
+        90deg,
+        rgb(var(--mq-bg-rgb) / var(--mq-backdrop-shade)) 0%,
+        rgb(var(--mq-bg-rgb) / calc(var(--mq-backdrop-shade) * 0.6)) 30%,
+        rgb(var(--mq-bg-rgb) / 0) 62%
+    );
+    --mq-ribbon-height: 11em;
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .itemBackdrop {
+    height: max(var(--mq-hero-height), 26em);
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        var(--mq-hero-fade),
+        linear-gradient(0deg, rgb(var(--mq-bg-rgb)) 0%, rgb(var(--mq-bg-rgb) / 0.55) 22%, rgb(var(--mq-bg-rgb) / 0) 50%);
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .detailLogo {
+    z-index: 3;
+    left: var(--mq-side);
+    right: auto;
+    top: calc(max(var(--mq-hero-height), 26em) - var(--mq-ribbon-height) - 20vh);
+    width: min(34vw, 44rem);
+    height: 19vh;
+    background-position: left bottom;
+    filter: drop-shadow(0 6px 24px rgb(0 0 0 / 0.6));
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .detailImageContainer {
+    display: none;
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .detailRibbon {
+    margin-top: calc(-1 * var(--mq-ribbon-height));
+    height: var(--mq-ribbon-height);
+    padding-left: var(--mq-side) !important;
+    padding-right: var(--mq-side) !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.4em;
+    background: none !important;
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .infoWrapper {
+    flex: 0 0 auto;
+    width: min(100%, 60rem);
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .mainDetailButtons {
+    margin: 0.6em 0 0 -0.35em;
+}
+
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .detailPagePrimaryContent {
+    padding-left: var(--mq-side) !important;
+    padding-right: var(--mq-side) !important;
+}
+
+/* With a logo on screen, the big text title is redundant */
+:is(.layout-desktop #itemDetailPage.mq-detail-hero, .layout-desktop:has(.displayingBackdropImage) #itemDetailPage:not(.mq-detail-known):not(:has(.musicParentName))) .detailLogo:not(.hide) ~ .detailPageWrapperContainer h1.itemName.parentNameLast {
+    display: none;
+}
+
+/* Compact video details: native controls/synopsis on the left, native Next Up on the right.
+   mq-detail-known keeps these rules at the same specificity as the legacy hero rules above. */
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known {
+    --mq-detail-height: clamp(22rem, calc(var(--mq-hero-height) * 0.8), 42rem);
+    --mq-detail-overlap: clamp(18rem, 38vh, 28rem);
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPageWrapperContainer {
+    position: relative;
+    background: none;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known.mq-detail-hero .itemBackdrop {
+    height: var(--mq-detail-height);
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known.mq-detail-hero .detailPageWrapperContainer {
+    margin-top: calc(-1 * min(var(--mq-detail-overlap), calc(var(--mq-detail-height) - 6rem)));
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 5vw;
+    padding: 0 var(--mq-side);
+    align-items: start;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .detailPagePrimaryContainer {
+    padding-top: 5rem;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known:not(.mq-detail-hero) .itemBackdrop {
+    display: none;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContainer > .detailImageContainer {
+    display: none;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-intro {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 62rem;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailLogo {
+    position: static;
+    width: min(100%, 32rem);
+    height: clamp(5rem, 9vw, 10rem);
+    margin-bottom: 1.2rem;
+    background-position: left bottom;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailRibbon {
+    position: static;
+    margin: 0;
+    height: auto;
+    padding: 0 !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .infoWrapper {
+    width: 100%;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mainDetailButtons {
+    flex-wrap: wrap;
+    margin: 0.5rem 0 0 -0.35em;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-intro:has(.detailLogo:not(.hide)) h1.itemName.parentNameLast {
+    display: none;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .overview.detail-clamp-text {
+    -webkit-line-clamp: 3;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContent,
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailSection {
+    display: contents;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContent::after {
+    content: none;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-next {
+    min-width: 0;
+    align-self: center;
+    padding: 1.25rem;
+    border-radius: var(--mq-radius);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(var(--mq-bg-rgb) / 0.86);
+    box-shadow: 0 16px 36px -20px rgb(0 0 0 / 0.7);
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next:not(:has(.nextUpSection:not(.hide))),
+#itemDetailPage.mq-detail-layout .mq-detail-episodes:not(:has(.verticalSection:not(.hide))) {
+    display: none;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .nextUpSection {
+    margin: 0 !important;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .sectionTitle {
+    margin: 0 0 0.75rem;
+    padding: 0;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .nextUpItems {
+    display: block;
+    padding: 0;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .card {
+    width: 100% !important;
+    max-width: none;
+    float: none;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .cardBox {
+    margin: 0;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .cardText,
+#itemDetailPage.mq-detail-layout .mq-detail-next .cardFooter {
+    opacity: 1;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-next .cardOverlayContainer {
+    opacity: 1;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-extra-body .itemDetailsGroup {
+    margin-top: 0.75rem;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-episodes {
+    padding: 1rem var(--mq-side) 0;
+    background: transparent;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-episodes > .verticalSection {
+    margin: 0 0 1.5rem;
+}
+
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-episodes .sectionTitle,
+:root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-episodes .itemsContainer {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+@media (min-width: 1100px) {
+    :root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContainer:has(.nextUpSection:not(.hide)) {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, min(30vw, 28rem));
+    }
+
+    :root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-next {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 1099px) {
+    :root.layout-desktop #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-next {
+        width: min(100%, 30rem);
+        box-sizing: border-box;
+    }
+}
+
+.layout-mobile #itemDetailPage.mq-detail-layout .mq-detail-intro > .detailSectionContent,
+.layout-mobile #itemDetailPage.mq-detail-layout .mq-detail-intro > .trackSelections,
+.layout-mobile #itemDetailPage.mq-detail-layout .mq-detail-next,
+.layout-mobile #itemDetailPage.mq-detail-layout .mq-detail-episodes {
+    padding-inline: 5%;
+}
+
+/* One continuous artwork layer, with contrast on individual cards rather than full-width bands. */
+#itemDetailPage.mq-detail-layout {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+.mq-detail-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.mq-detail-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(var(--mq-bg-rgb) / 0.76), rgb(var(--mq-bg-rgb) / 0.28) 48%, rgb(var(--mq-bg-rgb) / 0.12)),
+        linear-gradient(0deg, rgb(var(--mq-bg-rgb) / 0.7), rgb(var(--mq-bg-rgb) / 0.08) 75%);
+}
+
+#itemDetailPage.mq-detail-layout:not(.mq-detail-hero) .mq-detail-backdrop {
+    display: none;
+}
+
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .itemBackdrop {
+    background: none !important;
+    animation: none !important;
+}
+
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .itemBackdrop::after {
+    content: none !important;
+}
+
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .detailPageWrapperContainer,
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .detailPagePrimaryContainer,
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .detailPageSecondaryContainer,
+:root #itemDetailPage.mq-detail-layout.mq-detail-known .mq-detail-episodes {
+    background: transparent !important;
+}
+
+:root:has(#itemDetailPage.mq-detail-layout:not(.hide)) .MuiAppBar-root {
+    background-image: none !important;
+    background-color: rgb(var(--mq-bg-rgb) / 0.18) !important;
+    box-shadow: none !important;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .itemsContainer,
+.mq-detail-modal-body .itemsContainer {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 1.1rem;
+    align-items: stretch;
+    white-space: normal !important;
+    transform: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .card,
+.mq-detail-modal-body .card {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0;
+    float: none;
+    min-width: 0;
+    contain: layout style;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .cardBox,
+.mq-detail-modal-body .cardBox {
+    height: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0.65rem;
+    border-radius: var(--mq-radius);
+    background: rgb(var(--mq-raised-rgb) / 0.92);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 0.25);
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .cardText,
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .cardFooter,
+.mq-detail-modal-body .cardText,
+.mq-detail-modal-body .cardFooter {
+    opacity: 1 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .cardText,
+.mq-detail-modal-body .cardText {
+    padding-top: 0.5rem;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes [is='emby-scroller'],
+.mq-detail-modal-body [is='emby-scroller'],
+.mq-detail-modal-body .scrollX {
+    display: block;
+    overflow: visible !important;
+    contain: none;
+    height: auto !important;
+}
+
+#itemDetailPage.mq-detail-layout .mq-detail-episodes .emby-scrollbuttons,
+.mq-detail-modal-body .emby-scrollbuttons,
+.mq-detail-modal-body .sectionTitle {
+    display: none !important;
+}
+
+.mq-detail-storage[hidden] {
+    display: none !important;
+}
+
+.mq-detail-collections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.8rem 0 1.1rem;
+    max-width: 44rem;
+}
+
+.mq-detail-collection-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 999px;
+    background: rgb(var(--mq-raised-rgb) / 0.9);
+    color: rgb(var(--mq-text-rgb));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mq-detail-collection-button[hidden] { display: none; }
+.mq-detail-collection-button:disabled { opacity: 0.55; cursor: wait; }
+.mq-detail-collection-count { color: rgb(var(--mq-dim-rgb)); font-size: 0.88em; }
+.mq-detail-collection-button svg { width: 1rem; height: 1rem; }
+
+.mq-detail-collection-button:hover:not(:disabled),
+.mq-detail-modal-close:hover {
+    border-color: rgb(var(--mq-text-rgb) / 0.7);
+    background: rgb(var(--mq-raised-rgb));
+}
+
+.mq-detail-collection-button:focus-visible,
+.mq-detail-modal-close:focus-visible {
+    outline: 2px solid rgb(var(--mq-accent-rgb));
+    outline-offset: 3px;
+}
+
+/* Below Jellyfin's native dialog layer (999998/999999), above the page and app bar. */
+#itemDetailPage.mq-detail-layout.mq-detail-modal-active { z-index: 2000; }
+html.mq-detail-modal-open { scrollbar-gutter: stable; }
+html.mq-detail-modal-open,
+html.mq-detail-modal-open body { overflow: hidden !important; }
+
+.mq-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2rem;
+    background: rgb(0 0 0 / 0.76);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.mq-detail-modal {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 72rem);
+    max-height: min(88dvh, 60rem);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: max(12px, var(--mq-radius));
+    background: rgb(var(--mq-bg-rgb));
+    color: rgb(var(--mq-text-rgb));
+    box-shadow: 0 30px 100px rgb(0 0 0 / 0.7);
+}
+
+.mq-detail-modal[hidden] { display: none; }
+
+.mq-detail-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: rgb(var(--mq-raised-rgb));
+    border-bottom: 1px solid rgb(255 255 255 / 0.09);
+}
+
+.mq-detail-modal-head h2 { margin: 0; font-size: 1.4rem; }
+
+.mq-detail-modal-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mq-detail-modal-close svg { width: 1.25rem; height: 1.25rem; }
+
+.mq-detail-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem;
+}
+
+.mq-detail-modal-body > .verticalSection { margin: 0 !important; }
+.mq-detail-modal-body .itemsContainer { padding: 0 !important; }
+
+@media (max-width: 699px) {
+    .mq-detail-collections { padding-inline: 5%; gap: 0.5rem; }
+    .mq-detail-overlay { padding: 0.75rem; }
+    .mq-detail-modal { max-height: 94dvh; }
+    .mq-detail-modal-head { padding: 0.75rem 1rem; }
+    .mq-detail-modal-body { padding: 1rem; }
+    #itemDetailPage.mq-detail-layout .mq-detail-episodes .itemsContainer,
+    .mq-detail-modal-body .itemsContainer {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr));
+        gap: 0.75rem;
+    }
+}
+
+/* Phones: drop the grey band behind the title */
+.layout-mobile #itemDetailPage .detailRibbon {
+    background: none;
+}
+
+/* Details text, on every layout */
+#itemDetailPage .itemName,
+#itemDetailPage .parentName {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: rgb(var(--mq-text-rgb));
+}
+
+#itemDetailPage .itemMiscInfo {
+    color: rgb(var(--mq-text-rgb) / 0.82);
+    font-weight: 500;
+}
+
+.mediaInfoOfficialRating {
+    border: 1px solid rgb(var(--mq-text-rgb) / 0.45) !important;
+    border-radius: 0.35em;
+    padding: 0.05em 0.45em !important;
+    font-weight: 600;
+}
+
+#itemDetailPage .overview {
+    color: rgb(var(--mq-text-rgb) / 0.86);
+    line-height: 1.6;
+    max-width: 72ch;
+}
+
+/* The native synopsis stays available for renderer updates and exact theme restoration. */
+#itemDetailPage.mq-detail-layout .mq-detail-intro .overview,
+#itemDetailPage.mq-detail-layout .mq-detail-intro .overview-controls { display: none !important; }
+#itemDetailPage.mq-detail-layout .mq-detail-synopsis {
+    width: min(100%, 60ch);
+    margin-block: 0.75rem 1rem;
+    color: rgb(var(--mq-text-rgb) / 0.86);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.mq-detail-synopsis[hidden] { display: none !important; }
+.mq-detail-synopsis-preview { margin: 0 0 0.65rem; }
+.mq-detail-synopsis .mq-detail-collection-button { padding: 0.4rem 0.75rem; font-size: 0.88em; }
+.mq-detail-modal--synopsis, .mq-detail-modal--details { max-width: 48rem; }
+.mq-detail-synopsis-full { white-space: pre-wrap; line-height: 1.7; overflow-wrap: anywhere; }
+.mq-detail-modal--details .mq-detail-extra-body { line-height: 1.6; overflow-wrap: anywhere; }
+
+#itemDetailPage .tagline {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgb(var(--mq-text-rgb));
+}
+
+#itemDetailPage .itemGenres {
+    color: rgb(var(--mq-dim-rgb));
+}
+
+/* Play / Resume: a labelled pill. Every other action: a frosted circle */
+.mainDetailButtons .detailButton {
+    margin: 0.35em !important;
+    width: 3em;
+    height: 3em;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    color: rgb(var(--mq-text-rgb));
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.mainDetailButtons .detailButton-content {
+    flex-direction: row;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mainDetailButtons .detailButton-icon {
+    font-size: 1.45em;
+}
+
+.layout-desktop .mainDetailButtons .detailButton:not(.btnPlay):hover {
+    background: rgb(var(--mq-text-rgb));
+    color: rgb(var(--mq-bg-rgb));
+    transform: scale(1.06);
+}
+
+.mainDetailButtons .detailButton.btnPlay {
+    flex-direction: row;
+    width: auto;
+    padding: 0 1.5em 0 1.1em !important;
+    border-radius: 999px;
+    border: 0;
+    gap: 0.35em;
+    background: rgb(var(--mq-play-bg-rgb));
+    color: rgb(var(--mq-play-fg-rgb));
+    font-weight: 650;
+    box-shadow: 0 14px 34px -14px rgb(var(--mq-play-bg-rgb) / 0.6);
+}
+
+.mainDetailButtons .detailButton.btnPlay::after {
+    content: attr(title);
+    font-size: 1.05em;
+    white-space: nowrap;
+}
+
+.layout-desktop .mainDetailButtons .detailButton.btnPlay:hover {
+    transform: scale(1.04);
+    filter: brightness(1.06);
+    box-shadow: 0 18px 40px -14px rgb(var(--mq-play-bg-rgb) / 0.75);
+}
+
+/* Favourite heart turns accent when it's on */
+.btnUserRating .ratingbutton-icon-withrating {
+    color: rgb(var(--mq-accent-rgb));
+}
+
+/* Episode rows on season pages */
+.listItem {
+    border-radius: var(--mq-radius);
+    transition: background-color 180ms ease;
+}
+
+.layout-desktop .listItem:hover {
+    background-color: rgb(255 255 255 / 0.05);
+}
+
+/* 6. Menus, dialogs and side drawer: frosted glass */
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.MuiDrawer-paper {
+    background-color: rgb(var(--mq-raised-rgb) / 0.86) !important;
+    background-image: none !important;
+    backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.5);
+    -webkit-backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.5);
+    border: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper {
+    border-radius: calc(var(--mq-radius) * 1.1) !important;
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8) !important;
+}
+
+.MuiMenuItem-root {
+    border-radius: calc(var(--mq-radius) * 0.55);
+    margin-inline: 0.35em;
+}
+
+.dialog {
+    background-color: rgb(var(--mq-raised-rgb) / 0.88);
+    backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.5);
+    -webkit-backdrop-filter: blur(var(--mq-blur-eff)) saturate(1.5);
+}
+
+.dialog:not(.dialog-fullscreen) {
+    border-radius: calc(var(--mq-radius) * 1.1);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+}
+
+.actionSheetMenuItem {
+    border-radius: calc(var(--mq-radius) * 0.55);
+}
+
+.layout-desktop .actionSheetMenuItem:hover {
+    background-color: rgb(255 255 255 / 0.08);
+}
+
+/* Buttons and fields: rounder, Apple-style */
+.MuiButton-contained,
+.raised,
+.button-submit {
+    border-radius: 999px !important;
+    font-weight: 600;
+}
+
+.MuiFilledInput-root {
+    border-radius: calc(var(--mq-radius) * 0.6) !important;
+}
+
+/* 7. Scrollbars */
+* {
+    scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.16);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 0.32);
+}
+
+/* 8. Respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+    .cardScalable,
+    .detailButton,
+    .emby-scrollbuttons-button,
+    .MuiAppBar-root {
+        transition: none !important;
+    }
+
+    .layout-desktop .card-hoverable:hover .cardBox:not(.visualCardBox) > .cardScalable,
+    .card:focus-visible .cardBox:not(.visualCardBox) > .cardScalable,
+    .layout-desktop .mainDetailButtons .detailButton:hover {
+        transform: none !important;
+    }
+}

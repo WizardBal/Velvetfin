@@ -1,0 +1,10 @@
+{
+  "stryker-config": {
+    "project": "Jellyfin.Plugin.Velvetfin.csproj",
+    "test-projects": ["MutationHarness.csproj"],
+    "mutate": ["**/*.cs"],
+    "reporters": ["progress", "html", "json"],
+    "thresholds": { "high": 90, "low": 85, "break": 85 },
+    "concurrency": 2
+  }
+}

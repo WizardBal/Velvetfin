@@ -1,0 +1,13 @@
+{
+  "id": "B9.home-prefetch",
+  "behaviours": [
+    "VF-0483"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "atchClient()}const prefe",
+  "after": "atchClient();void deps.visibility.getViews().catch(function(){})}const prefe",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_prefetch.cjs",
+  "test_pattern": "^pending preferences avoid speculative views during native Home requests and defer geometry$",
+  "failure_pattern": "^pending preferences avoid speculative views during native Home requests and defer geometry$"
+}

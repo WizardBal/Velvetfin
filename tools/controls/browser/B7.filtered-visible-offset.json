@@ -1,0 +1,13 @@
+{
+  "id": "B7.filtered-visible-offset",
+  "behaviours": [
+    "VF-0470"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0470 filtered item pages",
+  "failure_pattern": "VF-0470 filtered item pages retain their visible offset across three visible libraries",
+  "before": "(!deps.visibility.isCurrentRevision(state)",
+  "after": "(!scan)state.rawStart=start;if(!deps.visibility.isCurrentRevision(state)"
+}

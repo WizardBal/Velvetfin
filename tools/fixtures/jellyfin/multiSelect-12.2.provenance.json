@@ -1,0 +1,9 @@
+{
+  "source": "Official Jellyfin12.2 web runtime, actual served module35308",
+  "sourcePath": ".test-results\\rig-runtime-12.2\\jellyfin-web\\35308.0b1567d9abe0bdae4331.chunk.js",
+  "upstreamSource": "https://github.com/jellyfin/jellyfin-web/blob/master/src/components/multiSelect/multiSelect.js",
+  "sha256": "63604d28cc8b7e4654edb28bcbde4e6aba107548bb77d737f244e8cadb89dea7",
+  "actualNativeProof": ".test-results/rig-receipts/run-155/journeys/native-modal-cycles-receipt.json",
+  "license": "LICENSE in this fixture directory",
+  "testBoundary": "Execute exact module factory; inject external service modules, retain actual constructor and destroy callbacks"
+}

@@ -1,0 +1,6 @@
+{
+  "source": "Actual installed required portable Jellyfin 12.2.0 Resources/Configuration/logging.json",
+  "sourcePath": ".test-results/rig-runtime-12.2/Resources/Configuration/logging.json",
+  "sha256": "ed6c9137a777896fa7ce8365d7f71ce37e424eef6c7fe2e67645b7c56b9465ca",
+  "scope": "Native configuration fixture; no execution or release claim"
+}

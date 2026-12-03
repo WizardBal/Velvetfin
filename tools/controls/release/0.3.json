@@ -1,0 +1,11 @@
+{
+  "id": "0.3",
+  "behaviours": [
+    "VF-0003"
+  ],
+  "file": "tools/check_hygiene.py",
+  "before": "if generated_source_path(name):",
+  "after": "if generated_source_path(name) and '.test-results' not in Path(name).parts:",
+  "suite": "hygiene",
+  "failure_pattern": "test_generated_paths_are_rejected_from_source_archives"
+}

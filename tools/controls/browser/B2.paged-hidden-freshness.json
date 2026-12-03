@@ -1,0 +1,13 @@
+{
+  "id": "B2.paged-hidden-freshness",
+  "behaviours": [
+    "VF-0474"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "suite": "unit",
+  "test_file": "tests/unit/check_review_followups.cjs",
+  "test_pattern": "^VF-0474 paged results discard",
+  "failure_pattern": "VF-0474 paged results discard actor and visibility changes during a native read",
+  "before": "if(scan&&!visibility.isCurrentRevision(scan))throw new deps.VisibilityChangedError;next+=raw.length;const visible2=await waitForSession(visibility.verified(raw,scope),signal);requireCurrentSession(signal);if(scan&&!visibility.isCurrentRevision(scan)){if(!sessionLifetime.isActive(scope))return emptyPage(start);throw new deps.VisibilityChangedError}acceptAll(deps",
+  "after": "next+=raw.length;const visible2=await waitForSession(deps.visibility.verified(raw,scope),signal);requireCurrentSession(signal);acceptAll(deps"
+}

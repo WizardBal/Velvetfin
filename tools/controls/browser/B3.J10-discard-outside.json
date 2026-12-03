@@ -1,0 +1,13 @@
+{
+  "id": "B3.J10-discard-outside",
+  "behaviours": [
+    "VF-0305"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "scrim.addEventListener(\"click\", function(event) {\n        if (event.target === scrim && outsideDown) close();\n      });\n      document.addEventListener(\"keydown\", onKey, true);",
+  "after": "scrim.addEventListener(\"click\", function(event) {\n        if (event.target === scrim && outsideDown) controls.done.click();\n      });\n      document.addEventListener(\"keydown\", onKey, true);",
+  "suite": "unit",
+  "test_file": "tests/unit/check_customize_dismiss.cjs",
+  "test_pattern": "^J10 outside discards",
+  "failure_pattern": "^J10 outside discards"
+}

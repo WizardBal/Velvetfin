@@ -1,0 +1,13 @@
+{
+  "id": "B9.home-render-coalescing",
+  "behaviours": [
+    "VF-0479"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "g)return prior.promise;c",
+  "after": "g);c",
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_startup_overlap.cjs",
+  "test_pattern": "^overlapping same-scope Home\\.show shares initial hero work$",
+  "failure_pattern": "^overlapping same-scope Home\\.show shares initial hero work$"
+}

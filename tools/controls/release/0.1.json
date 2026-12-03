@@ -1,0 +1,11 @@
+{
+  "id": "0.1",
+  "behaviours": [
+    "VF-0001"
+  ],
+  "file": "tests/unit/run.cjs",
+  "before": "\n  fs.rmSync(work,{recursive:true,force:true});\n",
+  "after": "\n  void work;\n",
+  "suite": "hygiene",
+  "failure_pattern": "test_check_all_cleans_ast_output_after_pass_and_forced_failure"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "B3.J10-discard-x",
+  "behaviours": [
+    "VF-0305"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/customize.js",
+  "before": "const closeButton = el(\"button\", { type: \"button\", class: \"mqx-x\", \"aria-label\": \"Close\", onclick: close }, icon(\"close\"));",
+  "after": "const closeButton = el(\"button\", { type: \"button\", class: \"mqx-x\", \"aria-label\": \"Close\", onclick: () => done.click() }, icon(\"close\"));",
+  "suite": "unit",
+  "test_file": "tests/unit/check_customize_dismiss.cjs",
+  "test_pattern": "^J10 X discards",
+  "failure_pattern": "^J10 X discards"
+}

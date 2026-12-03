@@ -1,0 +1,13 @@
+{
+  "id": "5.1",
+  "behaviours": [
+    "VF-0054"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Configuration/configPage.html",
+  "before": "if (!loaded || saving) return false;",
+  "after": "if (saving) return false;",
+  "suite": "unit",
+  "failure_pattern": "VF-0054",
+  "test_file": "tests/unit/check_admin_review20.cjs",
+  "test_pattern": "VF-0054"
+}

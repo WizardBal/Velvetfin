@@ -1,0 +1,14 @@
+{
+  "id": "B2.stale-button-owner",
+  "behaviours": [
+    "VF-0024"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(button.disabled||!userState.isCurrentActor(owner))return;",
+  "after": "if(button.disabled)return;",
+  "occurrences": 2,
+  "suite": "unit",
+  "test_file": "tests/unit/check_home_actor.cjs",
+  "test_pattern": "^VF-0024 stale actor buttons",
+  "failure_pattern": "VF-0024 stale actor buttons"
+}

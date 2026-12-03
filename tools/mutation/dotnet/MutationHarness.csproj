@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../plugin/harness/Harness.csproj" />
+    <ProjectReference Include="../../../plugin/src/Jellyfin.Plugin.Velvetfin/Jellyfin.Plugin.Velvetfin.csproj" />
+    <PackageReference Include="Jellyfin.Model" Version="12.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <Compile Include="../../../tests/server/*.cs" Link="%(Filename)%(Extension)" />
+    <Compile Remove="../../../tests/server/SettingsJournalWindowsTests.cs" Condition="!$([MSBuild]::IsOSPlatform('Windows'))" />
+    <None Include="../../../plugin/harness/index.html" Link="index.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

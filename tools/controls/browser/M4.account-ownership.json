@@ -1,0 +1,13 @@
+{
+  "id": "M4.account-ownership",
+  "behaviours": [
+    "VF-0220"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(!isCurrentQuery(deps,scope,signal,scan))return[];const items2=scan&&!deferAccept&&deps.visibility.hidden().length?await waitForSession(deps.visibility.verified(res.Items,scope),signal):res.Items;if(!isCurrentQuery(deps,scope,signal,scan))return[]",
+  "after": "const items2=scan&&!deferAccept&&deps.visibility.hidden().length?await waitForSession(deps.visibility.verified(res.Items,scope),signal):res.Items",
+  "suite": "unit",
+  "test_file": "tests/unit/check_async_ownership.cjs",
+  "test_pattern": "^VF-0220 stale Items completion",
+  "failure_pattern": "^VF-0220 stale Items completion"
+}

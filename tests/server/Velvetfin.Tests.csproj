@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../../plugin/NuGet.config</RestoreConfigFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../plugin/src/Jellyfin.Plugin.Velvetfin/Jellyfin.Plugin.Velvetfin.csproj" />
+    <PackageReference Include="Jellyfin.Common" Version="12.0.0" PrivateAssets="all" />
+    <PackageReference Include="Jellyfin.Controller" Version="12.0.0" PrivateAssets="all" />
+    <PackageReference Include="Jellyfin.Model" Version="12.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+    <None Include="../../plugin/harness/focus-contrast-golden.json" Link="focus-contrast-golden.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../plugin/harness/index.html" Link="index.html" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../plugin/harness/FocusContrastRobustnessCases.cs" Link="FocusContrastRobustnessCases.cs" />
+    <Compile Include="../../plugin/harness/ServerHarnessHost.cs" Link="ServerHarnessHost.cs" />
+    <Compile Include="../../plugin/harness/ServerStartupFixtures.cs" Link="ServerStartupFixtures.cs" />
+    <Compile Include="../../plugin/harness/ServiceProxy.cs" Link="ServiceProxy.cs" />
+    <Compile Remove="SettingsJournalWindowsTests.cs" Condition="!$([MSBuild]::IsOSPlatform('Windows'))" />
+  </ItemGroup>
+</Project>

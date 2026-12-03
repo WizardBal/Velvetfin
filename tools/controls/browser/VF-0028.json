@@ -1,0 +1,13 @@
+{
+  "id": "2.8",
+  "behaviours": [
+    "VF-0028"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "lStorage.getItem(key)}catch{return null}}",
+  "after": "lStorage.getItem(key)||localStorage.getItem(key.replace(/^velvetfin:/,\"marquee:\"))}catch{return null}}",
+  "suite": "unit",
+  "test_file": "tests/unit/check_settings_safety.cjs",
+  "test_pattern": "^current storage keys",
+  "failure_pattern": "^current storage keys"
+}

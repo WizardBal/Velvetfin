@@ -1,0 +1,13 @@
+{
+  "id": "B9.touch-services",
+  "behaviours": [
+    "VF-0481"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/home.css",
+  "before": ".mqh-chip,.mqh-svc-tile,.mqh-svc-all,.mqh-svc-close,",
+  "after": "",
+  "suite": "unit",
+  "test_file": "tests/unit/check_mobile_touch_targets.cjs",
+  "test_pattern": "^touch\\ Featured\\ and\\ row\\ navigation\\ controls\\ retain\\ 44px\\ visible\\ hit\\ areas$|^\\{\"width\":320,",
+  "failure_pattern": "^\\{\"width\":320,"
+}

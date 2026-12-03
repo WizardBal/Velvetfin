@@ -1,0 +1,13 @@
+{
+  "id": "2.6",
+  "behaviours": [
+    "VF-0026"
+  ],
+  "file": "plugin/src/Jellyfin.Plugin.Velvetfin/Assets/velvetfin.js",
+  "before": "if(owner.pendingFor(scope)){const{signal}=owner.sessionLifetime.adopt(scope);return waitForView(queue?queue.promise:owner.saving,signal).then(function(){return owner.sessionLifetime.isActive(signal)&&owner.sessionLifetime.isActive(scope)?owner.load(fresh):owner.values})}if(",
+  "after": "if(",
+  "suite": "unit",
+  "test_file": "tests/unit/check_release_review_browser.cjs",
+  "test_pattern": "^VF-0026",
+  "failure_pattern": "VF-0026"
+}
