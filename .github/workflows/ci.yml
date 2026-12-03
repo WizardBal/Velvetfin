@@ -71,8 +71,8 @@ jobs:
       - run: python tools/test_flat_package.py
       - run: python tools/test_installer_probe_evidence.py
       - run: python tools/test_availability_evidence.py
-      - run: node --test tools/test_availability_faults.cjs
       - run: npm ci --prefix tools/test-deps
+      - run: node --test tools/test_availability_faults.cjs
       - name: Install Playwright browsers and system dependencies
         if: runner.os == 'Linux'
         run: node tools/test-deps/node_modules/playwright/cli.js install --with-deps chromium firefox webkit

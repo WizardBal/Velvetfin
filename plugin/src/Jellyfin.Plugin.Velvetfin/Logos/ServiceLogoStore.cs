@@ -8,7 +8,6 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
@@ -19,7 +18,7 @@ namespace Jellyfin.Plugin.Velvetfin.Logos;
 /// Stores admin-uploaded streaming service logos locally under Velvetfin's server data directory
 /// with zero external network access.
 /// </summary>
-public static partial class ServiceLogoStore
+public static class ServiceLogoStore
 {
     /// <summary>Maximum allowed logo size in bytes (512 KB).</summary>
     public const int MaxLogoBytes = 512 * 1024;
@@ -148,8 +147,24 @@ public static partial class ServiceLogoStore
     /// </summary>
     /// <param name="key">Candidate service identifier.</param>
     /// <returns><c>true</c> when <paramref name="key"/> is lowercase alphanumeric with safe separators.</returns>
-    public static bool IsValidKey(string? key) =>
-        !string.IsNullOrEmpty(key) && ServiceKeyRegex().IsMatch(key);
+    public static bool IsValidKey(string? key)
+    {
+        if (string.IsNullOrEmpty(key) || key.Length > 64 || !IsAsciiLowerOrDigit(key[0]))
+        {
+            return false;
+        }
+
+        for (var i = 1; i < key.Length; i++)
+        {
+            var ch = key[i];
+            if (!IsAsciiLowerOrDigit(ch) && ch != '_' && ch != '-')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     /// <summary>
     /// Lists all valid local service logos currently stored in <paramref name="folder"/>.
@@ -650,7 +665,7 @@ public static partial class ServiceLogoStore
             if (string.Equals(local, "href", StringComparison.OrdinalIgnoreCase))
             {
                 if (!LocalHrefElements.Contains(element.Name.LocalName)
-                    || !LocalFragmentRegex().IsMatch(attr.Value.Trim()))
+                    || !IsLocalFragment(attr.Value.Trim()))
                 {
                     return false;
                 }
@@ -767,15 +782,58 @@ public static partial class ServiceLogoStore
 
     private static bool HasOnlyLocalCssUrls(string value)
     {
-        foreach (Match match in CssUrlRegex().Matches(value))
+        var index = 0;
+        while ((index = value.IndexOf("url", index, StringComparison.OrdinalIgnoreCase)) >= 0)
         {
-            var inner = match.Groups[1].Value.Trim();
+            var cursor = index + 3;
+            while (cursor < value.Length && char.IsWhiteSpace(value[cursor]))
+            {
+                cursor++;
+            }
+
+            if (cursor >= value.Length || value[cursor] != '(')
+            {
+                index += 3;
+                continue;
+            }
+
+            var close = value.IndexOf(')', cursor + 1);
+            if (close < 0)
+            {
+                return false;
+            }
+
+            var inner = value[(cursor + 1)..close].Trim();
             if (inner.Length >= 2 && ((inner[0] == '"' && inner[^1] == '"') || (inner[0] == '\'' && inner[^1] == '\'')))
             {
                 inner = inner[1..^1].Trim();
             }
 
-            if (!LocalFragmentRegex().IsMatch(inner))
+            if (!IsLocalFragment(inner))
+            {
+                return false;
+            }
+
+            index = close + 1;
+        }
+
+        return true;
+    }
+
+    private static bool IsAsciiLowerOrDigit(char ch) =>
+        (ch >= 'a' && ch <= 'z') || char.IsAsciiDigit(ch);
+
+    private static bool IsLocalFragment(string value)
+    {
+        if (value.Length < 2 || value[0] != '#' || (!char.IsAsciiLetter(value[1]) && value[1] != '_'))
+        {
+            return false;
+        }
+
+        for (var i = 2; i < value.Length; i++)
+        {
+            var ch = value[i];
+            if (!char.IsAsciiLetterOrDigit(ch) && ch != '_' && ch != '.' && ch != ':' && ch != '-')
             {
                 return false;
             }
@@ -789,15 +847,6 @@ public static partial class ServiceLogoStore
         var compact = string.Concat(value.Where(ch => !char.IsWhiteSpace(ch) && !char.IsControl(ch)));
         return UnsafeSvgTokens.Any(token => compact.Contains(token, StringComparison.OrdinalIgnoreCase));
     }
-
-    [GeneratedRegex("^[a-z0-9][a-z0-9_-]{0,63}$", RegexOptions.CultureInvariant)]
-    private static partial Regex ServiceKeyRegex();
-
-    [GeneratedRegex("^#[A-Za-z_][A-Za-z0-9_.:-]*$", RegexOptions.CultureInvariant)]
-    private static partial Regex LocalFragmentRegex();
-
-    [GeneratedRegex(@"url\s*\(([^)]*)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex CssUrlRegex();
 
     private sealed record CachedLogo(long Length, long LastWriteTicksUtc, string ContentType, string Tag, byte[] Bytes);
 }

@@ -155,6 +155,7 @@ For bugs and feature requests, open an issue at https://github.com/WizardBal/Vel
 - **Third-Party Notices:** Bundled Inter font (`SIL OFL 1.1`) and reference component notices are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Jellyfin Non-Affiliation:** Velvetfin is an independent, community-developed plugin and is **not affiliated with, endorsed by, or sponsored by the Jellyfin project**. Jellyfin is a trademark of the Jellyfin contributors.
 - **Third-Party Trademarks:** Any streaming service, studio, network, or media format names referenced for local library metadata matching or technical stream badges are trademarks of their respective owners. Velvetfin ships no third-party logos or copyrighted media artwork.
+- **AI-Assisted Development:** Velvetfin is designed, directed, reviewed, and tested on real Jellyfin servers by its maintainer with AI coding-assistant support. All source code is publicly auditable under GPL-3.0-only and verified by automated TypeScript, C#, security, and multi-browser CI tests.
 
 ## Changelog
 

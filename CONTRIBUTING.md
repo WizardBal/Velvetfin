@@ -76,3 +76,6 @@ Start with the suite that owns the behavior. Browser fixtures are under
 - Keep each commit focused, prefix its subject with the plan or issue ID when
   assigned, and add a changelog line for a user-visible fix. Use synthetic
   media and accounts and remove server identifiers from shared test output.
+- Write issues, pull requests, and review comments in your own words.
+  AI-assisted code contributions are welcome only when you understand, review,
+  and test every change yourself.

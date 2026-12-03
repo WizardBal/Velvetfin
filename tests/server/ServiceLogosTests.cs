@@ -89,10 +89,12 @@ public sealed class ServiceLogosTests
 
         Assert.False(ServiceLogoStore.IsValidKey(null));
         Assert.False(ServiceLogoStore.IsValidKey(string.Empty));
+        Assert.False(ServiceLogoStore.IsValidKey(new string('a', 65)));
         Assert.False(ServiceLogoStore.IsValidKey("../netflix"));
         Assert.False(ServiceLogoStore.IsValidKey("Netflix"));
+        Assert.False(ServiceLogoStore.IsValidKey("bad!key"));
         Assert.True(ServiceLogoStore.IsValidKey("netflix"));
-        Assert.True(ServiceLogoStore.IsValidKey("custom-1a2b"));
+        Assert.True(ServiceLogoStore.IsValidKey("0_custom-1a2b"));
 
         Assert.Empty(ServiceLogoStore.List(folder));
         Assert.False(ServiceLogoStore.TryRead(folder, "netflix", out _, out _, out _));
@@ -121,8 +123,15 @@ public sealed class ServiceLogosTests
         Assert.Equal("image/webp", webpMime);
         Assert.False(ServiceLogoStore.TryRead(folder, "disney", out _, out _, out _));
 
-        // Clean SVG with BOM, local gradient url(#g), and style rules passes.
-        var cleanSvg = Encoding.UTF8.GetBytes("\uFEFF<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"g\"/></defs><style>.a{fill:url(#g)}</style><rect class=\"a\" width=\"24\" height=\"24\"/></svg>");
+        // Clean SVG with BOM, local gradient url(#g) (quoted, single-quoted, spaced, and non-url word), and style rules passes.
+        var cleanSvg = Encoding.UTF8.GetBytes("\uFEFF<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"_g1.:-a\"/></defs><style>.curly{fill:url( \"#_g1.:-a\" );stroke:url('#_g1.:-a')}</style><rect class=\"curly\" width=\"24\" height=\"24\"/></svg>");
+        Assert.NotNull(ServiceLogoStore.Save(folder, "svg-ok", cleanSvg, out _));
+        Assert.Null(ServiceLogoStore.Save(folder, "svg-unclosed", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><style>.a{fill:url(#g}</style></svg>"), out _));
+        Assert.Null(ServiceLogoStore.Save(folder, "svg-bad-frag1", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><style>.a{fill:url(#1bad)}</style></svg>"), out _));
+        Assert.Null(ServiceLogoStore.Save(folder, "svg-bad-frag2", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><style>.a{fill:url(#a!)}</style></svg>"), out _));
+        Assert.Null(ServiceLogoStore.Save(folder, "svg-bad-frag3", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><style>.a{fill:url(#)}</style></svg>"), out _));
+        Assert.Null(ServiceLogoStore.Save(folder, "svg-bad-frag4", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><style>.a{fill:url(x)}</style></svg>"), out _));
+        Assert.True(ServiceLogoStore.Delete(folder, "svg-ok"));
         var svgTag = ServiceLogoStore.Save(folder, "netflix", cleanSvg, out _);
         Assert.NotNull(svgTag);
         Assert.False(File.Exists(Path.Combine(folder, "netflix.png")), "replacing PNG with SVG must delete the stale PNG");
