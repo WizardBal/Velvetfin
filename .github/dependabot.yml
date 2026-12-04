@@ -7,8 +7,9 @@ updates:
       - /tools/mutation
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
   - package-ecosystem: nuget
-    # The bind projects are intentionally fixed to their server ABI versions.
+    # The plugin and bind projects intentionally stay on Jellyfin 12.0.0 for 12.0.x-12.4.x ABI compatibility.
     directories:
       - /plugin/src/Jellyfin.Plugin.Velvetfin
       - /plugin/harness
@@ -18,7 +19,12 @@ updates:
       - /tools/perf/middleware-benchmark
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: Jellyfin.Model
+      - dependency-name: Jellyfin.Controller
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0

@@ -54,15 +54,14 @@ function visible(element){if(!element)return false;const r=element.getBoundingCl
 
 function checkEpisodeGridTracks(container) {
     const theme = document.querySelector('link[href="details.css"]').sheet;
-    const configured = [...theme.cssRules].find(rule => rule.style?.getPropertyValue('grid-template-columns').includes('--mq-cols-episodes') &&
+    const configured = [...theme.cssRules].find(rule => rule.style?.getPropertyValue('grid-template-columns').includes('--mq-ep-cols') &&
         container.matches(rule.selectorText));
     check(configured, 'The enhanced episode grid owns its configured responsive track');
-    const root = document.documentElement, originalStyle = root.style.cssText;
+    const root = document.documentElement, originalSize = root.getAttribute('data-mq-size-episodes');
     const columnCount = () => getComputedStyle(container).gridTemplateColumns.trim().split(/\s+/).length;
     const tracks = configured.style.getPropertyValue('grid-template-columns');
     try {
-        root.style.setProperty('--mq-cols-episodes', '3');
-        root.style.setProperty('--mq-size-episodes', '1');
+        root.setAttribute('data-mq-size-episodes', 'large');
         const expanded = columnCount();
         configured.style.removeProperty('grid-template-columns');
         const fallback = columnCount();
@@ -71,7 +70,8 @@ function checkEpisodeGridTracks(container) {
         check(columnCount() === expanded, 'Restoring the responsive width restores the original track count');
     } finally {
         configured.style.setProperty('grid-template-columns', tracks);
-        root.style.cssText = originalStyle;
+        if (originalSize === null) root.removeAttribute('data-mq-size-episodes');
+        else root.setAttribute('data-mq-size-episodes', originalSize);
     }
 }
 
@@ -240,7 +240,7 @@ async function runChecks(){
         const card=document.createElement('div');card.className='card portraitCard';card.textContent='Test person';cast.querySelector('#castContent').append(card);
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         window.scrollTo(0,600);await new Promise(resolve=>requestAnimationFrame(resolve));
-        const opener=[...page.querySelectorAll('.mq-detail-collection-button')].find(button=>button.textContent.includes('Cast'));
+        const opener=[...page.querySelectorAll('.mq-detail-collection-button')].find(button=>button.textContent.includes('Details'));
         // Let production CSS own the Details overlay; the fixture shim still hides native nodes.
         const shim=[...document.querySelectorAll('style')].find(style=>style.textContent.includes('.hide,[hidden]{display:none!important}'));
         shim.textContent=shim.textContent.replace('.hide,[hidden]{display:none!important}', '.hide,[hidden]:not(.mq-detail-storage){display:none!important}');
@@ -253,7 +253,7 @@ async function runChecks(){
         if(testQuery.has('modalBaseline'))page.style.setProperty('contain','layout style','important');
         const rect=overlay.getBoundingClientRect(),bounds=panel.getBoundingClientRect();
         check(Math.abs(rect.top)<1&&Math.abs(rect.height-innerHeight)<2,'Scrolled details modal overlay covers the viewport despite native page containment');
-        check(Math.abs(bounds.top+bounds.height/2-innerHeight/2)<2,'Scrolled Cast & Crew modal is centred in the viewport');
+        check(Math.abs(bounds.top+bounds.height/2-innerHeight/2)<2,'Scrolled Details modal is centred in the viewport');
         panel.querySelector('.mq-detail-modal-close').click();check(!Details.modal,'Scrolled modal closes through its X control');
         check(overlay===storage&&storage.hidden&&getComputedStyle(storage).display==='none','Closing hides the same Details storage');
         check(getComputedStyle(page).contain==='layout style','Closing the modal restores native page containment');

@@ -20,9 +20,9 @@ function checkEpisodeHeading(){
     const title=page.querySelector('.itemName.subtitle'),series=page.querySelector('.parentName');
     const rem=Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const pixels=node=>Number.parseFloat(getComputedStyle(node).fontSize);
-    const expected=Math.max(rem*1.4,Math.min(innerWidth*.025,rem*2.4));
+    const expected=Math.max(rem*1.5,Math.min(innerWidth*.026,rem*2.5));
     check(visible(title)&&pixels(title)>=22&&Math.abs(pixels(title)-expected)<.02,'Episode title uses the configured readable heading size');
-    check(visible(series)&&Math.abs(pixels(series)-rem)<.02&&getComputedStyle(series).opacity==='0.8','Series label stays smaller and readable');
+    check(visible(series)&&Math.abs(pixels(series)-rem)<.02&&getComputedStyle(series).opacity==='0.82','Series label stays smaller and readable');
     const theme=document.querySelector('link[href="details.css"]').sheet;
     const rule=[...theme.cssRules].find(rule=>rule.selectorText&&title.matches(rule.selectorText)&&rule.style.getPropertyValue('font-size'));
     check(rule&&rule.style.getPropertyPriority('font-size')==='','The Episode heading wins at normal priority');
@@ -95,20 +95,26 @@ async function run(){
         for(const [name,[value,text]] of Object.entries(values)){
             const select=tracks.querySelector('.select'+name),field=select.closest('.selectContainer'),label=field.querySelector('label');
             const button=field.querySelector('.mq-track-control'),valueNode=button.querySelector('.mq-track-value'),chevron=button.querySelector('svg');
+            if(name==='Video'){
+                check(button.disabled&&!visible(field)&&!visible(button)&&valueNode.textContent===text&&select.value===value&&getComputedStyle(chevron).visibility==='hidden','Fixed video track stays hidden while retaining its native value');
+                continue;
+            }
             // proves: VF-0303
             check(visible(button)&&button.textContent.includes(name)&&valueNode.textContent===text&&select.value===value,(name==='Subtitles'&&value==='off'?'VF-0303 ':'')+name+' label and active setting are visible on the original page');
             check(!visible(select)&&!visible(label)&&!visible(field.querySelector('.selectArrow')),name+' native popup and arrow cannot overlap the new control');
             const rect=button.getBoundingClientRect(),bounds=field.getBoundingClientRect(),arrow=chevron.getBoundingClientRect();check(rect.left>=bounds.left-1&&rect.right<=bounds.right+1&&bounds.right<=innerWidth+1&&bounds.left>=-1,name+' field fits its row and viewport');
             check(Math.abs((arrow.top+arrow.height/2)-(rect.top+rect.height/2))<1,name+' chevron is vertically centered');
             check(rect.width<=576&&rect.width<innerWidth*0.95,name+' row has bounded content width');
-            if(name==='Video'){check(button.disabled&&getComputedStyle(chevron).visibility==='hidden','Fixed video displays its value without a misleading chevron');continue;}
             // Native pointer and keyboard activation bring the focused control
             // into view first. A programmatic click on an offscreen control is
             // not the viewport geometry a person can activate on a short phone.
             button.scrollIntoView({block:'nearest',inline:'nearest'});
             await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
             button.click();const menu=field.querySelector('.mq-track-menu'),menuRect=menu.getBoundingClientRect();
-            check(visible(menu)&&Math.abs(menuRect.width-rect.width)<1&&Math.abs(menuRect.left-rect.left)<1,name+' dropdown exactly matches the complete row width and alignment');
+            const rtl=getComputedStyle(button).direction==='rtl';
+            const alignRight=rtl!==menu.classList.contains('mq-track-menu-end');
+            const aligned=alignRight?Math.abs(menuRect.right-rect.right)<1:Math.abs(menuRect.left-rect.left)<1;
+            check(visible(menu)&&menuRect.width>=rect.width-1&&aligned&&menuRect.left>=-1&&menuRect.right<=innerWidth+1,name+' dropdown aligns with its pill inside the viewport');
             check(parseFloat(getComputedStyle(menu).borderRadius)>=10&&menuRect.bottom<=innerHeight+1&&menuRect.top>=0,name+' menu is rounded and fits the visible viewport');
             check(menu.querySelector('[aria-selected="true"]').textContent===text,name+' selected option is identified in its menu');
             menu.querySelector('[role="option"]:last-child').click();await new Promise(r=>setTimeout(r,0));
